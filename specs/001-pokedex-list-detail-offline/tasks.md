@@ -309,7 +309,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/app/bootstrap.dart`, `lib/app/router.dart`, `lib/app/app.dart`, `lib/main.dart`.
   - **Tamaño:** ~140 líneas · **Refs:** D13, D25, plan.md › Project Structure · **Commit:** `feat(app): wire dependencies, router and list route`
 
-- [ ] T025 [US1] Escribir los widget tests de los estados del listado en `test/features/pokedex/presentation/list/pokemon_list_page_test.dart` (PR-09)
+- [x] T025 [US1] Escribir los widget tests de los estados del listado en `test/features/pokedex/presentation/list/pokemon_list_page_test.dart` (PR-09)
   - **Caso de uso:** el test de estados que exige la constitución (VI).
   - **Éxito:**
     - Con un `PokemonRepository` falso, el test recorre: cargando, después la lista; cargando, error, reintentar y la lista; vacío; fin de lista; y falla al cargar más con el reintento al pie.

@@ -1,0 +1,280 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/theme.dart';
+import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
+import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
+import 'package:pokedex/features/pokedex/domain/resource.dart';
+import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dart';
+import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
+import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
+import 'package:pokedex/l10n/app_localizations.dart';
+
+/// Repositorio falso: cada `watchPage` abre un stream que el test controla.
+/// Así el test decide cuándo llega cada página, falla o se cierra.
+class _ControlledRepository implements PokemonRepository {
+  final List<int> requestedOffsets = [];
+  final List<StreamController<Resource<PokemonPage>>> _all = [];
+  final Map<int, StreamController<Resource<PokemonPage>>> _latest = {};
+
+  /// Stream del último pedido hecho para [offset].
+  StreamController<Resource<PokemonPage>> page(int offset) => _latest[offset]!;
+
+  @override
+  Stream<Resource<PokemonPage>> watchPage(
+    int offset, {
+    bool forceRefresh = false,
+  }) {
+    requestedOffsets.add(offset);
+    final StreamController<Resource<PokemonPage>> controller =
+        StreamController<Resource<PokemonPage>>();
+    _all.add(controller);
+    _latest[offset] = controller;
+    return controller.stream;
+  }
+
+  @override
+  Stream<Resource<PokemonDetail>> watchDetail(
+    int id, {
+    bool forceRefresh = false,
+  }) => throw UnimplementedError('El listado no pide detalles');
+
+  Future<void> dispose() async {
+    for (final StreamController<Resource<PokemonPage>> c in _all) {
+      await c.close();
+    }
+  }
+}
+
+final DateTime _fetchedAt = DateTime.utc(2026, 12, 4, 12);
+
+List<PokemonSummary> _items(int offset, int count) => [
+  for (var i = 1; i <= count; i++)
+    PokemonSummary(
+      id: offset + i,
+      name: 'mon${offset + i}',
+      spriteUrl: 'https://example.invalid/sprites/${offset + i}.png',
+    ),
+];
+
+ResourceData<PokemonPage> _data(int offset, {int count = 30}) => ResourceData(
+  value: PokemonPage(offset: offset, items: _items(offset, count)),
+  source: DataSource.network,
+  fetchedAt: _fetchedAt,
+);
+
+const ResourceFailure<PokemonPage> _offline = ResourceFailure(
+  failure: NetworkFailure(),
+);
+
+Widget _host(PokemonRepository repository) {
+  return RepositoryProvider<PokemonRepository>.value(
+    value: repository,
+    child: MaterialApp(
+      theme: buildLightTheme(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('es'),
+      home: const PokemonListPage(),
+    ),
+  );
+}
+
+void main() {
+  late _ControlledRepository repository;
+  final AppLocalizations l10n = lookupAppLocalizations(const Locale('es'));
+
+  setUp(() {
+    repository = _ControlledRepository();
+  });
+
+  tearDown(() async {
+    await repository.dispose();
+  });
+
+  /// Pantalla de un teléfono, para que la lista tenga un alto real.
+  void usePhoneSize(WidgetTester tester) {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+  }
+
+  /// Baja hasta el final de lo que haya en la lista.
+  Future<void> scrollToEnd(WidgetTester tester) async {
+    await tester.drag(find.byType(ListView), const Offset(0, -10000));
+    await tester.pump();
+    await tester.pump();
+  }
+
+  testWidgets('carga, después muestra la lista de la primera página', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(_host(repository));
+
+    expect(find.byType(ListSkeleton), findsOneWidget);
+    expect(find.byType(PokemonCard), findsNothing);
+
+    repository.page(0).add(_data(0));
+    await tester.pump();
+
+    expect(find.byType(ListSkeleton), findsNothing);
+    expect(find.text('#001'), findsOneWidget);
+    expect(find.text('Mon1'), findsOneWidget);
+  });
+
+  testWidgets(
+    'error al cargar la primera página: reintentar y luego la lista',
+    (tester) async {
+      usePhoneSize(tester);
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_offline);
+      await tester.pump();
+
+      expect(find.text(l10n.errorNoConnectionTitle), findsOneWidget);
+      expect(find.text(l10n.retry), findsOneWidget);
+
+      await tester.tap(find.text(l10n.retry));
+      await tester.pump();
+
+      expect(find.byType(ListSkeleton), findsOneWidget);
+      expect(repository.requestedOffsets, [0, 0]);
+
+      repository.page(0).add(_data(0));
+      await tester.pump();
+
+      expect(find.text(l10n.errorNoConnectionTitle), findsNothing);
+      expect(find.text('#001'), findsOneWidget);
+    },
+  );
+
+  testWidgets('sin Pokémon en la respuesta muestra el estado vacío', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(_host(repository));
+
+    repository.page(0).add(_data(0, count: 0));
+    await tester.pump();
+
+    expect(find.text(l10n.emptyTitle), findsOneWidget);
+    expect(find.byType(ListErrorView), findsNothing);
+    expect(find.byType(PokemonCard), findsNothing);
+  });
+
+  testWidgets(
+    'lo cargado no llena la pantalla: pide la página siguiente sola',
+    (tester) async {
+      usePhoneSize(tester);
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0, count: 3));
+      await tester.pump();
+      await tester.pump();
+
+      expect(repository.requestedOffsets, [0, 3]);
+    },
+  );
+
+  testWidgets('al llegar al final de lo cargado pide la página siguiente', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(_host(repository));
+
+    repository.page(0).add(_data(0));
+    await tester.pump();
+
+    await scrollToEnd(tester);
+
+    expect(repository.requestedOffsets, [0, 30]);
+    expect(find.byType(LoadingMoreBar), findsOneWidget);
+
+    repository.page(30).add(_data(30));
+    await tester.pump();
+
+    expect(find.byType(LoadingMoreBar), findsNothing);
+    expect(repository.requestedOffsets, [0, 30]);
+  });
+
+  testWidgets(
+    'no repite la carga de la página siguiente mientras está en curso',
+    (tester) async {
+      usePhoneSize(tester);
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0));
+      await tester.pump();
+
+      await scrollToEnd(tester);
+      await tester.drag(find.byType(ListView), const Offset(0, -200));
+      await tester.pump();
+      await tester.drag(find.byType(ListView), const Offset(0, -200));
+      await tester.pump();
+
+      expect(repository.requestedOffsets, [0, 30]);
+    },
+  );
+
+  testWidgets(
+    'falla al cargar más: lo cargado sigue y el reintento va al pie',
+    (tester) async {
+      usePhoneSize(tester);
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0));
+      await tester.pump();
+      await scrollToEnd(tester);
+
+      repository.page(30).add(_offline);
+      await tester.pump();
+
+      expect(find.text(l10n.loadMoreOffline), findsOneWidget);
+      expect(find.byType(PokemonCard), findsWidgets);
+      expect(find.byType(LoadingMoreBar), findsNothing);
+
+      await scrollToEnd(tester);
+      await tester.tap(find.text(l10n.retry));
+      await tester.pump();
+
+      expect(repository.requestedOffsets, [0, 30, 30]);
+      expect(find.text(l10n.loadMoreOffline), findsNothing);
+
+      repository.page(30).add(_data(30));
+      await tester.pump();
+
+      expect(find.text(l10n.loadMoreOffline), findsNothing);
+      expect(find.text(l10n.retry), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'al final de la Pokédex no pide más y muestra el fin de la lista',
+    (tester) async {
+      usePhoneSize(tester);
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0, count: 1025));
+      await tester.pump();
+
+      for (
+        var i = 0;
+        i < 300 && find.text(l10n.endOfList).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.drag(find.byType(ListView), const Offset(0, -3000));
+        await tester.pump();
+      }
+
+      expect(find.text(l10n.endOfList), findsOneWidget);
+      expect(repository.requestedOffsets, [0]);
+    },
+  );
+}
