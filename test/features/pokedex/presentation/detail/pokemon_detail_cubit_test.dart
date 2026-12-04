@@ -185,4 +185,38 @@ void main() {
     act: (cubit) => cubit.load(),
     expect: () => const [DetailError(failure: UnexpectedFailure())],
   );
+
+  test('el future de load se completa tras un retry en medio', () async {
+    final stalled = StreamController<Resource<PokemonDetail>>();
+    when(() => repository.watchDetail(25)).thenAnswer((_) => stalled.stream);
+    final cubit = buildCubit();
+
+    var firstDone = false;
+    final first = cubit.load().then((_) => firstDone = true);
+    await pumpEventQueue();
+    expect(firstDone, isFalse);
+
+    when(
+      () => repository.watchDetail(25),
+    ).thenAnswer((_) => Stream.value(_fromNetwork()));
+    await cubit.retry();
+    await first;
+
+    expect(firstDone, isTrue);
+    await cubit.close();
+    await stalled.close();
+  });
+
+  test('el future de load se completa después de close', () async {
+    final stalled = StreamController<Resource<PokemonDetail>>();
+    when(() => repository.watchDetail(25)).thenAnswer((_) => stalled.stream);
+    final cubit = buildCubit();
+
+    final load = cubit.load();
+    await pumpEventQueue();
+    await cubit.close();
+    await load;
+
+    await stalled.close();
+  });
 }

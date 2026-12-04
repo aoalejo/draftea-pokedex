@@ -24,20 +24,37 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
   final PokemonRepository _repository;
   final PokemonSummary? _preview;
   StreamSubscription<Resource<PokemonDetail>>? _subscription;
+  Completer<void>? _pending;
 
-  /// Escucha el repositorio. El future termina cuando el stream se cierra.
+  /// Escucha el repositorio. El future se completa cuando el stream termina,
+  /// da error o la suscripción se cancela (por [retry] o [close]).
   Future<void> load() async {
-    await _subscription?.cancel();
+    await _cancelSubscription();
     final done = Completer<void>();
+    _pending = done;
     _subscription = _repository
         .watchDetail(id)
         .listen(
           _onResource,
-          onError: (Object error, StackTrace stackTrace) =>
-              _onFailure(const UnexpectedFailure()),
-          onDone: done.complete,
+          onError: (Object error, StackTrace stackTrace) {
+            _onFailure(const UnexpectedFailure());
+            _completePending();
+          },
+          onDone: _completePending,
         );
     return done.future;
+  }
+
+  Future<void> _cancelSubscription() async {
+    _completePending();
+    await _subscription?.cancel();
+    _subscription = null;
+  }
+
+  void _completePending() {
+    final pending = _pending;
+    _pending = null;
+    if (pending != null && !pending.isCompleted) pending.complete();
   }
 
   /// Vuelve a mostrar el estado de carga con la vista previa y consulta de nuevo.
@@ -67,7 +84,7 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
 
   @override
   Future<void> close() async {
-    await _subscription?.cancel();
+    await _cancelSubscription();
     return super.close();
   }
 }
