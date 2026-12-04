@@ -175,6 +175,27 @@ Lo que se atajó en la tercera tanda:
 - **Cambio de proceso:** desde acá, Alejo no revisa PRs. El agente principal mergea con la aprobación de Sonnet y solo le escala lo que pide una decisión suya (D33).
 - **Integración:** después de los 3 merges, `analyze` sale limpio y pasan los 131 tests.
 
+Cuarta tanda: PR-05, PR-07, PR-15 y PR-17b, ya sin revisión de Alejo (D33). Mergea el agente principal con la aprobación de Sonnet.
+
+| PR | Implementación (Haiku) | Revisión Sonnet | Lo que se atajó en el camino |
+|---|---|---|---|
+| [#9](https://github.com/aoalejo/draftea-pokedex/pull/9) · PR-17b `ConnectivityCubit` | 2 commits (T039 y una corrección), 266 líneas | Aprobado | El Cubit arrancaba siempre "online". |
+| [#10](https://github.com/aoalejo/draftea-pokedex/pull/10) · PR-05 DTO de página | 1 commit (T016), 221 líneas | Aprobado | Partido solo por el Haiku (530 líneas). |
+| [#11](https://github.com/aoalejo/draftea-pokedex/pull/11) · PR-15b fuente local robusta | 1 commit (D35), 127 líneas | Aprobado | — |
+| [#12](https://github.com/aoalejo/draftea-pokedex/pull/12) · PR-15 loader de caché | 1 commit (T036), 406 líneas | Aprobado | El loader solo medía 523; se compactó el test. |
+| [#13](https://github.com/aoalejo/draftea-pokedex/pull/13) · PR-07 imagen y tarjeta | 2 commits (T020–T021), 313 líneas | Aprobado | Partido solo por el Haiku (707 líneas). |
+| [#14](https://github.com/aoalejo/draftea-pokedex/pull/14) · PR-05b fuente remota | 1 commit (T017), 309 líneas | Aprobado | — |
+| [#15](https://github.com/aoalejo/draftea-pokedex/pull/15) · PR-07b vistas de estado | 1 commit (T022), 394 líneas | Aprobado | — |
+
+Lo que se atajó en la cuarta tanda:
+- **Sugerencia de Sonnet que en realidad era una falla:** Sonnet aprobó el PR-17b, pero anotó como sugerencia que el Cubit arranca siempre en "online". El agente principal vio que, si el Cubit se crea después de que el monitor ya detectó que no hay red, se queda en "online" para siempre. Eso rompe FR-015, así que pidió la corrección antes del merge.
+- **Partición automática:** con la regla nueva, los Haiku partieron solos el PR-05 y el PR-07 en el límite entre tareas, sin consultar.
+  - El PR-15 no se podía partir así, porque el loader solo pasaba de 500. Se separó el endurecimiento de la fuente local, que no depende del loader, y se compactó el test del loader sin sacar escenarios.
+  - Las mitades independientes (PR-07b, PR-15b) se abrieron en paralelo.
+- **Hueco entre fichas:** ninguna ficha creaba el monitor de conexión, sumaba su interceptor a `dio` ni lo liberaba. Se agregó a T040.
+- **Duda visual sin escalar:** la ficha pide el número de fondo de la tarjeta en blanco semitransparente, y en tema claro casi no se ve hasta que entre el tinte de T050. Se mantuvo lo que pidió Alejo, y se vuelve a mirar con el tinte.
+- **Integración:** después de los 7 merges, `analyze` sale limpio y pasan los 203 tests.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
