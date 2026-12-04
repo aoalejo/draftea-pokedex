@@ -11,17 +11,21 @@ Challenge técnico para el puesto **Senior Mobile Engineer (Flutter)** de Drafte
 - **Timebox:** 1 día de desarrollo efectivo. **Entrega: viernes 4/12/2026, 15:59 (hora de Argentina).** Apuntar a terminar el jueves a la noche y dejar el viernes a la mañana para README, pruebas en dispositivos y revisión de commits.
 - **Quién evalúa:** el equipo de ingeniería, que después hace una entrevista técnica sobre **cómo lo hiciste y cómo lo pensaste**. La empresa trabaja AI-first y fomenta usar IA: lo que se evalúa es el criterio, no si escribiste cada línea a mano.
 
-## Cómo trabajamos: Spec Kit primero
+## Cómo trabajamos: Spec Kit + grill-with-docs
+
+**Toda decisión de arquitectura la valida Alejo.** El agente propone (con su recomendación y la alternativa que descarta) y espera la respuesta; nunca la deja como decidida en la spec, el plan, un ADR ni el código. Los valores por defecto que el agente toma en una spec son propuestas pendientes hasta el siguiente grill.
 
 No se escribe código de features sin spec, plan y tareas. Orden:
 
 1. `/speckit-constitution`: ya está escrita. Solo se toca si cambia un principio (y se anota en `docs/DECISIONS.md`).
 2. `/speckit-specify`: una sola feature, "Pokédex con listado paginado, detalle y offline", a partir de `challenge/ENUNCIADO.md`. Historias priorizadas (P1 listado online, P2 detalle, P3 offline, P4 responsive/web/landscape) y una sección explícita de **fuera de alcance**.
-3. `/speckit-clarify`: solo si quedan ambigüedades reales. Decisiones por defecto razonables > preguntas.
-4. `/speckit-plan`: stack, estructura de carpetas, modelo de datos, contratos de repositorio, estrategia de caché y de imágenes, plan de tests. Cada dependencia justificada.
+3. `/grill-with-docs` sobre la spec (reemplaza a `/speckit-clarify`): entrevista por rondas, una pregunta numerada por decisión con la recomendación del agente. Lo que Alejo responde se escribe en la spec en el momento.
+4. `/speckit-plan`: stack, estructura de carpetas, modelo de datos, contratos de repositorio, estrategia de caché y de imágenes, plan de tests. Cada dependencia justificada. El agente arma un borrador y **cada decisión de arquitectura pasa por un `/grill-with-docs`** antes de que el plan se dé por cerrado.
 5. `/speckit-tasks`: tareas chicas (≤ 1 h cada una), ordenadas para tener **algo entregable lo antes posible**: primero el listado online con estados, después detalle, después offline, después responsive y web, al final pulido.
 6. `/speckit-analyze`: consistencia entre spec, plan, tareas y constitución antes de implementar.
 7. `/speckit-implement`: tarea por tarea, con tests y un commit por tarea.
+
+Skills de grill (de [mattpocock/skills](https://github.com/mattpocock/skills), MIT, fijadas al commit `447ca70`): `grill-with-docs` solo invoca `grilling` (la entrevista) y `domain-modeling` (glosario y ADRs). En este repo el glosario va en `docs/GLOSSARY.md` (no en `CONTEXT.md`), y los ADRs en `docs/adr/`, enlazados desde `docs/DECISIONS.md`.
 
 Si el tiempo aprieta, se recorta alcance en la spec (y se anota en "Pendientes" del README); nunca se saltea el paso de tests de Cubits y repositorio.
 
@@ -62,11 +66,17 @@ Reglas:
 - Estados inmutables con `Equatable` (o `sealed class` + `==`). Nada de `bool isLoading` sueltos que puedan contradecirse.
 - Errores tipados (`NetworkFailure`, `NotFoundFailure`, `UnexpectedFailure`); la UI muestra mensajes humanos y un botón de reintentar.
 
+## Modo de trabajo
+- Antes de cada comando de Spec Kit (specify, plan, tasks) hay una ronda de preguntas con la skill `grilling`; las decisiones las toma Alejo.
+- Nunca pasar al siguiente comando de Spec Kit sin su OK explícito.
+- Las decisiones se registran en docs/DECISIONS.md.
+- Cuando el grill trate el esquema visual (tipografía, colores, layouts, pulido), cada opción viene con un mockup HTML simple en `docs/mockups/` que muestre lo que se propone.
+
 ## Decisiones clave ya pensadas (validarlas en el plan)
 
 - **Imágenes sin N+1:** cada resultado del listado trae `url` (`…/pokemon/25/`). Se extrae el id de ahí y la imagen se arma como `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/{id}.png` (o `…/sprites/pokemon/{id}.png` para el thumbnail chico). Cero requests extra. **Verificar en web** que la imagen carga (CORS) y que hay placeholder y fallback de error.
 - **Paginación:** `limit=20` (o 30), `offset` creciente, scroll infinito con "cargar más" de respaldo; se para cuando `next == null`. Evitar requests duplicados si llega otro evento de scroll mientras carga.
-- **Offline:** se guardan las páginas ya vistas del listado y los detalles abiertos, con `schemaVersion` y `fetchedAt`. Flujo: emitir lo cacheado → pedir remoto → si llega, reemplazar y guardar; si falla y había caché, mostrar caché + aviso "sin conexión"; si falla sin caché, estado de error con reintentar. Remoto gana siempre (la API es de solo lectura).
+- **Offline:** se guardan las páginas ya vistas del listado y los detalles abiertos, con `schemaVersion` y `fetchedAt`. Flujo (decidido en D2 de `docs/DECISIONS.md`): si lo guardado está vigente (24 h, lo que declara la API) se muestra sin consultar; si venció, se muestra y se revalida, y si llega algo nuevo se reemplaza y se guarda; si falla sin caché, estado de error con reintentar. El aviso "Sin conexión, datos descargados hace XX horas" depende del estado de red, no de si hubo consulta. Deslizar para refrescar fuerza la consulta. Remoto gana siempre (la API es de solo lectura).
 - **Responsive:** breakpoint (p. ej. 600 y 1024 px). Mobile: lista de una columna → detalle en otra pantalla. Tablet/desktop: grilla y, si da el tiempo, master-detail. Landscape: grilla con más columnas. En web: hover, cursor de mano, scroll con rueda, ancho máximo de contenido.
 - **Detalle "relevante":** imagen grande, número, tipos, altura y peso, stats base con barras, habilidades.
 

@@ -1,12 +1,70 @@
 # Uso de IA
 
-Cómo se usó IA en este challenge (Draftea trabaja AI-first y lo fomenta).
+Cómo se usó IA en este challenge (Draftea trabaja AI-first y lo fomenta). Se actualiza al cerrar cada etapa, no al final.
 
 ## Flujo
-Spec Kit (spec → plan → tareas → implementación) con Claude Code. Cada tarea se implementa con tests y se revisa antes del commit.
+
+Spec Kit (spec → plan → tareas → implementación) combinado con `grill-with-docs`, con Claude Code. **El agente propone y Alejo decide:** cada decisión de arquitectura se le presenta como pregunta, con la recomendación del agente, y no se da por tomada hasta que él responde. Cada tarea se implementa con tests y se revisa antes del commit.
+
+## Herramientas
+
+- **Claude Code** (Claude Opus 5.5), en la app de escritorio.
+- **Spec Kit 1.4.4**: skills `speckit-*` en `.claude/skills/`.
+- **Skills de grill** de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `447ca70`): `grill-with-docs`, que invoca a `grilling` (entrevista por rondas) y `domain-modeling` (glosario y ADRs).
+
+## Bitácora por etapa
+
+### 1. Scaffold (3/12)
+
+- **Delegado:** el commit inicial del scaffold.
+- **Qué hizo el agente antes de commitear:** revisó qué entraba (`challenge/` y `e2e/.env` ignorados, sin secretos en `.claude/` ni en `e2e/.env.example`), corrió `flutter analyze` (limpio) y `flutter test` (verde).
+- **Decisión de Alejo:** el mensaje, `chore: scaffold Flutter project with Spec Kit`. El agente le agregó el trailer `Co-Authored-By: Claude`.
+
+### 2. Especificación con `/speckit-specify` (3/12)
+
+- **Input de Alejo:** las historias P1 a P4 y lo que queda fuera de alcance.
+- **Qué generó el agente:** `specs/001-pokedex-list-detail-offline/spec.md` (4 historias, 29 requisitos, 9 criterios de éxito) y su checklist de calidad. Creó a mano la rama `001-pokedex-list-detail-offline`, porque el hook de git de Spec Kit no está instalado.
+- **Conflicto que detectó el agente:** `docs/PLAN.md` incluía extras visuales (Hero, barras animadas, loader con una Pokébola) y el input deja "animaciones elaboradas" fuera de alcance. Propuso tratarlos como pulido opcional, no como requisito. **Pendiente de validar.**
+- **Autorrevisión:** en la primera pasada del checklist, el agente encontró 4 fallas propias (dos requisitos sin escenario de aceptación, teclado y accesibilidad; un "ancho máximo" que no se podía medir; y la jerga "deep link") y las corrigió.
+- **Valores por defecto que propuso el agente, pendientes del grill:** páginas de 20; vigencia de 24 h (la que declara la API); timeout de 15 s; cortes en 600 y 1024 px; ancho máximo de 1200 px; interfaz en español, con tipos y estadísticas traducidos y habilidades sin traducir; altura y peso en m y kg; incluir las formas alternativas; guardar solo lo que muestra la UI; el master-detail como primer recorte si falta tiempo.
+
+### 3. Cambio de proceso: Spec Kit + grill-with-docs (4/12)
+
+- **Pedido de Alejo:** validar él toda decisión de arquitectura, documentar el uso de IA sobre la marcha y sumar `grill-with-docs` al proyecto.
+- **Qué hizo el agente:** bajó la skill fijada a un commit y la leyó entera antes de instalarla. Vio que es un envoltorio que llama a otras dos skills (`grilling` y `domain-modeling`), así que instaló las tres con su licencia MIT. Dejó afuera los `agents/openai.yaml`, que son para Codex.
+- **Cambio en el flujo** (en `CLAUDE.md`): `/grill-with-docs` reemplaza a `/speckit-clarify` después de la spec y se corre también sobre el borrador del plan.
+
+### 4. Grill de la spec con `/grill-with-docs` (4/12)
+
+- **Reglas de Alejo:** ningún comando de Spec Kit ni código sin su OK; rondas de hasta 5 preguntas, cada una con la recomendación del agente; el diff de la spec se muestra antes de aplicarlo; máximo 3 rondas por paso; lo no crítico va como pendiente.
+- **Cómo fue:** 3 rondas (13 preguntas) y un cierre. Salieron las decisiones D1 a D10 en `docs/DECISIONS.md` y el glosario en `docs/GLOSSARY.md`.
+- **Dónde Alejo eligió distinto de lo que recomendaba el agente:**
+  - **Pulido visual:** el agente proponía una historia P5 con criterios; Alejo lo dejó opcional, al final, con un grill propio (D1).
+  - **Fluidez:** el agente aceptaba bajar el criterio de 60 fps si no había teléfono; Alejo decidió medir todo en un Redmi Note 13 Pro+ y un iPhone 11 (D4).
+  - **Pendientes:** el agente proponía dejar afuera deslizar para refrescar y la CSP; Alejo los subió a requisitos (D5).
+  - **Fuentes:** incluirlas en la app en lugar de descargarlas fue idea de Alejo (D7).
+  - **Carga:** la investigación recomendaba esqueletos estáticos; Alejo pidió una animación sutil (D6). También movió el disparo de la página siguiente al ítem 20 de cada 30.
+  - **Variaciones e idioma:** el agente proponía cortar en el #1025 y dejar el idioma como pendiente. Alejo sumó "Mostrar variaciones" e inglés como baja prioridad, y la preparación para traducir como requisito (D9, D10).
+- **Investigación delegada:** dos agentes Haiku buscaron valores por defecto con fuentes (Material 3, Flutter, NN/g, MDN, la propia API). De ahí salieron los cortes en 600, 840 y 1200 px (en vez de 600 y 1024), la grilla por ancho de tarjeta, el timeout separado de 10 y 15 s, el formato de antigüedad y el botón "Refrescar" en web.
+- **Verificación del agente principal:** antes de usar lo que trajeron los subagentes, lo chequeó contra la API (1351 entradas, 1025 especies, 326 variaciones desde el #10001, nombres en español de tipos y estadísticas) y contra el SDK de Flutter (el service worker *offline-first* de `flutter build web`).
+- **Contradicciones que detectó el agente:**
+  - `CLAUDE.md` y `PLAN.md` no coincidían en si revalidar siempre o respetar la vigencia (resuelto en D2).
+  - El pulido de `PLAN.md` chocaba con "animaciones elaboradas" fuera de alcance (D1).
+- **Resultado:** la spec quedó con 35 requisitos, una sección Low Priority y el checklist revalidado. `/speckit-clarify` no hizo falta.
 
 ## Qué se verificó a mano
 
+(Se completa al probar en dispositivos.)
+
 ## Errores del agente detectados y cómo
 
+- **Comando mal armado:** el primer intento de correr `flutter analyze` falló porque zsh no separa en palabras una variable con `"fvm flutter"`. El agente lo vio en el error y lo corrigió en el siguiente intento.
+- **Calidad de la spec:** las 4 fallas que el agente detectó con su propio checklist (ver etapa 2).
+- **Valores arbitrarios en la spec inicial:** el corte en 1024 px y las páginas de 20 no salían de ninguna guía. Lo mostró la investigación de la etapa 4 (D6).
+- **Spec inicial contradictoria:** incluía las formas alternativas en el listado y, a la vez, ponía "formas" fuera de alcance. El agente lo notó al explicar la pregunta de las variaciones (D9).
+- **Pedido incompleto a un subagente:** al lanzar la investigación, el agente no le pasó la decisión de no traducir nombres (D5, tomada en el mismo mensaje), y el subagente volvió recomendando traducir las habilidades. Se detectó al cruzar el informe con `DECISIONS.md` y se descartó.
+
 ## Prompts y decisiones relevantes
+
+- **`/speckit-specify`:** "Pokédex en Flutter (iOS, Android y Web) a partir de challenge/ENUNCIADO.md. Historias priorizadas: P1 listado online paginado con estados loading/error/empty e imagen sin N+1; P2 detalle desde /pokemon/{id}; P3 offline con datos persistidos; P4 responsive (2 layouts), landscape y navegación web con URLs. Fuera de alcance: búsqueda, favoritos, filtros por tipo, animaciones elaboradas."
+- **Regla de trabajo:** "toda decisión de arquitectura debo validarla yo" (Alejo, 4/12).

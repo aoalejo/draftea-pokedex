@@ -36,7 +36,13 @@
   - FR-028 (etiquetas accesibles) no tenía escenario → se agregó US1 escenario 8.
   - "Ancho cómodo de leer" no era medible → 1200 px en US4 escenario 7 y FR-025.
   - "Deep link" en Edge Cases era jerga → "Link directo".
-- Iteración 2: todos los ítems pasan.
+- Iteración 2 (3/12): todos los ítems pasan.
 - La PokéAPI se nombra a propósito en Assumptions: es una dependencia de negocio que exige el enunciado, no una elección de implementación.
 - FR-029 (privacidad) se verifica por revisión, no por un escenario de usuario.
 - Sin marcadores [NEEDS CLARIFICATION]: los huecos se cubrieron con valores por defecto (ver Assumptions). **Esos valores son propuestas del agente y se validan con `/grill-with-docs` antes de `/speckit-plan`.**
+- Iteración 3 (4/12, después del grill, decisiones D1 a D10): todos los ítems siguen pasando.
+  - Los requisitos nuevos tienen escenario: FR-030 (US3, escenarios 9 y 10), FR-031 (US3-5), FR-032 (US2-2 y el caso borde de reducir movimiento) y FR-019 ampliado (US3-11).
+  - FR-033 (fuentes), FR-034 (CSP) y FR-035 (preparada para traducirse) se verifican por revisión y por tests: sin pedidos de fuentes al iniciar, consola sin bloqueos de CSP, ningún texto de la interfaz escrito en el código.
+  - Las menciones de "Material 3 y Flutter" (en Assumptions, puntos de corte) y de "CSP" (FR-034) son atribución de la fuente y nombre del estándar, no detalles de implementación. Se dejan a propósito.
+  - La sección "Low Priority" acota el alcance opcional, y cada ítem exige un grill propio antes de empezarlo.
+- `/speckit-clarify` no hace falta: el grill resolvió todas las ambigüedades.
