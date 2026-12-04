@@ -126,6 +126,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** `cached_network_image` en mobile (guarda en disco lo visto y lo muestra sin red) e `Image.network` en web (caché del navegador). En los dos, un reemplazo del mismo tamaño mientras carga y otro si falla. Queda documentado que en web, pasados 5 minutos sin red, una imagen puede mostrar el reemplazo.
 - **Descartado:** cachear las imágenes con un service worker propio en web (más trabajo y más riesgo).
 - **Origen:** ronda 2 de arquitectura (4/12).
+- **Ajuste (Alejo, 4/12, prueba en Android):** en mobile, el reemplazo de carga es transparente y el fundido dura 150 ms. Antes era un cuadrado gris con un fundido de 1 s, que dejaba un velo sobre la imagen. Se descartó un fundido propio con `Image` y `CachedNetworkImageProvider` (opción C): con este ajuste alcanzó.
 
 ## D17 · Localización con `gen-l10n`
 
