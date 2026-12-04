@@ -100,10 +100,20 @@ class DetailHeader extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(16, 24, 16, 24),
         child: Column(
           children: <Widget>[
-            PokemonImage(
-              url: imageUrl,
-              size: imageSize,
-              semanticLabel: displayed,
+            // D43: el lugar del artwork siempre mide 200 px, también con la vista
+            // previa, así que al llegar el artwork no cambia ningún tamaño.
+            SizedBox.square(
+              dimension: _artworkSize,
+              child: Center(
+                child: Hero(
+                  tag: 'pokemon-image-$id',
+                  child: PokemonImage(
+                    url: imageUrl,
+                    size: imageSize,
+                    semanticLabel: displayed,
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             Text(

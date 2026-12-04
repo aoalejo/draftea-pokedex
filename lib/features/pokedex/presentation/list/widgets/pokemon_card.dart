@@ -129,10 +129,13 @@ class _PokemonCardState extends State<PokemonCard> {
                         shape: BoxShape.circle,
                         border: Border.all(color: scheme.primary, width: 3),
                       ),
-                      child: PokemonImage(
-                        url: widget.summary.spriteUrl,
-                        size: 76,
-                        semanticLabel: name,
+                      child: Hero(
+                        tag: 'pokemon-image-${widget.summary.id}',
+                        child: PokemonImage(
+                          url: widget.summary.spriteUrl,
+                          size: 76,
+                          semanticLabel: name,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),

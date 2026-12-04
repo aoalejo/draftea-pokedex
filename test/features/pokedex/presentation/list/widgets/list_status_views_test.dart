@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
+import 'package:pokedex/features/pokedex/presentation/widgets/type_pill.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
 Widget _host(Widget child, {bool reduceMotion = false}) => MaterialApp(
@@ -157,34 +158,24 @@ void main() {
   });
 
   group('LoadingMoreBar', () {
-    testWidgets('animada cuando no hay reducir movimiento', (tester) async {
+    testWidgets('muestra tres píldoras de tipos distintos', (tester) async {
       await tester.pumpWidget(_host(const LoadingMoreBar()));
 
-      expect(
-        tester
-            .widget<LinearProgressIndicator>(
-              find.byType(LinearProgressIndicator),
-            )
-            .value,
-        isNull,
-      );
+      final Set<String> labels = <String>{
+        for (final TypePill pill in tester.widgetList<TypePill>(
+          find.byType(TypePill),
+        ))
+          pill.label,
+      };
+      expect(labels, hasLength(3));
     });
 
-    testWidgets('con reducir movimiento queda estática al 100 %', (
-      tester,
-    ) async {
+    testWidgets('con reducir movimiento no anima', (tester) async {
       await tester.pumpWidget(
         _host(const LoadingMoreBar(), reduceMotion: true),
       );
 
-      expect(
-        tester
-            .widget<LinearProgressIndicator>(
-              find.byType(LinearProgressIndicator),
-            )
-            .value,
-        1,
-      );
+      expect(tester.hasRunningAnimations, isFalse);
     });
   });
 }

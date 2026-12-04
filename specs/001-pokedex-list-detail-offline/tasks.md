@@ -753,7 +753,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~350 líneas sin generados. Si pasa de 500, se parte en: inglés y formato por un lado, y selector y persistencia por otro.
   - **Commit:** `feat(l10n): add English with a language selector`
 
-- [ ] T067 Hero, barras animadas e indicador de tipos (PR-34, D40)
+- [x] T067 Hero, barras animadas e indicador de tipos (PR-34, D40)
   - **Caso de uso:** darle continuidad al paso del listado al detalle y un toque "Pokémon" a la carga.
   - **Éxito:**
     - **Hero:** el sprite de `pokemon_card.dart` y la imagen de `detail_header.dart` comparten `Hero(tag: 'pokemon-image-$id')`.
