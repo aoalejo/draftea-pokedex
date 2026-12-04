@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
+import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/presentation/widgets/pokemon_image.dart';
@@ -102,14 +103,16 @@ class _PokemonCardState extends State<PokemonCard> {
                 top: -6,
                 child: Text(
                   formatNumber(widget.summary.id),
-                  style: TextStyle(
-                    fontSize: 64,
-                    fontWeight: FontWeight.w700,
-                    // D37: blanco en tema oscuro; en claro, gris oscuro suave,
-                    // porque el blanco no se ve sobre el tinte claro.
-                    color: scheme.brightness == Brightness.dark
-                        ? Colors.white.withValues(alpha: 0.5)
-                        : Colors.black.withValues(alpha: 0.1),
+                  style: rubik(
+                    TextStyle(
+                      fontSize: 64,
+                      // D37: blanco en tema oscuro; en claro, gris oscuro suave,
+                      // porque el blanco no se ve sobre el tinte claro.
+                      color: scheme.brightness == Brightness.dark
+                          ? Colors.white.withValues(alpha: 0.5)
+                          : Colors.black.withValues(alpha: 0.1),
+                    ),
+                    weight: 700,
                   ),
                 ),
               ),
@@ -139,7 +142,11 @@ class _PokemonCardState extends State<PokemonCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall,
+                      style: rubik(
+                        Theme.of(context).textTheme.titleSmall ??
+                            const TextStyle(),
+                        weight: 700,
+                      ),
                     ),
                   ],
                 ),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
@@ -71,7 +72,10 @@ class StatBars extends StatelessWidget {
                       child: Text(
                         '${stat.value}',
                         textAlign: TextAlign.end,
-                        style: theme.textTheme.titleSmall,
+                        style: rubik(
+                          theme.textTheme.titleSmall ?? const TextStyle(),
+                          weight: 500,
+                        ),
                       ),
                     ),
                   ],
