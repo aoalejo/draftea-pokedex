@@ -420,5 +420,5 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - **Alto:** 120 px a escala de texto 1, en lugar de 150.
   - **Grilla:** la misma tarjeta en todos los anchos. Para que el número no pise el círculo, las columnas se cuentan con un ancho mínimo de tarjeta de 300 px, en vez del máximo de 200 de D6. Ejemplos: 1 columna por debajo de 600 px, 2 a 700 px, 3 a 1024 px y 3 a partir de 1200 px.
 - **Descartado:** 150 px de alto (V12 B), porque se ve pesada. Horizontal solo en el teléfono (V12 C), porque deja dos diseños para mantener.
-- **Ajuste del agente, a validar:** el mockup decía "hasta 340 px". Con un máximo, a 768 px salían 3 columnas de unos 237 px y el número no entraba. Por eso la cuenta usa un mínimo de 300 px.
+- **Ajuste del agente (validado por Alejo):** el mockup decía "hasta 340 px". Con un máximo, a 768 px salían 3 columnas de unos 237 px y el número no entraba. Por eso la cuenta usa un mínimo de 300 px.
 - **Origen:** propuesta de Alejo y mockup `docs/mockups/v12-tarjeta-horizontal.html` (4/12).
