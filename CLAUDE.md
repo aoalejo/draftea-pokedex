@@ -74,8 +74,8 @@ Reglas:
 - Los HTML de los mockups los arma un subagente Haiku, en paralelo cuando son varios. El agente principal escribe el pedido de cada uno y revisa el resultado en el navegador antes de mostrarlo.
 - **Implementación con agentes:**
   - Cada tarea de `tasks.md` tiene que estar definida al punto de que un agente Haiku la implemente sin adivinar: caso de uso, definición de éxito verificable, archivos que toca y tamaño estimado.
-  - Un agente Sonnet revisa cada PR y, con su aprobación, el agente principal lo mergea. A Alejo solo se le escalan los hallazgos que piden una decisión suya (D33); mientras tanto se sigue con lo que no dependa de ella.
-  - Las iteraciones son chicas: cada PR apunta a menos de 400 líneas y se parte recién si llega a 500 (D29).
+  - Un agente Sonnet revisa cada PR.
+  - Las iteraciones son chicas: cada PR, de menos de 400 líneas.
   - Cómo se cuentan las líneas y cómo se arman los PRs se define en la ronda de orden y recortes, antes de `/speckit-tasks`.
 
 ## Decisiones clave ya pensadas (validarlas en el plan)

@@ -754,14 +754,17 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-07b | `pr/07b-list-status` | T022 | 390 | PR-02b, PR-03 | PR-07 |
 | PR-08 | `pr/08-list-page-app` | T023–T024 | 290 | PR-06, PR-07, PR-07b | PR-14 |
 | PR-09 | `pr/09-list-tests` | T025–T026 | 280 | PR-08 | PR-10, PR-12 |
-| PR-10 | `pr/10-detail-data` | T027–T028 | 290 | PR-06 | PR-09, PR-12 |
-| PR-11 | `pr/11-detail-cubit-route` | T029–T030 | 290 | PR-08, PR-10 | PR-12 |
-| PR-12 | `pr/12-detail-widgets` | T031 | 220 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
+| PR-10 | `pr/10-detail-dto` | T027 | 300 | PR-02 | PR-06, PR-11 |
+| PR-10b | `pr/10b-detail-remote` | T028 | 250 | PR-06, PR-10 | PR-09, PR-12 |
+| PR-11 | `pr/11-detail-cubit` | T029 | 250 | PR-02b | PR-06, PR-10 |
+| PR-11b | `pr/11b-detail-route` | T030 | 200 | PR-08 | PR-12 |
+| PR-12 | `pr/12-detail-widgets` | T031 (cabecera y datos) | 349 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
+| PR-12b | `pr/12b-detail-sections` | T031 (estadísticas, habilidades y skeleton) | 392 | PR-02, PR-03 | PR-12 |
 | PR-13 | `pr/13-detail-page` | T032–T033 | 240 | PR-11, PR-12 | PR-15 |
 | PR-14 | `pr/14-cache-local` | T034–T035 | 485 | PR-02 | PR-06 a PR-13 |
 | PR-15 | `pr/15-cache-loader` | T036 (loader) | 490 | PR-14 | PR-09 a PR-13 |
 | PR-15b | `pr/15b-local-hardening` | T036 (fuente local, D35) | 130 | PR-14 | PR-15 |
-| PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-15b, PR-10 | PR-17 |
+| PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-15b, PR-10b | PR-17 |
 | PR-17 | `pr/17-connectivity` | T038 | 310 | PR-04 | PR-14 a PR-16 |
 | PR-17b | `pr/17b-connectivity-cubit` | T039 | 230 | PR-17 | PR-14 a PR-16 |
 | PR-18 | `pr/18-banner` | T040 | 190 | PR-17b, PR-13 | — |
