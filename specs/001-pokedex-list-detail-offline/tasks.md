@@ -39,6 +39,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
     git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
     ```
   - **Si da 500 o más,** partí en el límite entre tareas sin preguntar: guardá la rama completa en `backup/pr-NN-original` (local, sin push), rehacé `pr/NN-slug` desde la base con `git switch -C` y `git cherry-pick` de las primeras tareas que entren, y abrí el PR con esas. Las demás quedan para un `PR-NNb` que el coordinador lanza después del merge. Si una sola tarea llega a 500, frená y reportá.
+  - **Al terminar cada tarea,** marcala en este archivo con `- [x]`, con x minúscula: algunos visores no cuentan la mayúscula.
   - Sonnet revisa con `gh pr diff` contra la definición de éxito de cada ficha y contra la constitución, y deja su revisión como comentario. Hay hasta 2 vueltas de cambios; si no converge, toma el PR el agente principal.
   - **Al mergear cada PR,** el agente principal anota en `docs/AI_USAGE.md` (etapa de implementación) qué rechazó o corrigió la revisión y cualquier error del agente que se haya detectado.
 - **Formato:**
@@ -52,7 +53,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dependencias, lints, l10n, fuentes y hook de secretos. Es todo el PR-01.
 
-- [X] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
+- [x] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
   - **Caso de uso:** el resto de las tareas necesita los paquetes fijados para Flutter 3.35.7.
   - **Éxito:**
     - `fvm flutter pub get` sin errores y con las versiones de [plan.md › Primary Dependencies](plan.md#technical-context).
@@ -61,7 +62,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pubspec.yaml` (y `pubspec.lock`, generado).
   - **Tamaño:** ~35 líneas · **Refs:** D11–D20, D15 · **Commit:** `chore(deps): add state, network, storage, routing and l10n packages`
 
-- [X] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
+- [x] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
   - **Caso de uso:** la web no debe pedirle fuentes a `fonts.gstatic.com` al iniciar (FR-033, D15).
   - **Éxito:**
     - `assets/fonts/Roboto-Regular.ttf`, `Roboto-Medium.ttf` y `Roboto-Bold.ttf`, copiados de `~/fvm/versions/3.35.7/bin/cache/artifacts/material_fonts/`.
@@ -71,7 +72,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T001 (los dos tocan `pubspec.yaml`).
   - **Tamaño:** ~15 líneas (binarios excluidos) · **Refs:** research.md (Roboto en el SDK) · **Commit:** `chore(fonts): bundle Roboto from the Flutter SDK`
 
-- [X] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
+- [x] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
   - **Caso de uso:** detectar errores temprano y cumplir "sin print".
   - **Éxito:**
     - Además de `flutter_lints`, activa `avoid_print`, `prefer_const_constructors`, `prefer_final_locals`, `always_declare_return_types`, `require_trailing_commas` y `directives_ordering`.
@@ -80,7 +81,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `analysis_options.yaml`.
   - **Tamaño:** ~20 líneas · **Refs:** constitución VII · **Commit:** `chore(lint): enable stricter analysis rules`
 
-- [X] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
+- [x] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
   - **Caso de uso:** todos los textos de la interfaz salen de un ARB (FR-035, D17).
   - **Éxito:**
     - `l10n.yaml` con `arb-dir: lib/l10n`, `template-arb-file: app_es.arb` y `output-localization-file: app_localizations.dart`.
@@ -90,7 +91,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `l10n.yaml`, `lib/l10n/app_es.arb` (más los generados).
   - **Tamaño:** ~110 líneas · **Refs:** D17, contracts/ui.md, GLOSSARY.md · **Commit:** `feat(l10n): add Spanish ARB and gen-l10n config`
 
-- [X] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
+- [x] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
   - **Caso de uso:** evitar commitear secretos, como la clave de `e2e/.env` (D18).
   - **Éxito:**
     - El script es ejecutable y corre `gitleaks git --staged --no-banner .` (bloquea si encuentra algo).
@@ -99,7 +100,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `.githooks/pre-commit`.
   - **Tamaño:** ~25 líneas · **Refs:** D18 · **Commit:** `chore(security): add gitleaks pre-commit hook`
 
-- [X] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
+- [x] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
   - **Caso de uso:** arrancar sin el contador de ejemplo y con español como único idioma.
   - **Éxito:**
     - `main.dart` corre una app mínima con `AppLocalizations.delegate` y los delegados de Material, locale `es`, que muestra `appTitle`.
@@ -115,13 +116,13 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dominio, errores, formato, red e ids. Bloquea las historias.
 
-- [X] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
+- [x] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
   - **Caso de uso:** la UI tiene que distinguir "sin conexión", "no encontrado" y "algo salió mal" (FR-026).
   - **Éxito:** `sealed class Failure` con `NetworkFailure`, `NotFoundFailure` y `UnexpectedFailure` (comparables con Equatable), y un test de igualdad.
   - **Archivos:** `lib/core/errors/failures.dart`, `test/core/errors/failures_test.dart`.
   - **Tamaño:** ~50 líneas · **Refs:** data-model.md › Errores tipados · **Commit:** `feat(core): add typed failures`
 
-- [X] T008 [P] Crear las entidades del dominio en `lib/features/pokedex/domain/entities/` (PR-02)
+- [x] T008 [P] Crear las entidades del dominio en `lib/features/pokedex/domain/entities/` (PR-02)
   - **Caso de uso:** representar en Dart puro lo que muestran el listado y el detalle.
   - **Éxito:**
     - Entidades: `PokemonSummary`, `PokemonPage`, `PokemonDetail`, `BaseStat` y `StatKind` (6 valores, en orden), `Ability`, y `PokemonType` (18 más `unknown`, con `fromSlug`).
@@ -132,7 +133,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/domain/entities/{pokemon_summary,pokemon_page,pokemon_detail,pokemon_type}.dart` y los tests espejo.
   - **Tamaño:** ~140 líneas · **Refs:** data-model.md › Dominio · **Commit:** `feat(domain): add pokemon entities`
 
-- [X] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
+- [x] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
   - **Caso de uso:** los Cubits consumen streams de lo guardado y de lo remoto sin conocer la vigencia (D22).
   - **Éxito:**
     - `sealed class Resource<T>`: `ResourceData(value, source, fetchedAt)` con `DataSource { cache, network }`, y `ResourceFailure(failure, cached)`.
@@ -142,7 +143,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~50 líneas · **Refs:** D22, contracts/repository.md · **Commit:** `feat(domain): add resource type and repository contract`
   - **Depende de:** T007 y T008.
 
-- [X] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
+- [x] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
   - **Caso de uso:** mostrar `#025`, "Mr Mime", "0,4 m" y "6,0 kg" (FR-002, FR-010).
   - **Éxito:**
     - `formatNumber(25) == '#025'` y `formatNumber(1025) == '#1025'`.
@@ -152,7 +153,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/pokemon_format.dart` y su test.
   - **Tamaño:** ~90 líneas · **Refs:** D6 (unidades), data-model.md `PokemonSummary.name`, `PokemonDetail.heightDecimeters`, `PokemonDetail.weightHectograms` · **Commit:** `feat(core): add number, name and unit formatting`
 
-- [X] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
+- [x] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
   - **Caso de uso:** el aviso dice "datos descargados hace 3 horas" (FR-015).
   - **Éxito:**
     - `String relativeAge(DateTime fetchedAt, DateTime now, AppLocalizations l10n)` devuelve:
@@ -166,7 +167,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/relative_age.dart` y su test.
   - **Tamaño:** ~110 líneas · **Refs:** D6 (escala de antigüedad), T004 · **Commit:** `feat(core): add relative age formatting`
 
-- [X] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
+- [x] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
   - **Caso de uso:** un único cliente HTTP con los timeouts de D6.
   - **Éxito:**
     - `createDio()` con `baseUrl https://pokeapi.co/api/v2/`, `connectTimeout` de 10 s, `receiveTimeout` de 15 s y `validateStatus` que acepta 2xx y 304.
@@ -175,7 +176,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/dio_factory.dart` y su test.
   - **Tamaño:** ~70 líneas · **Refs:** D12, contracts/pokeapi.md › Timeouts · **Commit:** `feat(core): add configured dio factory`
 
-- [X] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
+- [x] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
   - **Caso de uso:** medir bytes y 304 para los números del README (SC-002, SC-003) sin loguear en release (D18).
   - **Éxito:**
     - El interceptor registra método, ruta, status y bytes del cuerpo con `debugPrint`, solo si `kDebugMode`.
@@ -184,7 +185,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/network_log_interceptor.dart` y su test.
   - **Tamaño:** ~60 líneas · **Refs:** D12, D18 · **Commit:** `feat(core): add debug network log interceptor`
 
-- [X] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
+- [x] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
   - **Caso de uso:** el listado no hace consultas por ítem: el id sale de la URL y la imagen se arma con el id (FR-006).
   - **Éxito:**
     - `int? pokemonIdFromUrl(String url)` usa la regex `^https://pokeapi\.co/api/v2/pokemon/(\d+)/$` y devuelve `null` si no matchea o si el id queda fuera de 1..1025 (data-model.md › Validaciones, `PokemonSummary.id`).
@@ -193,7 +194,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/pokemon_id.dart`, `lib/features/pokedex/data/sprite_urls.dart` y sus tests.
   - **Tamaño:** ~70 líneas · **Refs:** D9, FR-006 · **Commit:** `feat(data): extract ids and build sprite urls`
 
-- [X] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
+- [x] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
   - **Caso de uso:** probar DTOs y repositorio con respuestas reales, sin red.
   - **Éxito:**
     - Con `curl`, guardar `pokemon_page_offset0_limit30.json` (`/pokemon?offset=0&limit=30`), `pokemon_page_offset1020_limit5.json`, `pokemon_25.json`, `pokemon_6.json` y `pokemon_1.json`.
@@ -212,7 +213,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: con red, abrir la app, ver 30 tarjetas y bajar hasta que carguen 2 páginas más. Con el servicio caído, ver el error y el reintento (quickstart V1 a V4).
 
-- [X] T016 [US1] Parsear la página del listado en `lib/features/pokedex/data/dto/pokemon_page_dto.dart` (PR-05)
+- [x] T016 [US1] Parsear la página del listado en `lib/features/pokedex/data/dto/pokemon_page_dto.dart` (PR-05)
   - **Caso de uso:** convertir `results[]` en `PokemonSummary` y guardar solo lo que se muestra (FR-013).
   - **Éxito:**
     - `PokemonPageDto.fromApi(json, offset)` descarta los resultados sin id válido (T014) y arma `PokemonPage` con `PokemonPage.hasMore = offset + items.length < 1025` (data-model.md `PokemonPage.hasMore`, `PokemonPage.items`).
@@ -222,7 +223,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/dto/pokemon_page_dto.dart` y su test.
   - **Tamaño:** ~110 líneas · **Refs:** contracts/pokeapi.md, data-model.md › Campos consumidos · **Commit:** `feat(data): parse pokemon list pages`
 
-- [X] T017 [US1] Pedir páginas a la API en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` (PR-05)
+- [x] T017 [US1] Pedir páginas a la API en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` (PR-05)
   - **Caso de uso:** traer una página sin pasarse del #1025 (D9).
   - **Éxito:**
     - `fetchPage(int offset)` pide `pokemon?offset=…&limit=min(30, 1025 − offset)` (data-model.md `PokemonPage.offset`).
@@ -254,7 +255,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/presentation/list/pokemon_list_state.dart`, `pokemon_list_cubit.dart` y sus tests.
   - **Tamaño:** ~210 líneas · **Refs:** FR-003 a FR-007, data-model.md › Transiciones (D23) · **Commit:** `feat(list): add paginated list cubit`
 
-- [X] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
+- [x] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
   - **Caso de uso:** imagen de tamaño fijo, con un reemplazo mientras carga y otro si falla (FR-008, D16).
   - **Éxito:**
     - `PokemonImage(url, size, semanticLabel)` usa `CachedNetworkImage` en mobile e `Image.network` en web (`kIsWeb`).
@@ -263,7 +264,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_image.dart` y su test.
   - **Tamaño:** ~80 líneas · **Refs:** D16, contracts/ui.md · **Commit:** `feat(ui): add sized pokemon image with placeholders`
 
-- [X] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
+- [x] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
   - **Caso de uso:** cada Pokémon es una tarjeta elevada (V1 B), con el sprite en un círculo blanco de borde rojo y el número grande de fondo (FR-037, todavía sin color de acento).
   - **Éxito:**
     - `PokemonCard(summary, onTap, tint)`, donde `tint` es un `Color?` que por ahora queda en `null`.
@@ -274,7 +275,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_card.dart` y su test.
   - **Tamaño:** ~100 líneas · **Refs:** D27 V1, D28, contracts/ui.md › Identidad visual · **Commit:** `feat(list): add pokemon card`
 
-- [X] T022 [P] [US1] Crear las vistas de estado del listado en `lib/features/pokedex/presentation/list/widgets/list_status_views.dart` (PR-07)
+- [x] T022 [P] [US1] Crear las vistas de estado del listado en `lib/features/pokedex/presentation/list/widgets/list_status_views.dart` (PR-07)
   - **Caso de uso:** carga inicial, error, vacío, final y falla al cargar más, con los textos del ARB (FR-007, FR-032).
   - **Éxito:**
     - Widgets: `ListSkeleton`, `ListErrorView(failure, onRetry)`, `ListEmptyView`, `EndOfListFooter`, `LoadMoreFailedFooter(failure, onRetry)` y `LoadingMoreBar` (un `LinearProgressIndicator` de 3 px, D27 V4).
@@ -379,7 +380,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `router.dart`, `not_found_page.dart` y sus tests.
   - **Tamaño:** ~120 líneas · **Refs:** contracts/ui.md › Rutas, data-model.md › Validaciones · **Commit:** `feat(detail): add detail route with id validation`
 
-- [X] T031 [P] [US2] Crear las secciones del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-12)
+- [x] T031 [P] [US2] Crear las secciones del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-12)
   - **Caso de uso:** mostrar la cabecera, los datos, las estadísticas y las habilidades (FR-010, D27 V2 y V3).
   - **Éxito:**
     - `DetailHeader(detail|preview, color)`: la cabecera teñida con la imagen grande (T020), el número, el nombre y los tipos. Por ahora el color es `colorScheme.primaryContainer`.
@@ -417,7 +418,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: ver 3 páginas y 2 detalles, cortar la red y reabrir; se ven con la franja (quickstart V7 a V12).
 
-- [X] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
+- [x] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
   - **Caso de uso:** decidir si algo guardado sigue vigente (D2, FR-017).
   - **Éxito:**
     - `CacheEntry` con `schemaVersion`, `fetchedAt`, `maxAgeSeconds`, `etag` y `payload`, más `toJson` y `fromJson` (data-model.md `CacheEntry.schemaVersion`, `CacheEntry.fetchedAt`, `CacheEntry.maxAgeSeconds`, `CacheEntry.etag`, `CacheEntry.payload`).
@@ -427,7 +428,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/cache/cache_entry.dart`, `cache_policy.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** data-model.md › CacheEntry, contracts/local-storage.md · **Commit:** `feat(cache): add cache entry and freshness policy`
 
-- [X] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
+- [x] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
   - **Caso de uso:** guardar páginas y detalles, y descartar lo dañado (FR-013, FR-018).
   - **Éxito:**
     - Cajas `pokedex_pages_v1` (clave `offset:{n}`) y `pokedex_details_v1` (clave `id:{n}`), según contracts/local-storage.md.
@@ -438,7 +439,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T034 (usa `CacheEntry`).
   - **Tamaño:** ~170 líneas · **Refs:** D11, ADR 0001, data-model.md › Validaciones · **Commit:** `feat(data): add hive local data source`
 
-- [X] T036 [US3] Implementar el algoritmo de caché en `lib/features/pokedex/data/cached_resource_loader.dart` (PR-15)
+- [x] T036 [US3] Implementar el algoritmo de caché en `lib/features/pokedex/data/cached_resource_loader.dart` (PR-15)
   - **Caso de uso:** mostrar primero lo guardado, revalidar lo vencido y que siempre gane el remoto (D2, FR-014 a FR-017).
   - **Éxito:**
     - `CachedResourceLoader<T>.watch(key, {forceRefresh})` sigue exactamente los pasos 1 a 4 de [plan.md › Motor de caché](plan.md#motor-de-caché-d2-d12-fr-013-a-fr-019-fr-030) y la tabla de [contracts/repository.md](contracts/repository.md).
@@ -470,7 +471,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_repository_impl.dart`, `pokeapi_remote_data_source.dart`, `pokemon_list_cubit.dart`, `lib/app/bootstrap.dart` y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D12, contracts/pokeapi.md › Headers · **Commit:** `feat(data): serve pages and details through the cache`
 
-- [X] T038 [P] [US3] Crear el monitor de conexión en `lib/core/connectivity/` (PR-17)
+- [x] T038 [P] [US3] Crear el monitor de conexión en `lib/core/connectivity/` (PR-17)
   - **Caso de uso:** saber cuándo se pierde y vuelve la red, sumando el plugin y las fallas (D14).
   - **Éxito:**
     - `ConnectionMonitor` combina el stream de `connectivity_plus` (que se inyecta) con lo que reporta `ConnectionInterceptor`: una falla de red da `offline` y una respuesta correcta da `online`.
@@ -479,7 +480,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `connection_monitor.dart`, `connection_interceptor.dart` y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D14 · **Commit:** `feat(core): add connection monitor`
 
-- [X] T039 [US3] Crear `ConnectivityCubit` en `lib/app/connectivity/connectivity_cubit.dart` (PR-17)
+- [x] T039 [US3] Crear `ConnectivityCubit` en `lib/app/connectivity/connectivity_cubit.dart` (PR-17)
   - **Caso de uso:** pasar por los estados online, sin red y restablecida (D8, FR-031).
   - **Éxito:**
     - Estados `Online`, `Offline` y `Restored`, con `acknowledge()` para pasar de `Restored` a `Online`.
@@ -579,7 +580,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: color de cada Pokémon, colores de tipo y tema `fidelity` (D28, D30). PR-22 se puede hacer en paralelo desde el final de PR-01.
 
-- [X] T048 [P] [US1] Crear el helper de color en `lib/core/color/dominant_color.dart` (PR-22)
+- [x] T048 [P] [US1] Crear el helper de color en `lib/core/color/dominant_color.dart` (PR-22)
   - **Caso de uso:** sacar el color predominante de una miniatura y elegir el texto por contraste (FR-036, FR-039, D30).
   - **Éxito:**
     - `Color? colorPredominante(Uint8List rgba)` es pura: histograma por tono que ignora los píxeles con alfa menor a 200, los casi blancos (luminancia mayor a 0,9) y los casi negros (menor a 0,05); devuelve `null` si no queda nada.
@@ -588,7 +589,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `dominant_color.dart` y su test.
   - **Tamaño:** ~150 líneas · **Refs:** D30, contracts/ui.md › Identidad visual · **Commit:** `feat(color): add dominant color and contrast helpers`
 
-- [X] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
+- [x] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
   - **Caso de uso:** rojo saturado, superficies neutras y una píldora por tipo (FR-039, D28 V6).
   - **Éxito:**
     - `ColorScheme.fromSeed(seedColor: Color(0xFFE21C25), dynamicSchemeVariant: DynamicSchemeVariant.fidelity)` para claro y oscuro, con superficies neutras (grafito en modo oscuro) y `AppBarTheme` rojo con texto blanco.
