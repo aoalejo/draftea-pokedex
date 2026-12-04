@@ -41,3 +41,25 @@ npm run test:agent       # test del runner con un LLM falso en localhost
 - Usa su propio puerto (8091) para no compartir el servidor del nivel 2, que se apaga al terminar.
 - La clave nunca se escribe en reportes ni en la salida.
 - Salida en `out/` (ignorada por git): `report.html`, `videos/` y `shots/`.
+
+## Nivel 3: resultados y próximos pasos (D45)
+
+Se corrió cuatro veces el 4/12 contra un modelo local (Qwen 35B, 3B activos), con arreglos al harness entre corridas:
+
+| Corrida | Resultado | Qué se arregló después |
+|---|---|---|
+| 1 | 0 PASS | El prompt no decía dónde estaba la app (fue a otros puertos) y compartía el puerto 8080 con el nivel 2 (#60). |
+| 2 | 1 PASS, 1 FAIL, 8 BLOCKED | 25 pasos y 3 minutos no alcanzaban; CU-001 no aclaraba que la segunda página se pide antes (#61). |
+| 3 | 4 PASS, 1 FAIL, 3 BLOCKED | Los BLOCKED gastaban los pasos en capturas que el modelo no ve. Se sumaron el aviso, el contador de pasos con cierre y el caso dentro del reporte (#62). |
+| 4 (solo los que faltaban) | 1 PASS, 3 BLOCKED | Todos cerraron solos, explicando qué herramienta les faltó. |
+
+Mejor resultado por caso: **PASS** en CU-001, 003, 004, 005, 006 y 007; **BLOCKED** en CU-002 (no hay herramienta de scroll), CU-008 (el árbol no tiene columnas ni posiciones) y CU-009 (no puede ver pedidos de imágenes ni medir tamaños); CU-010, pendiente. Ningún resultado marcó un bug de la app: el FAIL de CU-002 en la corrida 3 se verificó a mano con Playwright y el pie con "Reintentar" aparece.
+
+**Rol:** no es un gate de CI. Es una regresión exploratoria para correr fuera de horario y leer "qué salió mal o distinto"; el gate es el nivel 2.
+
+**Próximos pasos:**
+1. Herramienta `scroll`, para CU-002.
+2. Visión: un modelo con visión y capturas enviadas al modelo, para CU-007, 008 y 009.
+3. Herramienta `network_log`, para CU-009 y CU-010.
+4. Una corrida con un modelo más capaz, para separar lo que es del modelo de lo que es del harness.
+5. Casos escritos para el agente: separar lo verificable con el árbol de lo visual, y sin tiempos.

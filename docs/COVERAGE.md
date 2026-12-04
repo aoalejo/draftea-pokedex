@@ -2,7 +2,20 @@
 
 Meta de D24: al menos 80 % de líneas en `domain` y `data`. Medido con `fvm flutter test --coverage` y el resumen por carpeta de `tool/coverage_summary.py`.
 
-## Resultado
+## Corrida final (4/12, antes de entregar)
+
+Con 439 tests en verde, después de la baja prioridad (inglés, animaciones, Rubik) y la tarjeta horizontal:
+
+| Carpeta | Líneas cubiertas | Cobertura |
+|---|---:|---:|
+| `domain` | 36 / 36 | 100.0 % |
+| `data` | 266 / 266 | 100.0 % |
+| `core` | 173 / 179 | 96.6 % |
+| `app` | 170 / 180 | 94.4 % |
+| `presentation` | 940 / 961 | 97.8 % |
+| **total** | 1585 / 1622 | 97.7 % |
+
+## Resultado de T059
 
 Líneas de `lib/` (excluidos los generados: `app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`).
 

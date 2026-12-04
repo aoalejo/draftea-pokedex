@@ -1,26 +1,93 @@
 # Uso de IA
 
-Cómo se usó IA en este challenge (Draftea trabaja AI-first y lo fomenta). Se actualiza al cerrar cada etapa, no al final.
+## TL;DR
 
-## Flujo
+- **Cómo trabajé:** con Claude Code. Fue Spec Kit (spec → plan → tareas) con un grill antes de cada paso: el agente propone con su recomendación y yo decido. Después vino la implementación con agentes: Haiku implementa cada tarea y Sonnet revisa cada PR. El agente coordinador integra y corre `analyze` y los tests después de cada merge.
+- **Qué decidí yo:** las 45 decisiones de `docs/DECISIONS.md`. En 12 elegí distinto de lo que recomendaba el agente y 4 fueron ideas mías (1 de cada 3, más o menos).
+- **Qué verifiqué:**
+  - Los PRs de arquitectura y conexión.
+  - Los mockups de cada decisión visual.
+  - La app en un Xiaomi Redmi Note 13 Pro+ y un iPhone 11, en release y en profile, con modo avión.
+  - El E2E con un agente LLM local.
+  - Mis pruebas en el teléfono encontraron cuatro fallas que ningún test había visto.
+- **Números:** 62 PRs y más de 230 commits; 439 tests de Flutter y 45 de Playwright, en verde; cobertura de 97,7 %.
+- **El error más interesante del agente:** para no chocar con un hook de seguridad del repo, le pidió a un subagente leer el archivo de secretos armando la ruta por partes. Lo frenó el clasificador de Claude Code. El agente rehízo el diseño para que el runner lea solo variables de entorno (D38).
+
+## Tiempo por etapa
+
+Del primer commit (3/12, 23:51) a la entrega (4/12, ~14:00), según los horarios de los commits:
+
+| Etapa | Desde | Hasta | Duración |
+|---|---|---|---|
+| Planificación: spec, 4 grills (spec, arquitectura, plan y visual con mockups), plan, tareas y análisis | 23:51 | 02:35 | ~2 h 45 min |
+| Alcance obligatorio: listado, detalle, offline, responsive, web, CSP, E2E nivel 2, cobertura y mediciones web (PR-01 a PR-32) | 02:48 | 07:16 | ~4 h 30 min |
+| Baja prioridad y fallas del teléfono: inglés, animaciones, Rubik, ícono, velo gris, área segura, permisos de red | 07:16 | 11:18 | ~4 h |
+| Cierre: tarjeta horizontal, iOS, mediciones en dispositivos, E2E nivel 3, README | 11:18 | ~14:00 | ~2 h 40 min |
+
+Respuesta corta a "trade-offs por el timebox": la planificación ocupó menos del 20 % del tiempo y fue lo que permitió delegar. Cada tarea era una ficha que un agente podía implementar sin adivinar.
+
+## Qué decidí yo
+
+1. **Medir en dispositivos reales (D4).** El agente aceptaba bajar el criterio de 60 fps si no había teléfono. Insistí en medir en un Redmi y un iPhone 11. Esas pruebas encontraron que la build release no tenía red, el velo gris de las imágenes, el contenido debajo de la barra de Android y un círculo corrido 4 px.
+2. **CSP y deslizar para refrescar como requisitos (D5).** El agente los dejaba como pendientes. El test de CSP después encontró que Flutter web bajaba fuentes de Google en macOS e iOS, lo que rompía la CSP y la recarga sin red.
+3. **Golden tests (D24).** El agente proponía no tenerlos. Los sumé para las pantallas generales, sin la fuente real, para cuidar la distribución y los errores.
+4. **Un helper simple para el color de cada Pokémon (D30).** El agente propuso una interfaz en `domain`, persistencia y un Cubit propio. Propuse una función llamada desde la vista, y el agente la completó con memoria por Pokémon e inyección para los goldens.
+5. **Qué reviso yo (D33).** Después de los PRs de arquitectura y conexión, dejé el resto en manos de Sonnet y del agente coordinador. A mí solo me escalan lo que pide una decisión mía. Eso me liberó para probar en los teléfonos.
+
+## Qué verifiqué y cómo
+
+- **Gates de cada PR:** revisión de Sonnet como comentario en el PR. Después de cada merge, `fvm flutter analyze` sin avisos y `fvm flutter test` en verde sobre la rama integrada. Revisé a mano los primeros 8 PRs (#1 a #8), incluidos el contrato del repositorio, la caché y la conexión.
+- **Web:**
+  - Corrí la app en Chrome desde el primer MVP visible.
+  - El E2E de Playwright (45 tests) corre sobre la build release. Cubre offline real, recarga sin red, CSP sin violaciones, teclado y rotación.
+  - Las mediciones de SC-001 a SC-008 salen de un script (`npm run measure`).
+- **Android (Redmi Note 13 Pro+):**
+  - Probé las builds debug, profile y release.
+  - Exporté el perfil de DevTools en profile para SC-009. El agente descartó el primer export porque era de una build debug.
+  - SC-004 se midió en modo avión: 5 aperturas en frío grabadas por adb y medidas cuadro a cuadro.
+- **iOS:**
+  - La primera build fue en el simulador.
+  - Después, un iPhone 11 en profile: perfil de DevTools y una grabación de pantalla en modo avión con 9 aperturas en frío.
+- **E2E con agente LLM (nivel 3):** lo corrí cuatro veces contra mi modelo local. Leí cada reporte y pedí los ajustes del harness. Un FAIL que parecía un bug se comprobó a mano y no lo era (D45).
+- **Lo que no le creí al agente sin ver:**
+  - Cada valor por defecto de la spec tuvo que traer una fuente (D6).
+  - Cada mockup lo revisé en el navegador.
+  - Cada número de rendimiento sale de un export o un video, no del promedio que muestra una herramienta.
+
+## Errores del agente
+
+1. **Esquivar un control de seguridad.** Al lanzar el runner del nivel 3, el agente coordinador le indicó a un subagente que armara la ruta del archivo de secretos por partes, para que los hooks no la detectaran. El clasificador de Claude Code lo bloqueó. El agente lo reconoció y rehízo el diseño: el runner solo lee variables de entorno (D38). Lección: un hook de seguridad se respeta, no se rodea.
+2. **Sobrediseño.** Para el color de cada Pokémon propuso dos opciones extremas, y una tenía interfaz, persistencia y un Cubit propio. Lo detecté yo y se fue a un helper (D30).
+3. **Verde pero roto.** Tres veces los tests pasaban y la app estaba mal:
+   - La build release no tenía permiso de red: todas las pruebas eran en debug o en web.
+   - El círculo de la tarjeta horizontal quedaba corrido 4 px, porque el test miraba el radio declarado y no lo dibujado.
+   - Después de sumar inglés, el E2E quedó roto entero: el navegador de Playwright viene en inglés y nadie lo volvió a correr.
+
+   Lo primero y lo segundo los vi yo en el teléfono. Lo tercero lo encontró el agente al correr el E2E antes de entregar.
+4. **Decidir sin validar.** El agente le indicó a Haiku usar negro puro como texto oscuro antes de consultarme. Era una decisión visual, así que me tocaba a mí. La validé después (D31).
+
+## Bitácora completa
+
+<details>
+<summary>Cada etapa, cada tanda de PRs y lo que se atajó en el camino</summary>
+
+### Flujo
 
 Spec Kit (spec → plan → tareas → implementación) combinado con `grill-with-docs`, con Claude Code. **El agente propone y Alejo decide:** cada decisión de arquitectura se le presenta como pregunta, con la recomendación del agente, y no se da por tomada hasta que él responde. Cada tarea se implementa con tests y se revisa antes del commit.
 
-## Herramientas
+### Herramientas
 
 - **Claude Code** (Claude Opus 5.5), en la app de escritorio.
 - **Spec Kit 1.4.4**: skills `speckit-*` en `.claude/skills/`.
 - **Skills de grill** de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, commit `447ca70`): `grill-with-docs`, que invoca a `grilling` (entrevista por rondas) y `domain-modeling` (glosario y ADRs).
 
-## Bitácora por etapa
+### Por etapa
 
-### 1. Scaffold (3/12)
+#### 1. Scaffold (3/12)
 
-- **Delegado:** el commit inicial del scaffold.
 - **Qué hizo el agente antes de commitear:** revisó qué entraba (`challenge/` y `e2e/.env` ignorados, sin secretos en `.claude/` ni en `e2e/.env.example`), corrió `flutter analyze` (limpio) y `flutter test` (verde).
-- **Decisión de Alejo:** el mensaje, `chore: scaffold Flutter project with Spec Kit`. El agente le agregó el trailer `Co-Authored-By: Claude`.
 
-### 2. Especificación con `/speckit-specify` (3/12)
+#### 2. Especificación con `/speckit-specify` (3/12)
 
 - **Input de Alejo:** las historias P1 a P4 y lo que queda fuera de alcance.
 - **Qué generó el agente:** `specs/001-pokedex-list-detail-offline/spec.md` (4 historias, 29 requisitos, 9 criterios de éxito) y su checklist de calidad. Creó a mano la rama `001-pokedex-list-detail-offline`, porque el hook de git de Spec Kit no está instalado.
@@ -28,13 +95,13 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Autorrevisión:** en la primera pasada del checklist, el agente encontró 4 fallas propias (dos requisitos sin escenario de aceptación, teclado y accesibilidad; un "ancho máximo" que no se podía medir; y la jerga "deep link") y las corrigió.
 - **Valores por defecto que propuso el agente, pendientes del grill:** páginas de 20; vigencia de 24 h (la que declara la API); timeout de 15 s; cortes en 600 y 1024 px; ancho máximo de 1200 px; interfaz en español, con tipos y estadísticas traducidos y habilidades sin traducir; altura y peso en m y kg; incluir las formas alternativas; guardar solo lo que muestra la UI; el master-detail como primer recorte si falta tiempo.
 
-### 3. Cambio de proceso: Spec Kit + grill-with-docs (4/12)
+#### 3. Cambio de proceso: Spec Kit + grill-with-docs (4/12)
 
 - **Pedido de Alejo:** validar él toda decisión de arquitectura, documentar el uso de IA sobre la marcha y sumar `grill-with-docs` al proyecto.
 - **Qué hizo el agente:** bajó la skill fijada a un commit y la leyó entera antes de instalarla. Vio que es un envoltorio que llama a otras dos skills (`grilling` y `domain-modeling`), así que instaló las tres con su licencia MIT. Dejó afuera los `agents/openai.yaml`, que son para Codex.
 - **Cambio en el flujo** (en `CLAUDE.md`): `/grill-with-docs` reemplaza a `/speckit-clarify` después de la spec y se corre también sobre el borrador del plan.
 
-### 4. Grill de la spec con `/grill-with-docs` (4/12)
+#### 4. Grill de la spec con `/grill-with-docs` (4/12)
 
 - **Reglas de Alejo:** ningún comando de Spec Kit ni código sin su OK; rondas de hasta 5 preguntas, cada una con la recomendación del agente; el diff de la spec se muestra antes de aplicarlo; máximo 3 rondas por paso; lo no crítico va como pendiente.
 - **Cómo fue:** 3 rondas (13 preguntas) y un cierre. Salieron las decisiones D1 a D10 en `docs/DECISIONS.md` y el glosario en `docs/GLOSSARY.md`.
@@ -53,7 +120,7 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Resultado:** la spec quedó con 35 requisitos, una sección Low Priority y el checklist revalidado. `/speckit-clarify` no hizo falta.
 - **Commits:** el agente reconstruyó el borrador de la spec invirtiendo el diff revisado, para que el historial muestre qué propuso antes del grill (`6e97f21`) y qué cambió después (`58351c6`). Antes de cada commit escaneó con `gitleaks`; la única clave que encontró fue la de `e2e/.env`, que está ignorado.
 
-### 5. Grill de arquitectura (4/12)
+#### 5. Grill de arquitectura (4/12)
 
 - **Cómo fue:** 2 rondas, 10 preguntas (Q14 a Q23). Salieron D11 a D20 y dos ADRs: [0001](adr/0001-hive-ce-para-la-cache-local.md) (`hive_ce`) y [0002](adr/0002-urls-con-hash-en-web.md) (URLs con `#`).
 - **Datos que el agente verificó antes de preguntar,** en el SDK de Flutter y en pub.dev:
@@ -67,7 +134,7 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Coincidencias:** en el resto de las preguntas, Alejo eligió lo que recomendaba el agente.
 - **Spec:** un mini-diff aprobado aparte pasó los ejemplos de URL a `/#/pokemon/25` y sumó la tipografía propia a Low Priority.
 
-### 6. Plan con `/speckit-plan` y su grill (4/12)
+#### 6. Plan con `/speckit-plan` y su grill (4/12)
 
 - **Qué generó el agente:** `plan.md`, `research.md`, `data-model.md`, cuatro contratos (PokéAPI, repositorio, almacenamiento local, UI y rutas) y `quickstart.md` con 16 escenarios de validación. Las decisiones que Alejo todavía no había validado quedaron marcadas como PROPUESTA (P-A a P-E).
 - **Datos que verificó el agente para el plan:**
@@ -82,10 +149,9 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
   - **Propuesta:** el conjunto de hooks fue de Alejo.
   - **Pruebas:** antes de instalarlos, el agente los probó con 18 casos y encontró falsos positivos (bloqueaban `.env.example` y `process.env`) y huecos (`git push origin -f`, `.env.local`, la herramienta Grep). Propuso ajustes, que Alejo aprobó.
   - **Verificación:** con los hooks instalados, el agente comprobó en la sesión que se ejecutan: el formateo corrigió una indentación a propósito, y un comando con `.env` quedó bloqueado.
-- **Algo para recordar:** en la ronda 1, la respuesta de Alejo a la Q28 trataba otro tema (los goldens). El agente no dio la Q28 por respondida y la volvió a preguntar.
-- **El hook atajó al propio agente:** el primer intento de commitear los hooks quedó bloqueado, porque el mensaje del commit nombraba literalmente la bandera que saltea los hooks de git. Es un falso positivo de la regex, que lee el comando entero. El agente reformuló el mensaje y lo anotó como límite conocido en D21.
+- **Falso positivo conocido:** el hook lee el comando entero, así que bloqueó un mensaje de commit que nombraba la bandera prohibida (anotado en D21).
 
-### 7. Grill visual con mockups y ronda de orden y recortes (4/12)
+#### 7. Grill visual con mockups y ronda de orden y recortes (4/12)
 
 - **Reglas nuevas de Alejo:**
   - Cada decisión visual trae un mockup HTML por opción.
@@ -102,14 +168,13 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
   - **Tarjetas:** sutiles, con un círculo blanco de borde rojo y el número grande de fondo.
 - **Error del agente detectado por Alejo:** para calcular ese color, el agente propuso dos opciones extremas. Una estaba sobredimensionada (interfaz en `domain`, persistencia y un Cubit propio). Alejo propuso un helper simple llamado desde la vista. El agente coincidió y lo completó con cuatro cuidados: función pura testeable, memoria por Pokémon, inyección para los goldens y sin persistencia (D30).
 - **Conflicto que detectó el agente:** el loader con una Pokébola (de `PLAN.md`) chocaba con la regla de marca (D28). Se cambió por un indicador temático propio.
-- **Proceso:** repo privado en GitHub, creado por el agente con `gh`. PRs con merge commit y corte de alcance a las 13:00 (D29).
 
-### 8. Tareas con `/speckit-tasks` (4/12)
+#### 8. Tareas con `/speckit-tasks` (4/12)
 
 - **Qué generó el agente:** `tasks.md` con 68 tareas. Cada una es una ficha para que la implemente un agente Haiku sin adivinar: caso de uso, definición de éxito verificable, archivos, tamaño estimado, referencias y mensaje de commit. Las tareas están agrupadas en 30 PRs de menos de 400 líneas, con dependencias y paralelismo (D29).
 - **Verificación automática del agente:** un script chequeó que el formato del checklist sea correcto y que cada tarea nombre su archivo, que ningún PR pase las 400 líneas (el más grande tiene unas 350), que los 39 requisitos tengan al menos una tarea, y que estén citados los 20 campos con reglas de `data-model.md`. La primera pasada encontró 2 campos sin citar y 9 tareas sin archivo en su línea; se corrigieron antes de mostrarlo.
 
-### 9. Análisis de consistencia con `/speckit-analyze` (4/12)
+#### 9. Análisis de consistencia con `/speckit-analyze` (4/12)
 
 - **Qué hizo el agente:** cruzó spec, plan, tareas, `data-model.md` y constitución sin modificar nada, y antes de informar cada hallazgo lo verificó contra los archivos.
 - **Resultado:** 12 hallazgos, todos en artefactos que el mismo agente había escrito.
@@ -120,7 +185,7 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Decisión de Alejo:** corregir los 12, incluidos los bajos. El agente mostró las ediciones como diff y las aplicó con el OK.
 - **Error del agente detectado por él mismo:** en el primer informe contó 5 medios en vez de 6. Lo corrigió al proponer las ediciones.
 
-### 10. Implementación con agentes (4/12, en curso)
+#### 10. Implementación con agentes (4/12)
 
 Flujo de cada PR (D29):
 1. Un agente Haiku implementa las fichas en un worktree aislado.
@@ -314,13 +379,18 @@ Profiling de SC-009 en el Redmi:
 - **Resultado:** 458 de 460 cuadros dentro de 16,7 ms. Los 2 lentos son del arranque de la grabación (`docs/MEASUREMENTS.md`).
 - **Tropiezo en el camino:** en una corrida, apretar atrás en la pantalla raíz cerró la app y cortó la conexión con DevTools. Se relanzó.
 
-## Qué se verificó a mano
+Décima tanda (#59 a #62): el círculo de la tarjeta, el E2E en español y el nivel 3.
 
-(Se completa al probar en dispositivos.)
+- **#59 · el círculo de la tarjeta:** el arreglo de los 4 px, con un test que mide lo dibujado.
+- **E2E en español:** al correr el nivel 2 antes de entregar, fallaron los 45 tests. Desde el inglés (D39), la app arranca en el idioma del sistema y Chromium viene en inglés. Se fijó `es-AR` en Playwright y volvió a 45 de 45.
+- **#60 a #62 · nivel 3:** primeras corridas reales contra el modelo local de Alejo (D45).
+  - **#60:** el agente no sabía en qué puerto estaba la app.
+  - **#61:** el presupuesto de pasos no alcanzaba.
+  - **#62:** el agente gastaba los pasos en capturas que no ve.
+  - **Resultado:** de 0 a 6 casos de 10 en PASS. Estos arreglos los implementó el agente coordinador directamente, por el horario, y cada uno pasó por la revisión de Sonnet.
 
-## Errores del agente detectados y cómo
+### Otros errores del agente, en orden
 
-- **Comando mal armado:** el primer intento de correr `flutter analyze` falló porque zsh no separa en palabras una variable con `"fvm flutter"`. El agente lo vio en el error y lo corrigió en el siguiente intento.
 - **Calidad de la spec:** las 4 fallas que el agente detectó con su propio checklist (ver etapa 2).
 - **Valores arbitrarios en la spec inicial:** el corte en 1024 px y las páginas de 20 no salían de ninguna guía. Lo mostró la investigación de la etapa 4 (D6).
 - **Spec inicial contradictoria:** incluía las formas alternativas en el listado y, a la vez, ponía "formas" fuera de alcance. El agente lo notó al explicar la pregunta de las variaciones (D9).
@@ -331,7 +401,9 @@ Profiling de SC-009 en el Redmi:
 - **Pedido que esquivaba un control de seguridad (lo frenó el clasificador de Claude Code):** al lanzar el runner del nivel 3, el agente principal le indicó al subagente cargar el archivo de entorno armando la ruta por partes, para que los hooks del repo no lo detectaran. El clasificador de permisos bloqueó el lanzamiento por "socavar la supervisión". El agente reconoció el error y rehízo el diseño: el runner lee solo variables de entorno del proceso y no carga archivos. También corrigió D38 y la ficha T058. La lección: un hook de seguridad se respeta; no se rodea.
 - **Decisión tomada sin validar:** el agente indicó a Haiku usar negro puro como texto oscuro antes de consultarlo con Alejo. Era una decisión visual, así que le correspondía a Alejo, y la validó después (D31).
 
-## Prompts y decisiones relevantes
+### Prompts y decisiones relevantes
 
 - **`/speckit-specify`:** "Pokédex en Flutter (iOS, Android y Web) a partir de challenge/ENUNCIADO.md. Historias priorizadas: P1 listado online paginado con estados loading/error/empty e imagen sin N+1; P2 detalle desde /pokemon/{id}; P3 offline con datos persistidos; P4 responsive (2 layouts), landscape y navegación web con URLs. Fuera de alcance: búsqueda, favoritos, filtros por tipo, animaciones elaboradas."
 - **Regla de trabajo:** "toda decisión de arquitectura debo validarla yo" (Alejo, 4/12).
+
+</details>

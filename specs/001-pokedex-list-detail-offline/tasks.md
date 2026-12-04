@@ -702,7 +702,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** tests y `docs/COVERAGE.md`.
   - **Tamaño:** variable, siempre por debajo de 500 · **Commit:** `test: raise domain and data coverage to 80%`
 
-- [ ] T060 Medir los criterios de éxito SC-001 a SC-009 en `docs/MEASUREMENTS.md` (Alejo y el agente principal)
+- [x] T060 Medir los criterios de éxito SC-001 a SC-009 en `docs/MEASUREMENTS.md` (Alejo y el agente principal)
   - **Caso de uso:** respaldar con números el README (D4).
   - **Éxito:**
     - Tiempos (SC-001 y SC-004) y bytes por página, con el log de red (SC-002 y SC-003).
@@ -715,7 +715,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 - [ ] T061 Validar a mano los escenarios V1 a V16 de quickstart.md en Chrome, Android e iOS (Alejo)
   - **Éxito:** cada escenario queda marcado como OK, con una nota en `docs/AI_USAGE.md` › "Qué se verificó a mano". Incluye modo avión, landscape y la recarga web sin red.
 
-- [ ] T062 Escribir el README (cómo correrlo, las 9 respuestas, seguridad y la aclaración de proyecto de fans) en `README.md` (PR-30)
+- [x] T062 Escribir el README (cómo correrlo, las 9 respuestas, seguridad y la aclaración de proyecto de fans) en `README.md` (PR-30)
   - **Caso de uso:** el entregable que pide el enunciado.
   - **Éxito:**
     - Instrucciones para mobile, web en desarrollo y web final sin red.
