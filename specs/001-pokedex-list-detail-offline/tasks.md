@@ -120,7 +120,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/errors/failures.dart`, `test/core/errors/failures_test.dart`.
   - **Tamaño:** ~50 líneas · **Refs:** data-model.md › Errores tipados · **Commit:** `feat(core): add typed failures`
 
-- [ ] T008 [P] Crear las entidades del dominio en `lib/features/pokedex/domain/entities/` (PR-02)
+- [X] T008 [P] Crear las entidades del dominio en `lib/features/pokedex/domain/entities/` (PR-02)
   - **Caso de uso:** representar en Dart puro lo que muestran el listado y el detalle.
   - **Éxito:**
     - Entidades: `PokemonSummary`, `PokemonPage`, `PokemonDetail`, `BaseStat` y `StatKind` (6 valores, en orden), `Ability`, y `PokemonType` (18 más `unknown`, con `fromSlug`).
