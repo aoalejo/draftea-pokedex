@@ -139,4 +139,70 @@ void main() {
     expect(await source.readPage(0), isNull);
     expect(await source.readPage(30), entry);
   });
+
+  group('deletes', () {
+    test('deletePage removes only that page', () async {
+      await source.writePage(0, entry);
+      await source.writePage(30, entry);
+
+      await source.deletePage(0);
+
+      expect(await source.readPage(0), isNull);
+      expect(await source.readPage(30), entry);
+    });
+
+    test('deleteDetail removes only that detail', () async {
+      await source.writeDetail(25, entry);
+      await source.writeDetail(4, entry);
+
+      await source.deleteDetail(25);
+
+      expect(await source.readDetail(25), isNull);
+      expect(await source.readDetail(4), entry);
+    });
+  });
+
+  group('storage errors are absorbed', () {
+    setUp(() async {
+      await pagesBox.close();
+      await detailsBox.close();
+    });
+
+    test('reading from a closed box returns null', () async {
+      expect(await source.readPage(0), isNull);
+      expect(await source.readDetail(25), isNull);
+    });
+
+    test('writing to a closed box does nothing and does not throw', () async {
+      await expectLater(source.writePage(0, entry), completes);
+      await expectLater(source.writeDetail(25, entry), completes);
+    });
+
+    test(
+      'deleting from a closed box does nothing and does not throw',
+      () async {
+        await expectLater(source.deletePage(0), completes);
+        await expectLater(source.deleteDetail(25), completes);
+      },
+    );
+  });
+
+  group('disabled source', () {
+    test('never stores anything and always reads null', () async {
+      final disabled = PokemonLocalDataSource.disabled();
+
+      await disabled.writePage(0, entry);
+      await disabled.writeDetail(25, entry);
+
+      expect(await disabled.readPage(0), isNull);
+      expect(await disabled.readDetail(25), isNull);
+    });
+
+    test('deletes do nothing and do not throw', () async {
+      final disabled = PokemonLocalDataSource.disabled();
+
+      await expectLater(disabled.deletePage(0), completes);
+      await expectLater(disabled.deleteDetail(25), completes);
+    });
+  });
 }
