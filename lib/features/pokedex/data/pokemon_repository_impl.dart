@@ -19,6 +19,9 @@ final class PokemonRepositoryImpl implements PokemonRepository {
   /// Pedidos en curso por offset: una llamada repetida reutiliza el mismo future (FR-005).
   final Map<int, Future<Resource<PokemonPage>>> _pagesInFlight = {};
 
+  /// Pedidos en curso por id de detalle, con la misma deduplicación que las páginas.
+  final Map<int, Future<Resource<PokemonDetail>>> _detailsInFlight = {};
+
   @override
   Stream<Resource<PokemonPage>> watchPage(
     int offset, {
@@ -32,14 +35,28 @@ final class PokemonRepositoryImpl implements PokemonRepository {
     int id, {
     bool forceRefresh = false,
   }) {
-    throw UnimplementedError('watchDetail llega en T028');
+    return Stream.fromFuture(_sharedDetail(id));
   }
 
   Future<Resource<PokemonPage>> _sharedPage(int offset) {
-    return _pagesInFlight.putIfAbsent(
-      offset,
-      () => _loadPage(offset).whenComplete(() {
-        _pagesInFlight.remove(offset);
+    return _deduplicated(_pagesInFlight, offset, () => _loadPage(offset));
+  }
+
+  Future<Resource<PokemonDetail>> _sharedDetail(int id) {
+    return _deduplicated(_detailsInFlight, id, () => _loadDetail(id));
+  }
+
+  /// Reutiliza el pedido en curso para [key]. Al terminar, bien o mal, lo quita del mapa.
+  Future<Resource<T>> _deduplicated<K, T>(
+    Map<K, Future<Resource<T>>> inFlight,
+    K key,
+    Future<Resource<T>> Function() load,
+  ) {
+    return inFlight.putIfAbsent(
+      key,
+      () => load().whenComplete(() {
+        // Bloque sin valor: un callback que devuelva el future lo espera a sí mismo.
+        inFlight.remove(key);
       }),
     );
   }
@@ -56,6 +73,21 @@ final class PokemonRepositoryImpl implements PokemonRepository {
       return ResourceFailure<PokemonPage>(failure: failure);
     } catch (_) {
       return const ResourceFailure<PokemonPage>(failure: UnexpectedFailure());
+    }
+  }
+
+  Future<Resource<PokemonDetail>> _loadDetail(int id) async {
+    try {
+      final remote = await _remote.fetchDetail(id);
+      return ResourceData<PokemonDetail>(
+        value: remote.detail,
+        source: DataSource.network,
+        fetchedAt: _now(),
+      );
+    } on Failure catch (failure) {
+      return ResourceFailure<PokemonDetail>(failure: failure);
+    } catch (_) {
+      return const ResourceFailure<PokemonDetail>(failure: UnexpectedFailure());
     }
   }
 }
