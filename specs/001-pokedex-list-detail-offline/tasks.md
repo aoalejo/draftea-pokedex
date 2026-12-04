@@ -761,11 +761,14 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-11 | `pr/11-detail-cubit` | T029 | 250 | PR-02b | PR-06, PR-10 |
 | PR-12 | `pr/12-detail-widgets` | T031 (cabecera y datos) | 349 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
 | PR-12b | `pr/12b-detail-sections` | T031 (estadísticas, habilidades y skeleton) | 392 | PR-02, PR-03 | PR-12 |
-| PR-13 | `pr/13-detail-page` | T032, T030 y T033 | 450 | PR-08, PR-11, PR-12, PR-12b | PR-09 |
+| PR-13 | `pr/13-detail-page` | T032 y T030 | 496 | PR-08, PR-11, PR-12, PR-12b | PR-09 |
+| PR-13b | `pr/13b-detail-goldens` | T033 | 120 | PR-13 | PR-13c |
+| PR-13c | `pr/13c-detail-url` | Corrección de FR-023 (URL del detalle) | 45 | PR-13 | PR-13b |
 | PR-14 | `pr/14-cache-local` | T034–T035 | 485 | PR-02 | PR-06 a PR-13 |
 | PR-15 | `pr/15-cache-loader` | T036 (loader) | 490 | PR-14 | PR-09 a PR-13 |
 | PR-15b | `pr/15b-local-hardening` | T036 (fuente local, D35) | 130 | PR-14 | PR-15 |
-| PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-15b, PR-10b | PR-17 |
+| PR-16 | `pr/16-cache-wiring` | T037 (ETag y 304) | 210 | PR-15, PR-15b, PR-10b | PR-17 |
+| PR-16b | `pr/16b-cache-wiring-repo` | T037 (repositorio y cajas de Hive) | 355 | PR-16 | PR-17 |
 | PR-17 | `pr/17-connectivity` | T038 | 310 | PR-04 | PR-14 a PR-16 |
 | PR-17b | `pr/17b-connectivity-cubit` | T039 | 230 | PR-17 | PR-14 a PR-16 |
 | PR-18 | `pr/18-banner` | T040 | 190 | PR-17b, PR-13 | — |
