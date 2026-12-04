@@ -572,7 +572,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: color de cada Pokémon, colores de tipo y tema `fidelity` (D28, D30). PR-22 se puede hacer en paralelo desde el final de PR-01.
 
-- [ ] T048 [P] [US1] Crear el helper de color en `lib/core/color/dominant_color.dart` (PR-22)
+- [X] T048 [P] [US1] Crear el helper de color en `lib/core/color/dominant_color.dart` (PR-22)
   - **Caso de uso:** sacar el color predominante de una miniatura y elegir el texto por contraste (FR-036, FR-039, D30).
   - **Éxito:**
     - `Color? colorPredominante(Uint8List rgba)` es pura: histograma por tono que ignora los píxeles con alfa menor a 200, los casi blancos (luminancia mayor a 0,9) y los casi negros (menor a 0,05); devuelve `null` si no queda nada.
@@ -581,7 +581,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `dominant_color.dart` y su test.
   - **Tamaño:** ~150 líneas · **Refs:** D30, contracts/ui.md › Identidad visual · **Commit:** `feat(color): add dominant color and contrast helpers`
 
-- [ ] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
+- [X] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
   - **Caso de uso:** rojo saturado, superficies neutras y una píldora por tipo (FR-039, D28 V6).
   - **Éxito:**
     - `ColorScheme.fromSeed(seedColor: Color(0xFFE21C25), dynamicSchemeVariant: DynamicSchemeVariant.fidelity)` para claro y oscuro, con superficies neutras (grafito en modo oscuro) y `AppBarTheme` rojo con texto blanco.
