@@ -99,4 +99,49 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     },
   );
+
+  testWidgets(
+    'en layout ancho, deslizar hacia abajo vuelve a consultar el detalle',
+    (WidgetTester tester) async {
+      tester.view
+        ..physicalSize = const Size(1280, 800)
+        ..devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      final PokemonDetailCubit cubit = PokemonDetailCubit(
+        id: 25,
+        repository: repository,
+      );
+      addTearDown(cubit.close);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildLightTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('es'),
+          home: BlocProvider<ConnectivityCubit>.value(
+            value: connectivity.cubit,
+            child: BlocProvider<PokemonDetailCubit>.value(
+              value: cubit,
+              child: const PokemonDetailPage(),
+            ),
+          ),
+        ),
+      );
+      unawaited(cubit.load());
+      await tester.pump();
+      await tester.pump();
+
+      await tester.drag(
+        find.byType(SingleChildScrollView),
+        const Offset(0, 300),
+      );
+      await tester.pumpAndSettle();
+
+      verify(() => repository.watchDetail(25, forceRefresh: true)).called(1);
+      debugDefaultTargetPlatformOverride = null;
+    },
+  );
 }

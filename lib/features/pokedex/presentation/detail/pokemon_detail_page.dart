@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/core/layout/breakpoints.dart';
 import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_type.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
@@ -90,18 +92,8 @@ class PokemonDetailView extends StatelessWidget {
             id: detail.id,
             spriteUrl: spriteUrl(detail.id),
             types: detail.types,
-            builder: (BuildContext context, Color color) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                DetailHeader.fromDetail(detail, color: color),
-                DetailFacts(
-                  heightDecimeters: detail.heightDecimeters,
-                  weightHectograms: detail.weightHectograms,
-                ),
-                StatBars(stats: detail.stats, color: color),
-                AbilitiesSection(abilities: detail.abilities),
-              ],
-            ),
+            builder: (BuildContext context, Color color) =>
+                _loadedLayout(context, detail, color),
           ),
         ],
       ),
@@ -124,6 +116,55 @@ class PokemonDetailView extends StatelessWidget {
         ],
       ),
     };
+  }
+
+  /// Con datos: una columna, o desde 840 px y en horizontal, la cabecera a la
+  /// izquierda y los datos a la derecha (FR-021).
+  Widget _loadedLayout(
+    BuildContext context,
+    PokemonDetail detail,
+    Color color,
+  ) {
+    final Widget header = DetailHeader.fromDetail(detail, color: color);
+    final Widget facts = DetailFacts(
+      heightDecimeters: detail.heightDecimeters,
+      weightHectograms: detail.weightHectograms,
+    );
+    final Widget stats = StatBars(stats: detail.stats, color: color);
+    final Widget abilities = AbilitiesSection(abilities: detail.abilities);
+
+    if (!_isTwoColumn(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[header, facts, stats, abilities],
+      );
+    }
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: Breakpoints.maxContentWidth,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Expanded(child: header),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[facts, stats, abilities],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static bool _isTwoColumn(BuildContext context) {
+    final bool wide = MediaQuery.sizeOf(context).width >= Breakpoints.medium;
+    final bool landscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    return wide || landscape;
   }
 
   Widget _previewHeader(PokemonSummary preview) => DetailColorScope(

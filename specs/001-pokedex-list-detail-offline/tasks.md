@@ -542,7 +542,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `breakpoints.dart`, `pokemon_list_page.dart` y sus tests.
   - **Tamaño:** ~160 líneas · **Refs:** D6, contracts/ui.md › Layouts · **Commit:** `feat(layout): add breakpoints and responsive grid`
 
-- [ ] T044 [US4] Pasar el detalle a dos columnas desde 840 px y en horizontal en `pokemon_detail_page.dart` (PR-20)
+- [x] T044 [US4] Pasar el detalle a dos columnas desde 840 px y en horizontal en `pokemon_detail_page.dart` (PR-20)
   - **Caso de uso:** imagen al costado de los datos, con el texto a unos 70 caracteres por línea (FR-021).
   - **Éxito:**
     - Con un ancho de 840 px o más, o con orientación horizontal, se usa un `Row`: imagen a la izquierda y secciones a la derecha, con un ancho máximo legible.

@@ -168,4 +168,78 @@ void main() {
     expect(find.text('Ir al listado'), findsOneWidget);
     expect(find.text('Reintentar'), findsNothing);
   });
+
+  group('layout con datos (T044)', () {
+    Future<void> pumpLoadedAt(WidgetTester tester, Size size) async {
+      tester.view
+        ..physicalSize = size
+        ..devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await pumpPage(tester);
+      responses.add(
+        ResourceData(
+          value: _pikachu,
+          source: DataSource.network,
+          fetchedAt: _fetchedAt,
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets(
+      'en vertical angosto (390 × 844) apila la cabecera y los datos',
+      (tester) async {
+        await pumpLoadedAt(tester, const Size(390, 844));
+
+        final Rect header = tester.getRect(find.byType(DetailHeader));
+        final Rect stats = tester.getRect(find.text('Estadísticas'));
+        expect(stats.top, greaterThanOrEqualTo(header.bottom));
+      },
+    );
+
+    testWidgets('justo debajo de 840 px (839 × 900) sigue apilado', (
+      tester,
+    ) async {
+      await pumpLoadedAt(tester, const Size(839, 900));
+
+      final Rect header = tester.getRect(find.byType(DetailHeader));
+      final Rect stats = tester.getRect(find.text('Estadísticas'));
+      expect(stats.top, greaterThanOrEqualTo(header.bottom));
+    });
+
+    testWidgets('desde 840 px de ancho pasa a dos columnas', (tester) async {
+      await pumpLoadedAt(tester, const Size(840, 900));
+
+      final Rect header = tester.getRect(find.byType(DetailHeader));
+      final Rect stats = tester.getRect(find.text('Estadísticas'));
+      expect(stats.left, greaterThanOrEqualTo(header.right));
+      expect(stats.top, lessThan(header.bottom));
+    });
+
+    testWidgets('en horizontal (844 × 390) usa dos columnas', (tester) async {
+      await pumpLoadedAt(tester, const Size(844, 390));
+
+      final Rect header = tester.getRect(find.byType(DetailHeader));
+      final Rect stats = tester.getRect(find.text('Estadísticas'));
+      expect(stats.left, greaterThanOrEqualTo(header.right));
+      expect(stats.top, lessThan(header.bottom));
+    });
+
+    testWidgets(
+      'en escritorio (1280 × 800) usa dos columnas con ancho máximo',
+      (tester) async {
+        await pumpLoadedAt(tester, const Size(1280, 800));
+
+        final Rect header = tester.getRect(find.byType(DetailHeader));
+        final Rect stats = tester.getRect(find.text('Estadísticas'));
+        expect(stats.left, greaterThanOrEqualTo(header.right));
+        expect(stats.top, lessThan(header.bottom));
+        // El contenido se centra en 1200 px: 40 px de margen a cada lado.
+        expect(header.left, greaterThanOrEqualTo(40));
+        expect(stats.right, lessThanOrEqualTo(1240));
+      },
+    );
+  });
 }
