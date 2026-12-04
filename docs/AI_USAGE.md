@@ -120,6 +120,24 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Decisión de Alejo:** corregir los 12, incluidos los bajos. El agente mostró las ediciones como diff y las aplicó con el OK.
 - **Error del agente detectado por él mismo:** en el primer informe contó 5 medios en vez de 6. Lo corrigió al proponer las ediciones.
 
+### 10. Implementación con agentes (4/12, en curso)
+
+Flujo de cada PR (D29):
+1. Un agente Haiku implementa las fichas en un worktree aislado.
+2. Un agente Sonnet lo revisa y deja un comentario en el PR.
+3. Alejo lo revisa.
+4. El agente principal lo mergea con merge commit.
+
+| PR | Implementación (Haiku) | Revisión Sonnet | Revisión Alejo | Lo que se atajó en el camino |
+|---|---|---|---|---|
+| [#1](https://github.com/aoalejo/draftea-pokedex/pull/1) · PR-01 setup | 8 commits (T001–T006, más 2 correcciones), 359 líneas | Aprobado: 0 bloqueantes, 3 sugerencias menores | Aprobado y mergeado | Ver la lista de abajo. |
+
+Lo que se atajó en el PR-01:
+- **El límite de líneas:** Haiku frenó en vez de cambiar la regla. Daba 561 líneas por la licencia de Roboto, y Alejo decidió excluir las licencias y el código generado (D29).
+- **Dos errores de Haiku que detectó el agente principal:** se había desviado de la spec poniendo "hace instantes" en lugar de "recién" (FR-015), y había revertido los archivos de CocoaPods. Los corrigió el mismo Haiku.
+- **Worktrees sin ignorar:** los worktrees de los agentes no estaban en `.gitignore`. Se agregaron.
+- **El hook de Bash bloqueó al agente principal:** un comando nombraba el archivo de secretos. Lo reescribió sin nombrarlo.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
