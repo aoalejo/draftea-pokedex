@@ -512,7 +512,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** los dos Cubits, las dos páginas y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D5, US3 escenarios 9 y 10 · **Commit:** `feat(app): add pull-to-refresh and refresh button`
 
-- [ ] T042 [US3] Agregar el golden de la franja y un script de build web en `tool/build_web.sh` (PR-19)
+- [x] T042 [US3] Agregar el golden de la franja y un script de build web en `tool/build_web.sh` (PR-19)
   - **Caso de uso:** fijar el diseño de la franja y poder probar la recarga sin red en web (D3).
   - **Éxito:**
     - Golden "listado con datos y franja sin conexión" en 390.
