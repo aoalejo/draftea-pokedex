@@ -1,0 +1,136 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V7 · Cabecera del detalle</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+
+<a href="index.html">← Volver al índice</a>
+<h1>V7 · ¿De qué color es la cabecera del detalle?</h1>
+<p class="lead">La cabecera teñida ya está decidida (V2). Falta decidir de dónde sale el color. Sacar el color de la imagen funciona también en web y sin paquetes extra (<code>ColorScheme.fromImageProvider</code>), pero cuesta más: hay que procesar cada imagen, guardar el color para el modo offline y resolver los Pokémon blancos o negros. Los colores de esta página son aproximados.</p>
+
+<section class="q">
+<h2>¿De dónde sale el color de la cabecera?</h2>
+
+<div class="opt">
+<h3>A) Color del tipo principal</h3>
+<p>Se toma de una tabla fija con los 18 colores de tipo saturados. Es determinista, funciona offline sin procesar nada y los golden tests quedan estables. El texto va blanco u oscuro según el contraste. Ahora sería un segundo sistema de color al lado del extractor que ya se hace para el listado.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#FAC000;color:#1A1A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"><div class="num" style="color:inherit">#025</div><div class="name">Pikachu</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Eléctrico</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Pikachu · tipo Eléctrico</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#E62829;color:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard"><div class="num" style="color:inherit">#006</div><div class="name">Charizard</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Fuego</span> <span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Volador</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">1,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">90,5 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Charizard · tipo Fuego</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#3FA129;color:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur"><div class="num" style="color:inherit">#001</div><div class="name">Bulbasaur</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Planta</span> <span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Veneno</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,9 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Bulbasaur · tipo Planta</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#FCFCFC;color:#1A1A1A"><img style="border:6px solid #E62829;border-radius:50%;background:#E6282933" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard"><div class="num" style="color:inherit">#006</div><div class="name">Charizard</div><span class="chip" style="background:#E62829;color:#FFFFFF;border:none">Fuego</span> <span class="chip" style="background:#E62829;color:#FFFFFF;border:none">Volador</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">1,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">90,5 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Variante con borde</div>
+</div>
+
+</div>
+</div>
+
+<div class="opt">
+<h3>B) Color sacado de la imagen, con el tipo como respaldo <span class="rec">Recomendada</span></h3>
+<p>Comparte el extractor con las tarjetas del listado (ya decidido), así el mismo Pokémon tiene el mismo color en la tarjeta y en la cabecera. Si la extracción falla o da un color muy claro u oscuro, usa el color del tipo. Costo extra: 15 a 20 minutos.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#F7D05A;color:#1A1A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"><div class="num" style="color:inherit">#025</div><div class="name">Pikachu</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Eléctrico</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Pikachu · color de la imagen</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#F0884A;color:#1A1A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard"><div class="num" style="color:inherit">#006</div><div class="name">Charizard</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Fuego</span> <span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Volador</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">1,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">90,5 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Charizard · color de la imagen</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#6CB89A;color:#1A1A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur"><div class="num" style="color:inherit">#001</div><div class="name">Bulbasaur</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Planta</span> <span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Veneno</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,9 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Bulbasaur · color de la imagen</div>
+</div>
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#FCFCFC;color:#1A1A1A"><img style="border:6px solid #F0884A;border-radius:50%;background:#F0884A33" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard"><div class="num" style="color:inherit">#006</div><div class="name">Charizard</div><span class="chip" style="background:#F0884A;color:#1A1A1A;border:none">Fuego</span> <span class="chip" style="background:#F0884A;color:#1A1A1A;border:none">Volador</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">1,7 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">90,5 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Variante con borde</div>
+</div>
+
+</div>
+</div>
+
+<div class="opt">
+<h3>C) Color del tema (rojo)</h3>
+<p>Igual para todos: es lo más simple, pero no distingue a ningún Pokémon.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone small" style="height:600px; --surface:#FCFCFC; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#E21C25;color:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="Pikachu"><div class="num" style="color:inherit">#025</div><div class="name">Pikachu</div><span class="chip" style="background:rgba(255,255,255,.85);border:none;color:#1A1A1A">Eléctrico</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+</div>
+</div></div>
+<div class="cap">Pikachu · color del tema</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+</div><script src="mockup.js"></script></body></html>

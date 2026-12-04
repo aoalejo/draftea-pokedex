@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V6 · Esquema de color</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+
+<a href="index.html">← Volver al índice</a>
+<h1>V6 · ¿Qué tan saturado es el esquema de color?</h1>
+<p class="lead">Material 3 genera los colores desde una semilla. La variante por defecto (<code>tonalSpot</code>) los desatura a propósito, y por eso los mockups de la ronda 1 se veían rosados y poco «Pokémon». Las variantes <code>fidelity</code> y <code>vibrant</code> conservan la saturación de la semilla. Semilla: rojo #E21C25 (aproximado, de una fuente de terceros). Colores aproximados.</p>
+
+<section class="q">
+<h2>¿Qué variante del esquema de color usamos?</h2>
+
+<div class="opt">
+<h3>A) Rojo saturado (<code>fidelity</code>) con superficies neutras <span class="rec">Recomendada</span></h3>
+<p>La barra superior va en el rojo de la semilla, con texto blanco. Las superficies y las tarjetas quedan casi blancas, así resaltan los colores de los tipos y de los Pokémon.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone" style="--primary:#C00016; --primary-container:#E21C25; --on-primary-container:#ffffff; --surface:#FCFCFC; --surface-container-low:#FFFFFF; --surface-container:#F4F4F4; --surface-container-highest:#E6E6E6; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D; --outline-variant:#DDDDDD"><div class="screen">
+<div class="appbar" style="background:#E21C25;color:#fff">Pokédex<span class="spacer"></span></div>
+<div class="content">
+<div data-list="cards-row" data-from="1" data-count="7"></div>
+</div>
+</div></div>
+<div class="cap">Listado</div>
+</div>
+
+<div>
+<div class="frame phone" style="--primary:#C00016; --primary-container:#E21C25; --on-primary-container:#ffffff; --surface:#FCFCFC; --surface-container-low:#FFFFFF; --surface-container:#F4F4F4; --surface-container-highest:#E6E6E6; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D; --outline-variant:#DDDDDD"><div class="screen">
+<div class="appbar" style="background:#E21C25;color:#fff"><span class="iconbtn" style="color:#fff">←</span>Pikachu<span class="spacer"></span></div>
+<div class="content">
+<div class="hero" style="background:#E21C25;color:#fff"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><div class="num" style="color:#fff">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div>
+</div>
+</div></div>
+<div class="cap">Detalle (la cabecera se define en V7; acá usa el rojo para comparar el esquema)</div>
+</div>
+
+</div>
+</div>
+
+<div class="opt">
+<h3>B) Como en la ronda 1 (<code>tonalSpot</code>)</h3>
+<p>Rojo apagado y superficies rosadas: más suave, menos «Pokémon».</p>
+<div class="frames">
+
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span></div>
+<div class="content">
+<div data-list="cards-row" data-from="1" data-count="7"></div>
+</div>
+</div></div>
+<div class="cap">Listado</div>
+</div>
+
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span>Pikachu<span class="spacer"></span></div>
+<div class="content">
+<div class="hero"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt=""><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div>
+</div>
+</div></div>
+<div class="cap">Detalle</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+<p class="note">Con cualquiera de las dos, el modo oscuro usa superficies grafito neutras para que los colores saturados resalten.</p>
+
+</div><script src="mockup.js"></script></body></html>

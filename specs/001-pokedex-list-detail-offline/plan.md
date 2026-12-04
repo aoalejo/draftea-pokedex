@@ -153,7 +153,21 @@ El repositorio lo expone como `Stream<Resource<T>>` (D22); ver [contracts/reposi
 
 ### Tema base y mockups
 
-Material 3 con `ColorScheme.fromSeed` (rojo Pokédex), claro y oscuro según el sistema, y Roboto. El diseño de las pantallas se define en un grill visual con mockups HTML (`docs/mockups/`) **antes de `/speckit-tasks`** (D26).
+El diseño se cerró en el grill visual, con mockups HTML en `docs/mockups/` (D26, D27, D28 y D30). Los detalles están en [contracts/ui.md](contracts/ui.md#identidad-visual).
+
+- **Tema:** Material 3 con `ColorScheme.fromSeed(seedColor: #E21C25, dynamicSchemeVariant: fidelity)`. La barra superior va en rojo con texto blanco; las superficies son neutras, y grafito en modo oscuro. La fuente es Roboto.
+- **Colores de tipo:** una `ThemeExtension` con los 18 colores saturados (WikiDex). El color del texto encima lo decide un helper `onColorFor(color)`, que elige blanco u oscuro según el contraste AA.
+- **Color de cada Pokémon (D30):**
+  - `colorPredominante(Uint8List rgba)`, en `lib/core/color/`, es pura y se prueba sin Flutter.
+  - Un envoltorio saca los bytes de la `ImageProvider` de la miniatura.
+  - Un `PokemonColorCache` (mapa de id a color) se provee en la raíz con `RepositoryProvider`.
+  - El widget de la tarjeta pide el color cuando aparece, y el detalle lo reutiliza. Si se entra por un link directo, lo calcula desde el sprite.
+  - Si no hay color: la tarjeta queda neutra y la cabecera usa el color del tipo principal.
+  - Para los goldens, la función se inyecta.
+- **Pantallas:**
+  - **Listado:** tarjetas teñidas al 10 % con el sprite en un círculo blanco con borde rojo y el número grande de fondo en blanco. Mientras llega la página siguiente, una barra lineal fina al pie.
+  - **Detalle:** cabecera del color del Pokémon, tipos en píldoras y barras del color de la cabecera.
+  - **Franja de conexión:** gris neutro cuando no hay red y tono suave con "Actualizar" cuando vuelve.
 
 ## Decisiones del grill del plan (todas resueltas)
 
@@ -172,10 +186,13 @@ Material 3 con `ColorScheme.fromSeed` (rojo Pokédex), claro y oscuro según el 
 3. **P2:** detalle con su Cubit, el esqueleto, "no encontrado" y sus tests.
 4. **P3:** fuente local, `CachePolicy` (vigencia y ETag), `ConnectionMonitor` y `ConnectivityCubit`, franja, refrescar, y verificación de la recarga sin red en la web compilada.
 5. **P4:** layouts por ancho (600, 840 y 1200 px), landscape, rutas con `#`, hover, teclado y ancho máximo.
-6. **Seguridad tardía (D18):** la CSP, si resultó costosa.
-7. **E2E:** nivel 2; el nivel 3 solo si a las 13:00 el resto está listo.
-8. **Entrega:** mediciones de los criterios de éxito, README con las 9 respuestas y prueba en dispositivos.
-9. **Low Priority:** cada ítem con su grill, solo si queda tiempo.
+6. **Identidad visual (D28, D30):** colores de tipo, color de cada Pokémon en tarjetas, cabecera y barras.
+7. **Seguridad tardía (D18):** la CSP, si resultó costosa.
+8. **E2E:** nivel 2; el nivel 3 solo si a las 13:00 el resto está listo.
+9. **Entrega:** mediciones de los criterios de éxito, README con las 9 respuestas y prueba en dispositivos.
+10. **Low Priority:** cada ítem con su grill, solo si queda tiempo.
+
+**Proceso (D29):** cada tarea la implementa un agente Haiku y cada PR lo revisa un agente Sonnet. Los PRs son de menos de 400 líneas, en GitHub, y el alcance se congela a las 13:00. El orden de recorte está en D29.
 
 ## Riesgos
 
@@ -210,13 +227,15 @@ lib/
 │   ├── app.dart                      # MaterialApp.router, tema, delegados de l10n
 │   ├── bootstrap.dart                # armado de dependencias con RepositoryProvider (D25)
 │   ├── router.dart                   # go_router: / y /pokemon/:id, validación del id
-│   ├── theme.dart                    # Material 3, semilla roja, claro y oscuro (D26)
+│   ├── theme.dart                    # Material 3 fidelity, semilla #E21C25, claro y oscuro, colores de tipo (D28)
+│   ├── pokemon_color_cache.dart      # mapa id → color, provisto en la raíz (D30)
 │   └── connectivity/
 │       ├── connectivity_cubit.dart   # online / offline / restored
 │       └── connection_banner.dart    # franja del aviso
 ├── core/
 │   ├── network/                      # fábrica de dio, interceptor de estado de red, log de red (debug)
 │   ├── cache/                        # CacheEntry, CachePolicy (vigencia, ETag)
+│   ├── color/                        # colorPredominante (pura), onColorFor (contraste AA) (D30)
 │   ├── connectivity/                 # ConnectionMonitor (connectivity_plus + interceptor)
 │   ├── errors/                       # NetworkFailure, NotFoundFailure, UnexpectedFailure
 │   └── format/                       # número #025, unidades es-AR, antigüedad relativa

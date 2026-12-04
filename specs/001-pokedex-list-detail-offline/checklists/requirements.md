@@ -46,3 +46,7 @@
   - Las menciones de "Material 3 y Flutter" (en Assumptions, puntos de corte) y de "CSP" (FR-034) son atribución de la fuente y nombre del estándar, no detalles de implementación. Se dejan a propósito.
   - La sección "Low Priority" acota el alcance opcional, y cada ítem exige un grill propio antes de empezarlo.
 - `/speckit-clarify` no hace falta: el grill resolvió todas las ambigüedades.
+- Iteración 4 (4/12, después del grill visual: D27, D28 y D30). Todos los ítems siguen pasando:
+  - Los requisitos nuevos tienen escenario. FR-036 y FR-037 se prueban con el escenario 9 de US1, y FR-038 y FR-039 con el escenario 5 de US2; el caso borde de los Pokémon blancos o negros cubre el respaldo.
+  - El contraste de FR-039 es medible: AA, con la paleta y los resultados en `contracts/ui.md`.
+  - La sección Assumptions nombra la marca y WikiDex: son la fuente de la paleta y la aclaración legal, no detalles de implementación.

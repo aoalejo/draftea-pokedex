@@ -222,3 +222,67 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** Material 3 con `ColorScheme.fromSeed` (rojo Pokédex), claro y oscuro según el sistema, y Roboto. **Antes de `/speckit-tasks`** se hace un grill visual corto con mockups HTML en `docs/mockups/`: el listado en los 3 anchos, el detalle vertical y horizontal, y los estados (esqueleto, error, vacío, final de lista y la franja en sus dos versiones).
 - **Descartado:** hacer el grill visual recién antes de las tareas de UI (las tareas quedarían menos definidas).
 - **Origen:** grill del plan, ronda 2 (4/12).
+
+## D27 · Base visual (grill visual, ronda 1)
+
+- **Contexto:** mockups HTML de `docs/mockups/` (V1 a V5), armados por agentes Haiku y revisados en el navegador por el agente principal.
+- **Decisión:**
+  - **V1:** en el teléfono, cada Pokémon va en una tarjeta elevada. En tablet y escritorio, la grilla de tarjetas.
+  - **V2:** el detalle lleva una cabecera teñida con la imagen, el número, el nombre y los tipos; abajo, las secciones. Desde 840 px y en horizontal, la imagen va al costado. El color de la cabecera queda abierto (ver más abajo).
+  - **V3:** las barras de estadísticas son de un solo color, con el valor al lado.
+  - **V4:** mientras llega la página siguiente se ve una barra lineal fina pegada al borde inferior de la pantalla. Los textos de los demás estados quedan como en el mockup.
+  - **V5:** la franja va en gris neutro cuando no hay conexión, y en un tono suave con el botón "Actualizar" cuando vuelve.
+- **Descartado:** filas planas en el teléfono, que eran la recomendación del agente; secciones en tarjetas en el detalle; barras coloreadas por valor; indicador circular al pie de la lista; y colores de error en la franja.
+- **Abierto:**
+  - Alejo ve los diseños poco "Pokémon", porque la franquicia usa colores saturados.
+  - Quiere probar un color de acento sacado de la propia imagen de cada Pokémon (dominante o promedio), con transparencia o como borde.
+  - Dos agentes Haiku investigan sistemas de diseño basados en Pokémon. Con eso sale una ronda 2 con mockups nuevos.
+  - Datos verificados: Flutter 3.35.7 trae `ColorScheme.fromImageProvider`; el artwork admite CORS; y la variante por defecto de Material 3 (`tonalSpot`) desatura, mientras que `fidelity` y `vibrant` conservan la saturación.
+- **Origen:** grill visual, ronda 1 (4/12).
+
+## D28 · Identidad "Pokémon": color de cada Pokémon y de los tipos (grill visual, ronda 2)
+
+- **Contexto:** dos agentes Haiku investigaron la estética de las interfaces oficiales y de la comunidad. Coincidieron en colores de tipo saturados, chips en píldora, superficies neutras y texto elegido por contraste. El listado no trae los tipos, así que pintar por tipo en el listado costaría una consulta por ítem (constitución V).
+- **Decisión:**
+  - **V6:** esquema `fidelity` con semilla roja (#E21C25, aproximado y de una fuente de terceros): la barra superior en rojo con texto blanco y las superficies neutras (grafito en modo oscuro).
+  - **V7:** la cabecera del detalle usa el color predominante sacado de la imagen del Pokémon. Si la extracción falla o da un color muy claro u oscuro, usa el color del tipo principal. El texto va blanco u oscuro según el contraste.
+  - **V8.1:** los tipos se muestran como píldoras de su color, con la paleta saturada de los 18 tipos de WikiDex y el texto por contraste. Los colores por tipo pasan del pulido opcional (D1) a la base.
+  - **V8.2 (Alejo):** cada tarjeta del listado va teñida con el color predominante de su miniatura, sutil (fondo al 10 %). El sprite va en un círculo blanco con borde rojo, y el número va de fondo, grande y en blanco semitransparente (lo tomado de la opción A). El color sale de la miniatura ya descargada, sin consultas extra, y se calcula una vez por sesión (ver D30). Si no se puede calcular, la tarjeta queda neutra.
+  - **V8.3:** las barras de estadísticas usan el color de la cabecera.
+  - **Marca:** no se usan la Poké Ball, el logo ni la tipografía de marca. El README aclara que es un proyecto de fans, sin afiliación con The Pokémon Company ni Nintendo.
+- **Descartado:** `tonalSpot` (apagado y rosado); el color del tipo en la cabecera (sería un segundo sistema de color al lado del extractor); el rojo del tema para todos; chips con borde; tarjetas neutras; y barras siempre rojas.
+- **Resuelto en D30:** cómo se arma el extractor.
+- **Origen:** grill visual, ronda 2 (4/12).
+
+## D29 · Implementación con agentes: Haiku implementa, Sonnet revisa, PRs chicos
+
+- **Contexto:** Alejo quiere que cada tarea la implemente un agente Haiku y que un agente Sonnet revise cada PR, con iteraciones chicas.
+- **Decisión:**
+  - **O1 · PRs en GitHub:** repo privado [aoalejo/draftea-pokedex](https://github.com/aoalejo/draftea-pokedex), que se hace público al entregar. Cada iteración es un PR contra la rama de la feature. Sonnet revisa con `gh pr diff` y deja su revisión como comentario. Se mergea con merge commit, para que el historial muestre las tareas y los PRs.
+  - **O2 · Menos de 400 líneas por PR:** se cuentan las líneas agregadas más las borradas de código y tests. No cuentan los archivos generados (l10n, `*.g.dart`), `pubspec.lock`, las imágenes de los goldens ni los fixtures JSON.
+  - **O3 · Ciclo de cada PR:**
+    - Una tarea es un commit, y un PR junta de 1 a 3 tareas del mismo tema.
+    - Haiku trabaja con la ficha de la tarea: caso de uso, definición de éxito, archivos y tamaño.
+    - Sonnet revisa contra la definición de éxito y la constitución, y exige `analyze` y los tests en verde.
+    - Hay hasta 2 vueltas de cambios; si no converge, lo toma el agente principal.
+    - Las tareas que no comparten archivos corren en paralelo, cada una en su worktree.
+  - **O5 · Orden:** base, P1, P2, P3, P4, identidad visual, CSP tardía, E2E nivel 2, nivel 3 y entrega.
+  - **O5 · Recortes:** el alcance se congela a las 13:00, y desde las 14:00 se trabaja solo en la entrega (mediciones, README y dispositivos), sin recortes. Si falta tiempo, se recorta en este orden: Low Priority; E2E nivel 3; E2E nivel 2 a 5 casos; identidad visual con color por tipo en lugar del extractor; goldens a 2 pantallas. Nunca se recortan los tests de Cubits y repositorio ni el README.
+- **Descartado:** ramas locales con revisión en archivos (el evaluador no vería PRs reales).
+- **Origen:** ronda de orden y recortes (4/12).
+
+## D30 · Color de cada Pokémon: un helper llamado desde la vista
+
+- **Contexto:** D28 necesita el color predominante de cada Pokémon. El agente propuso dos extremos: una interfaz en `domain` con persistencia en Hive y un Cubit propio, o un `FutureBuilder` sin memoria. Alejo propuso algo más simple: una función helper que recibe la imagen y calcula el color, llamada desde la vista.
+- **Decisión:** el enfoque de Alejo, con cuatro cuidados:
+  1. **Dos funciones.** `colorPredominante(bytes RGBA)` es pura: arma un histograma que ignora los píxeles transparentes y los casi blancos o casi negros, y se prueba con tests unitarios sin Flutter. Un envoltorio chico saca los bytes de la `ImageProvider` que ya se usa para mostrar la miniatura, sin volver a descargarla.
+  2. **Memoria por Pokémon:** un mapa de id a color, provisto desde la raíz de la app (no un singleton estático). Así la tarjeta no parpadea al volver a entrar en pantalla, y el detalle usa el mismo color que la tarjeta. Si se entra por un link directo, el color se calcula desde el mismo sprite.
+  3. **Inyectable,** con la función real por defecto. Los goldens usan un color fijo.
+  4. **Sin persistencia:** sin miniatura no hay color, así que la tarjeta queda neutra y el detalle usa el color del tipo.
+- **Por qué no rompe patrones:** el color es un dato visual derivado de la imagen, no estado de negocio (constitución III), y no toca la red ni el almacenamiento (constitución II).
+- **Costo:** el decode ya lo paga la miniatura. Recorrer 96 × 96 píxeles lleva alrededor de 1 ms; es una estimación, y se mide en la tarea. Se calcula a medida que aparece cada tarjeta, no las 30 juntas, porque en web corre en el hilo principal.
+- **Descartado:**
+  - La interfaz en `domain` con Hive y Cubit (sobredimensionada; propuesta del agente).
+  - El `FutureBuilder` sin memoria, porque parpadea y recalcula.
+  - `ColorScheme.fromImageProvider`, porque cuantiza a 128 colores y es más pesado de lo necesario.
+- **Origen:** ronda de orden y recortes, O4 (4/12).

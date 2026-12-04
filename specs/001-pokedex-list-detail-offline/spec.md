@@ -28,6 +28,7 @@ Una persona abre la app y ve la Pokédex: una lista de Pokémon con nombre, núm
 6. **Given** el servicio responde sin ningún Pokémon, **When** termina la carga, **Then** se ve un estado vacío con un mensaje, no una pantalla en blanco ni un error.
 7. **Given** la imagen de un Pokémon todavía no llegó o no se pudo cargar, **When** se ve su ítem, **Then** ocupa el mismo lugar un reemplazo y el resto del ítem y de la lista se ven con normalidad.
 8. **Given** un lector de pantalla activo, **When** la persona recorre el listado, **Then** cada ítem se anuncia con nombre y número (por ejemplo, "Pikachu, número 25") y los botones con su acción ("Reintentar").
+9. **Given** el listado con datos, **When** se ven las tarjetas, **Then** cada una tiene un fondo sutil del color predominante de la miniatura de ese Pokémon, con el sprite en un círculo blanco con borde rojo y, de fondo, el número en grande en blanco semitransparente. Si el color todavía no está disponible, la tarjeta se ve neutra, sin saltos de diseño.
 
 ---
 
@@ -45,6 +46,7 @@ Desde el listado, la persona toca un Pokémon y ve su ficha: imagen grande, nomb
 2. **Given** se llegó al detalle desde el listado, **When** el detalle todavía está cargando, **Then** se ven de inmediato el nombre, el número y la imagen que ya se conocían, y un esqueleto con una animación sutil de carga en las secciones que faltan (estadísticas y habilidades).
 3. **Given** falla la carga del detalle, **When** termina el intento, **Then** se ve un mensaje entendible con "Reintentar" y la opción de volver al listado.
 4. **Given** la persona está en un detalle al que llegó desde el listado, **When** vuelve, **Then** el listado aparece en la misma posición, con lo que ya estaba cargado y sin volver a pedirlo.
+5. **Given** se abre el detalle de un Pokémon, **When** se muestra, **Then** la cabecera usa el mismo color que su tarjeta del listado (o, si no hay, el de su tipo principal), los tipos se ven como píldoras de su color y las barras de estadísticas repiten el color de la cabecera. Todos los textos se leen con contraste suficiente.
 
 ---
 
@@ -104,6 +106,7 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 - **Datos guardados borrados** (el navegador limpió el sitio, ventana privada, se borraron los datos de la app): la app se comporta como en el primer uso.
 - **Imágenes sin conexión:** se muestran las que el dispositivo o el navegador conservó; las demás muestran el reemplazo. No se descargan imágenes por adelantado.
 - **Pokémon sin imagen** en el repositorio de imágenes: se muestra el reemplazo.
+- **Pokémon blancos, negros o de color dudoso:** si el color sacado de la imagen es demasiado claro u oscuro, el detalle usa el de su tipo principal y la tarjeta queda neutra.
 - **Fin del catálogo:** el servicio lista 1351 entradas: las 1025 especies y, después, 326 variaciones (megaevoluciones, formas regionales, Gigamax y otras, como las 16 de Pikachu con gorra o disfraz), numeradas desde el #10001. El listado termina en el #1025; las variaciones solo aparecen si se implementa la opción "Mostrar variaciones" (ver Low Priority).
 - **Nombres compuestos** (`mr-mime`, `nidoran-f`): se muestran legibles ("Mr Mime", "Nidoran F"), sin reglas especiales por nombre.
 - **Cambio de tamaño o rotación con algo cargando:** no se pierde el estado ni se repiten pedidos.
@@ -164,6 +167,10 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 - **FR-033**: La app NO DEBE descargar fuentes al iniciar: usa una selección chica de fuentes incluidas en la app.
 - **FR-034**: En web, la app DEBE declarar una política de seguridad de contenido (CSP) que solo permita conectarse con el servicio de datos y con el de imágenes.
 - **FR-035**: Todos los textos de la interfaz DEBEN estar preparados para traducirse (separados del resto de la app), y los números y las fechas DEBEN formatearse según el idioma activo. Se entrega con un solo idioma: español.
+- **FR-036**: El color de cada Pokémon DEBE sacarse de su miniatura ya descargada, en el dispositivo y sin consultas extra al servicio. Se calcula una vez por sesión, y la tarjeta y el detalle del mismo Pokémon usan el mismo color. Si la miniatura no está disponible, no hay color: la tarjeta se ve neutra y el detalle usa el color del tipo.
+- **FR-037**: Cada tarjeta del listado DEBE tener un fondo sutil (10 % de opacidad) del color de su Pokémon, con el sprite en un círculo blanco con borde rojo y, de fondo, el número en grande en blanco semitransparente. Si el color no está disponible, la tarjeta se ve neutra.
+- **FR-038**: La cabecera del detalle DEBE usar el color del Pokémon o, si no se pudo obtener o es demasiado claro u oscuro, el de su tipo principal. Las barras de estadísticas DEBEN usar el mismo color.
+- **FR-039**: Los tipos DEBEN mostrarse como píldoras del color de su tipo (paleta fija de los 18 tipos), y todo texto sobre un color DEBE ser blanco u oscuro según cuál cumpla el contraste AA.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -202,6 +209,7 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 - **Fuentes:** Roboto incluida en la app, con los pesos que usa la interfaz (D7 y D15).
 - **Direcciones web:** llevan `#` (por ejemplo `/#/pokemon/25`) para que recargar sin red funcione en todas las pantallas (D13).
 - **Dispositivos de medición:** Xiaomi Redmi Note 13 Pro+, iPhone 11 y Chrome de escritorio (D4).
+- **Identidad visual:** rojo saturado como color principal, superficies neutras y los colores de tipo de la paleta saturada de WikiDex. Es un proyecto de fans, sin afiliación con The Pokémon Company ni Nintendo (lo aclara el README); no se usan la Poké Ball, el logo ni la tipografía de marca (D28).
 - **Restricciones técnicas del enunciado** (herramienta de manejo de estado obligatoria y plataformas iOS, Android y web en Chrome): quedan fijadas en la constitución y se resuelven en el plan.
 - **Pruebas con agentes:** la verificación automática de casos de uso con agentes es una herramienta de QA, no una funcionalidad de la app; se define en el plan y depende de las etiquetas accesibles de FR-028.
 
@@ -209,7 +217,7 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 
 Van después de P1 a P4, solo si queda tiempo. Antes de empezar cada una se define su alcance en un grill corto (D1). Lo que no se haga se anota en "Pendientes" del README.
 
-- **Pulido visual y master-detail** (D1): el listado y el detalle lado a lado, la imagen que "viaja" del listado al detalle, las barras de estadísticas que se llenan, el indicador de carga con una Pokébola y los colores por tipo. Respetan la preferencia del sistema de reducir movimiento.
+- **Pulido visual y master-detail** (D1): el listado y el detalle lado a lado, la imagen que "viaja" del listado al detalle, las barras de estadísticas que se llenan, y un indicador de carga temático propio (sin la Poké Ball, D28). Los colores por tipo ya son parte de la base (FR-039). Respetan la preferencia del sistema de reducir movimiento.
 - **Mostrar variaciones** (D9): una opción que agrega al final del listado las 326 variaciones (del #10001 en adelante). Solo se piden cuando la persona la activa, con la misma paginación y sin consultas por ítem.
 - **Inglés como segundo idioma** (D10): un selector de idioma (español e inglés) que aprovecha la preparación de FR-035.
 - **Tipografía y estilado propios** (D15): una familia tipográfica y un estilo visual propios en lugar de Roboto y el tema por defecto, definidos con mockups HTML.

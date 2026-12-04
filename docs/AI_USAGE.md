@@ -85,6 +85,25 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Algo para recordar:** en la ronda 1, la respuesta de Alejo a la Q28 trataba otro tema (los goldens). El agente no dio la Q28 por respondida y la volvió a preguntar.
 - **El hook atajó al propio agente:** el primer intento de commitear los hooks quedó bloqueado, porque el mensaje del commit nombraba literalmente la bandera que saltea los hooks de git. Es un falso positivo de la regex, que lee el comando entero. El agente reformuló el mensaje y lo anotó como límite conocido en D21.
 
+### 7. Grill visual con mockups y ronda de orden y recortes (4/12)
+
+- **Reglas nuevas de Alejo:**
+  - Cada decisión visual trae un mockup HTML por opción.
+  - Esos HTML los arma un agente Haiku, en paralelo cuando son varios.
+  - En la codificación, cada tarea la implementa Haiku y cada PR lo revisa Sonnet, con PRs de menos de 400 líneas.
+- **Mockups:** 8 páginas (`docs/mockups/`), armadas por 8 agentes Haiku en dos tandas paralelas. El agente principal escribió cada pedido, el CSS y el JS compartidos.
+  - **Revisión:** el agente abrió cada página en el navegador, sirviéndolas por HTTP, porque el panel no cargaba los estilos desde un archivo local.
+  - **Correcciones:** encontró 4 problemas que los agentes no habían visto, porque solo habían validado la estructura del HTML: una imagen que cortaba el texto en horizontal, un ejemplo sin el color ámbar, el pie "Cargando…" oculto y un indicador encima de una fila. Las correcciones las hicieron los mismos agentes Haiku.
+- **Investigación de estilo:** cuando Alejo vio los diseños poco "Pokémon", dos agentes Haiku investigaron interfaces oficiales y de comunidad. El agente principal completó lo que faltaba: la paleta de los 18 tipos desde WikiDex y el contraste AA de cada color. También verificó en el SDK que `ColorScheme.fromImageProvider` existe y que la variante por defecto de Material 3 desatura.
+- **Dónde Alejo eligió distinto de lo que recomendaba el agente:**
+  - **Listado:** tarjetas elevadas en vez de filas planas (V1).
+  - **Carga:** barra lineal en lugar del indicador circular (V4).
+  - **Color:** el color de cada Pokémon sacado de su imagen, que fue idea de Alejo.
+  - **Tarjetas:** sutiles, con un círculo blanco de borde rojo y el número grande de fondo.
+- **Error del agente detectado por Alejo:** para calcular ese color, el agente propuso dos opciones extremas. Una estaba sobredimensionada (interfaz en `domain`, persistencia y un Cubit propio). Alejo propuso un helper simple llamado desde la vista. El agente coincidió y lo completó con cuatro cuidados: función pura testeable, memoria por Pokémon, inyección para los goldens y sin persistencia (D30).
+- **Conflicto que detectó el agente:** el loader con una Pokébola (de `PLAN.md`) chocaba con la regla de marca (D28). Se cambió por un indicador temático propio.
+- **Proceso:** repo privado en GitHub, creado por el agente con `gh`. PRs con merge commit y corte de alcance a las 13:00 (D29).
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)

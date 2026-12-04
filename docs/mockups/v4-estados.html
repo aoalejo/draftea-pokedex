@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V4 · Estados de carga, error, vacío y final</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="doc">
+
+<a href="index.html">← Volver al índice</a>
+<h1>V4 · Estados de carga, error, vacío y final</h1>
+<p class="lead">Lo que se decide acá es el indicador de «cargando más» (bloque 1). En el bloque 2 se confirman los textos y la forma de los demás estados. Los esqueletos y los indicadores tienen una animación sutil que queda estática si el sistema pide reducir movimiento (FR-032).</p>
+
+<section class="q">
+  <h2>¿Qué indicador se ve mientras llega la página siguiente?</h2>
+
+  <div class="opt">
+    <h3>A) Spinner circular al pie de la lista <span class="rec">Recomendada</span></h3>
+    <p>Indicador circular chico con «Cargando…» al pie de la lista. Es la convención de Material para listas paginadas, no tapa contenido y, como se pide al llegar al ítem 20 de 30, casi nunca llega a verse.</p>
+    <div class="frames">
+      <div>
+        <div class="frame phone">
+          <div class="screen">
+            <div class="appbar">Pokédex<span class="spacer"></span></div>
+            <div class="content">
+              <div data-list="rows" data-from="23" data-count="8"></div>
+              <div class="footer"><span class="spinner"></span>Cargando…</div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">Al llegar al final de lo cargado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="opt">
+    <h3>B) Barra lineal al pie de la pantalla</h3>
+    <p>Barra lineal fina pegada al borde inferior de la pantalla. Se ve siempre mientras carga, aunque no estés al final.</p>
+    <div class="frames">
+      <div>
+        <div class="frame phone">
+          <div class="screen">
+            <div class="appbar">Pokédex<span class="spacer"></span></div>
+            <div class="content">
+              <div data-list="rows" data-from="1" data-count="9"></div>
+              <div class="linear"></div>
+            </div>
+          </div>
+        </div>
+        <div class="cap">Barra fina al pie de la pantalla</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="q">
+  <h2>Los demás estados (confirmar textos y forma)</h2>
+
+  <div class="frames">
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div data-list="skeleton" data-count="9"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Carga inicial</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div class="state">
+              <div class="icon">⊘</div>
+              <div class="title">No hay conexión</div>
+              <div class="body">Revisá tu conexión y volvé a intentar.</div>
+              <span class="btn">Reintentar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Error inicial, sin conexión</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div class="state">
+              <div class="icon">!</div>
+              <div class="title">Algo salió mal</div>
+              <div class="body">No pudimos cargar la Pokédex.</div>
+              <span class="btn">Reintentar</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Error inesperado</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div class="state">
+              <div class="icon">○</div>
+              <div class="title">No hay Pokémon para mostrar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Vacío</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div data-list="rows" data-from="21" data-count="8"></div>
+            <div class="footer">No se pudieron cargar más Pokémon <span class="btn-text">Reintentar</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Falla al cargar más</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div class="row"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1021.png"><div><div class="name">Raging Bolt</div><div class="num">#1021</div></div></div>
+            <div class="row"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1022.png"><div><div class="name">Iron Boulder</div><div class="num">#1022</div></div></div>
+            <div class="row"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1023.png"><div><div class="name">Iron Crown</div><div class="num">#1023</div></div></div>
+            <div class="row"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1024.png"><div><div class="name">Terapagos</div><div class="num">#1024</div></div></div>
+            <div class="row"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png"><div><div class="name">Pecharunt</div><div class="num">#1025</div></div></div>
+            <div class="footer">Llegaste al final de la Pokédex</div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Final de la lista</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="pull"><span class="spinner"></span></div>
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content" style="padding-top:56px">
+            <div data-list="rows" data-from="1" data-count="9"></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Deslizar para refrescar (teléfono)</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+          <div class="content">
+            <div class="hero">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png">
+              <div class="num">#025</div>
+              <div class="name">Pikachu</div>
+              <div class="sk" style="width:80px;height:28px;margin:8px auto"></div>
+            </div>
+            <div class="section">
+              <h4>Estadísticas base</h4>
+              <div class="sk" style="width:90%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:75%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:85%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:60%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:95%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:70%;height:14px;margin:8px 0"></div>
+            </div>
+            <div class="section">
+              <h4>Habilidades</h4>
+              <div class="sk" style="width:55%;height:14px;margin:8px 0"></div>
+              <div class="sk" style="width:65%;height:14px;margin:8px 0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">Detalle cargando</div>
+    </div>
+
+    <div>
+      <div class="frame phone small">
+        <div class="screen">
+          <div class="appbar">Pokédex<span class="spacer"></span></div>
+          <div class="content">
+            <div class="state">
+              <div class="icon">?</div>
+              <div class="title">Pokémon no encontrado</div>
+              <div class="body">Revisá el número o volvé al listado.</div>
+              <span class="btn">Ir al listado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">No encontrado</div>
+    </div>
+
+  </div>
+</section>
+
+</div>
+<script src="mockup.js"></script>
+</body>
+</html>
