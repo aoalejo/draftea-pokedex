@@ -1,6 +1,6 @@
 # Mediciones de los criterios de éxito
 
-Respaldo numérico de SC-001 a SC-009 (T060, D4). Este documento tiene la parte **web**, medida por un script. Lo que depende de dispositivos reales queda como **pendiente: Alejo**.
+Respaldo numérico de SC-001 a SC-009 (T060, D4). La parte **web** se midió con un script. La de **dispositivos reales** (SC-004 en mobile y SC-009) se midió en un Xiaomi Redmi Note 13 Pro+ y un iPhone 11; está más abajo.
 
 ## Cómo se midió (web)
 
@@ -63,7 +63,7 @@ La caché se corrompe desde `page.evaluate`, reescribiendo cada valor de las caj
 - **Dónde se midió:** en la VM de Dart (`flutter test`), no en un teléfono ni en el navegador. En un dispositivo real, y sobre todo en el Redmi, puede ser mayor. Se vuelve a mirar en los dispositivos con el log en modo debug o con la línea de tiempo de DevTools.
 - Se calcula una sola vez por Pokémon y por sesión (D30), así que no se repite al volver a mostrar la tarjeta.
 
-## Pendiente: Alejo (dispositivos reales)
+## Dispositivos reales
 
 ### SC-004 en mobile
 
