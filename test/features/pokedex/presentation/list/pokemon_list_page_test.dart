@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -76,7 +77,7 @@ const ResourceFailure<PokemonPage> _offline = ResourceFailure(
   failure: NetworkFailure(),
 );
 
-Widget _host(PokemonRepository repository) {
+Widget _host(PokemonRepository repository, {TextScaler? textScaler}) {
   return RepositoryProvider<PokemonColorCache>(
     create: (_) => PokemonColorCache(resolver: (_) async => null),
     child: RepositoryProvider<PokemonRepository>.value(
@@ -88,6 +89,12 @@ Widget _host(PokemonRepository repository) {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('es'),
+          builder: (BuildContext context, Widget? child) => textScaler == null
+              ? child!
+              : MediaQuery(
+                  data: MediaQuery.of(context).copyWith(textScaler: textScaler),
+                  child: child!,
+                ),
           home: const PokemonListPage(),
         ),
       ),
@@ -117,7 +124,7 @@ void main() {
 
   /// Baja hasta el final de lo que haya en la lista.
   Future<void> scrollToEnd(WidgetTester tester) async {
-    await tester.drag(find.byType(ListView), const Offset(0, -10000));
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -10000));
     await tester.pump();
     await tester.pump();
   }
@@ -224,9 +231,9 @@ void main() {
       await tester.pump();
 
       await scrollToEnd(tester);
-      await tester.drag(find.byType(ListView), const Offset(0, -200));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
       await tester.pump();
-      await tester.drag(find.byType(ListView), const Offset(0, -200));
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -200));
       await tester.pump();
 
       expect(repository.requestedOffsets, [0, 30]);
@@ -279,7 +286,10 @@ void main() {
         i < 300 && find.text(l10n.endOfList).evaluate().isEmpty;
         i++
       ) {
-        await tester.drag(find.byType(ListView), const Offset(0, -3000));
+        await tester.drag(
+          find.byType(CustomScrollView),
+          const Offset(0, -3000),
+        );
         await tester.pump();
       }
 
@@ -287,4 +297,126 @@ void main() {
       expect(repository.requestedOffsets, [0]);
     },
   );
+
+  /// Cuántas tarjetas caben en la primera fila: las que comparten su posición vertical.
+  int columnsInFirstRow(WidgetTester tester) {
+    final Finder cards = find.byType(PokemonCard);
+    final double firstTop = tester.getTopLeft(cards.first).dy;
+    var columns = 0;
+    for (var i = 0; i < cards.evaluate().length; i++) {
+      if ((tester.getTopLeft(cards.at(i)).dy - firstTop).abs() < 1) columns++;
+    }
+    return columns;
+  }
+
+  void useViewSize(WidgetTester tester, Size size) {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+  }
+
+  for (final (double width, int columns) in [(400, 1), (700, 4), (1600, 6)]) {
+    testWidgets('a ${width.toInt()} px muestra $columns columna(s)', (
+      tester,
+    ) async {
+      useViewSize(tester, Size(width, 900));
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0));
+      await tester.pump();
+      await tester.pump();
+
+      expect(columnsInFirstRow(tester), columns);
+    });
+  }
+
+  testWidgets('a 1600 px el contenido se centra en 1200 px de ancho', (
+    tester,
+  ) async {
+    useViewSize(tester, const Size(1600, 900));
+    await tester.pumpWidget(_host(repository));
+
+    repository.page(0).add(_data(0));
+    await tester.pump();
+    await tester.pump();
+
+    // El scroll ocupa todo el ancho; las tarjetas arrancan en (1600 - 1168) / 2.
+    expect(tester.getSize(find.byType(CustomScrollView)).width, 1600);
+    expect(tester.getRect(find.byType(PokemonCard).first).left, 216);
+  });
+
+  testWidgets('al rotar (cambiar el ancho) no se pierde la posición', (
+    tester,
+  ) async {
+    useViewSize(tester, const Size(400, 800));
+    await tester.pumpWidget(_host(repository));
+
+    repository.page(0).add(_data(0));
+    await tester.pump();
+    await tester.pump();
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -300));
+    await tester.pump();
+
+    final Finder scrollable = find.descendant(
+      of: find.byType(CustomScrollView),
+      matching: find.byType(Scrollable),
+    );
+    final double before = tester
+        .state<ScrollableState>(scrollable)
+        .position
+        .pixels;
+    expect(before, greaterThan(0));
+
+    useViewSize(tester, const Size(700, 800));
+    await tester.pump();
+    await tester.pump();
+
+    expect(
+      tester.state<ScrollableState>(scrollable).position.pixels,
+      greaterThan(0),
+    );
+    expect(find.byType(PokemonCard), findsWidgets);
+  });
+
+  testWidgets(
+    "la rueda del mouse sobre el margen lateral desplaza el listado a 1600 px",
+    (tester) async {
+      useViewSize(tester, const Size(1600, 900));
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0, count: 60));
+      await tester.pump();
+      await tester.pump();
+
+      final Finder scrollable = find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      );
+      final TestPointer mouse = TestPointer(1, PointerDeviceKind.mouse);
+      await tester.sendEventToBinding(mouse.hover(const Offset(50, 400)));
+      await tester.sendEventToBinding(mouse.scroll(const Offset(0, 300)));
+      await tester.pump();
+
+      expect(
+        tester.state<ScrollableState>(scrollable).position.pixels,
+        greaterThan(0),
+      );
+    },
+  );
+
+  testWidgets("con texto al doble la tarjeta crece sin desbordar", (
+    tester,
+  ) async {
+    useViewSize(tester, const Size(700, 900));
+    await tester.pumpWidget(
+      _host(repository, textScaler: const TextScaler.linear(2)),
+    );
+
+    repository.page(0).add(_data(0));
+    await tester.pump();
+    await tester.pump();
+
+    expect(tester.getSize(find.byType(PokemonCard).first).height, 300);
+  });
 }

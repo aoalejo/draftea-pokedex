@@ -531,7 +531,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: anchos de 400, 700, 1000 y 1600 px; rotar; teclado y mouse; link directo (quickstart V13 a V15).
 
-- [ ] T043 [US4] Agregar los cortes de layout y la grilla del listado en `lib/core/layout/breakpoints.dart` y `pokemon_list_page.dart` (PR-20)
+- [x] T043 [US4] Agregar los cortes de layout y la grilla del listado en `lib/core/layout/breakpoints.dart` y `pokemon_list_page.dart` (PR-20)
   - **Caso de uso:** una columna por debajo de 600 px y grilla desde ahí, con un ancho máximo de 1200 px (FR-020, FR-022, FR-025).
   - **Éxito:**
     - Constantes 600, 840 y 1200.
@@ -566,7 +566,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `test/app/router_test.dart`.
   - **Tamaño:** ~100 líneas · **Refs:** D13, US4 escenarios 5 y 6 · **Commit:** `test(router): cover deep links and back navigation`
 
-- [ ] T047 [US4] Regenerar los goldens de 1280 px con la grilla en `test/goldens/goldens/` (PR-21)
+- [x] T047 [US4] Regenerar los goldens de 1280 px con la grilla en `test/goldens/goldens/` (PR-21)
   - **Caso de uso:** que los goldens reflejen el diseño de escritorio.
   - **Éxito:** `fvm flutter test --update-goldens test/goldens` actualiza solo los PNG de 1280, y el PR los muestra.
   - **Archivos:** `test/goldens/goldens/*_1280.png`.

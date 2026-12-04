@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -5,6 +7,7 @@ import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/core/layout/breakpoints.dart';
 import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
@@ -13,6 +16,17 @@ import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_state.da
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
+
+/// Ancho máximo de una tarjeta en la grilla (D6: unos 200 px).
+const double _cardMaxWidth = 200;
+
+/// Alto de una tarjeta en la grilla a escala de texto 1; el contenido mide unos 140 px.
+const double _cardHeight = 150;
+
+/// Margen lateral del listado: 16 px, o más si la pantalla supera el ancho máximo
+/// del contenido, para centrarlo. El scroll ocupa todo el ancho.
+double _sideGutter(double width) =>
+    math.max(16, (width - Breakpoints.maxContentWidth) / 2 + 16);
 
 /// Vista pura del listado (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.
 class PokemonListView extends StatefulWidget {
@@ -83,41 +97,60 @@ class _PokemonListViewState extends State<PokemonListView> {
   Widget build(BuildContext context) {
     final PokemonListState state = widget.state;
     return switch (state) {
-      ListLoading() => const ListSkeleton(),
-      ListEmpty() => const ListEmptyView(),
-      ListError(:final failure) => ListErrorView(
-        failure: failure,
-        onRetry: widget.onRetry,
+      ListLoading() => _centered(const ListSkeleton()),
+      ListEmpty() => _centered(const ListEmptyView()),
+      ListError(:final failure) => _centered(
+        ListErrorView(failure: failure, onRetry: widget.onRetry),
       ),
+      // El scroll ocupa todo el ancho (rueda en los márgenes); el contenido se
+      // limita con el padding lateral de [_sideGutter].
       ListLoaded() => _buildLoaded(state),
     };
   }
 
+  /// Estados sin scroll: se limitan al ancho máximo y se centran (D6).
+  Widget _centered(Widget child) {
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: Breakpoints.maxContentWidth,
+        ),
+        child: child,
+      ),
+    );
+  }
+
   Widget _buildLoaded(ListLoaded state) {
     final bool hasFooter = !state.hasMore || state.loadMoreFailure != null;
-    final int footerCount = hasFooter ? 1 : 0;
+    final TextScaler textScaler = MediaQuery.textScalerOf(context);
 
     return RefreshIndicator(
       onRefresh: widget.onRefresh ?? () async {},
       child: Stack(
         children: <Widget>[
-          ListView.builder(
-            controller: _controller,
-            // Siempre scrollable: el gesto de refresco tiene que funcionar aunque
-            // lo cargado no llene la pantalla.
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-            itemCount: state.items.length + footerCount,
-            itemBuilder: (BuildContext context, int index) {
-              if (index == state.items.length) return _footer(state);
-              _notifyVisible(index);
-              final PokemonSummary summary = state.items[index];
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: PokemonCard(
-                  summary: summary,
-                  onTap: () => widget.onOpen(summary),
-                ),
+          LayoutBuilder(
+            builder: (BuildContext context, BoxConstraints constraints) {
+              final double side = _sideGutter(constraints.maxWidth);
+              return CustomScrollView(
+                controller: _controller,
+                // Siempre scrollable: el gesto de refresco tiene que funcionar
+                // aunque lo cargado no llene la pantalla.
+                physics: const AlwaysScrollableScrollPhysics(),
+                slivers: <Widget>[
+                  SliverPadding(
+                    padding: EdgeInsets.fromLTRB(side, 8, side, 16),
+                    sliver: SliverMainAxisGroup(
+                      slivers: <Widget>[
+                        constraints.maxWidth < Breakpoints.compact
+                            ? _listSliver(state)
+                            : _gridSliver(state, textScaler),
+                        if (hasFooter)
+                          SliverToBoxAdapter(child: _footer(state)),
+                      ],
+                    ),
+                  ),
+                ],
               );
             },
           ),
@@ -131,6 +164,43 @@ class _PokemonListViewState extends State<PokemonListView> {
         ],
       ),
     );
+  }
+
+  /// Una columna por debajo de 600 px (D6).
+  Widget _listSliver(ListLoaded state) {
+    return SliverList.builder(
+      itemCount: state.items.length,
+      itemBuilder: (BuildContext context, int index) {
+        _notifyVisible(index);
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: _card(state.items[index]),
+        );
+      },
+    );
+  }
+
+  /// Grilla desde 600 px: tarjetas de hasta [_cardMaxWidth] px, con más columnas
+  /// a medida que hay ancho (D6).
+  Widget _gridSliver(ListLoaded state, TextScaler textScaler) {
+    return SliverGrid.builder(
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: _cardMaxWidth,
+        // Con texto grande la tarjeta crece con él, para que no desborde.
+        mainAxisExtent: textScaler.scale(_cardHeight),
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: state.items.length,
+      itemBuilder: (BuildContext context, int index) {
+        _notifyVisible(index);
+        return _card(state.items[index]);
+      },
+    );
+  }
+
+  Widget _card(PokemonSummary summary) {
+    return PokemonCard(summary: summary, onTap: () => widget.onOpen(summary));
   }
 
   Widget _footer(ListLoaded state) {
