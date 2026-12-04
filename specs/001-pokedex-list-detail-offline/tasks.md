@@ -438,7 +438,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T034 (usa `CacheEntry`).
   - **Tamaño:** ~170 líneas · **Refs:** D11, ADR 0001, data-model.md › Validaciones · **Commit:** `feat(data): add hive local data source`
 
-- [ ] T036 [US3] Implementar el algoritmo de caché en `lib/features/pokedex/data/cached_resource_loader.dart` (PR-15)
+- [X] T036 [US3] Implementar el algoritmo de caché en `lib/features/pokedex/data/cached_resource_loader.dart` (PR-15)
   - **Caso de uso:** mostrar primero lo guardado, revalidar lo vencido y que siempre gane el remoto (D2, FR-014 a FR-017).
   - **Éxito:**
     - `CachedResourceLoader<T>.watch(key, {forceRefresh})` sigue exactamente los pasos 1 a 4 de [plan.md › Motor de caché](plan.md#motor-de-caché-d2-d12-fr-013-a-fr-019-fr-030) y la tabla de [contracts/repository.md](contracts/repository.md).
