@@ -605,9 +605,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
     - `PokemonColorCache` mantiene un `Map<int, Color?>` y expone `Future<Color?> colorFor(int id, ImageProvider image)`, que resuelve los bytes RGBA de la imagen ya cargada y llama a T048.
     - El cálculo se inyecta (`ColorResolver`), así los goldens usan un color fijo.
     - En debug, registra cuánto tarda cada cálculo.
-    - Se provee con `RepositoryProvider` en `bootstrap.dart`.
+    - Se provee con `RepositoryProvider` en `app.dart`.
     - Tests con un resolver falso: memoriza y calcula una sola vez por id.
-  - **Archivos:** `pokemon_color_cache.dart`, `bootstrap.dart` y sus tests.
+  - **Archivos:** `pokemon_color_cache.dart`, `app.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** D30 · **Commit:** `feat(color): add per-session pokemon color cache`
 
 - [x] T051 [US1] Teñir las tarjetas con el color de cada Pokémon en `pokemon_card.dart` (PR-23)

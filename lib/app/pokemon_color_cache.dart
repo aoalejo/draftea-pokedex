@@ -63,7 +63,7 @@ Future<Color?> dominantColorOf(ImageProvider image) async {
   late final ImageStreamListener listener;
   listener = ImageStreamListener(
     (ImageInfo info, bool synchronousCall) {
-      if (!decoded.isCompleted) decoded.complete(info.image);
+      if (!decoded.isCompleted) decoded.complete(info.image.clone());
       stream.removeListener(listener);
     },
     onError: (Object error, StackTrace? stackTrace) {
@@ -73,10 +73,15 @@ Future<Color?> dominantColorOf(ImageProvider image) async {
   );
   stream.addListener(listener);
 
+  // El clon es propio: se libera aunque el ImageCache descarte la original.
   final ui.Image decodedImage = await decoded.future;
-  final ByteData? bytes = await decodedImage.toByteData(
-    format: ui.ImageByteFormat.rawRgba,
-  );
-  if (bytes == null) return null;
-  return colorPredominante(bytes.buffer.asUint8List());
+  try {
+    final ByteData? bytes = await decodedImage.toByteData(
+      format: ui.ImageByteFormat.rawRgba,
+    );
+    if (bytes == null) return null;
+    return colorPredominante(bytes.buffer.asUint8List());
+  } finally {
+    decodedImage.dispose();
+  }
 }
