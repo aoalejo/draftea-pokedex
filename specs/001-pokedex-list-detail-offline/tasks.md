@@ -174,7 +174,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/dio_factory.dart` y su test.
   - **Tamaño:** ~70 líneas · **Refs:** D12, contracts/pokeapi.md › Timeouts · **Commit:** `feat(core): add configured dio factory`
 
-- [ ] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
+- [X] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
   - **Caso de uso:** medir bytes y 304 para los números del README (SC-002, SC-003) sin loguear en release (D18).
   - **Éxito:**
     - El interceptor registra método, ruta, status y bytes del cuerpo con `debugPrint`, solo si `kDebugMode`.
