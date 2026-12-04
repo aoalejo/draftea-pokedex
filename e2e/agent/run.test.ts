@@ -103,5 +103,9 @@ test('LLM falso: secuencia fija hasta PASS, URL externa rechazada, clave oculta'
   assert.equal(requests[0].body.reasoning_effort, undefined);
   const report = readFileSync(join(outDir, 'report.html'), 'utf8');
   assert.match(report, /PASS/);
+  assert.match(report, /# caso de prueba/, 'el reporte muestra el caso');
+  const firstPrompt = requests[0].body.messages[1].content;
+  assert.match(firstPrompt, /PASO 1 DE 75 \(te quedan 74/);
+  assert.doesNotMatch(firstPrompt, /QUEDAN POCOS PASOS/);
   assert.ok(!report.includes(KEY) && !logs.join('\n').includes(KEY));
 });

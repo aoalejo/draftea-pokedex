@@ -18,12 +18,12 @@ function fn(name: string, description: string, props: Record<string, string>) {
 }
 
 export const TOOL_DEFS = [
-  fn('navigate', 'Abre una URL. Solo se permite localhost.', { url: 'string' }),
+  fn('navigate', 'Abre una dirección dentro de la app (acepta rutas como /#/pokemon/25).', { url: 'string' }),
   fn('tap', 'Toca un elemento por su etiqueta de accesibilidad.', { label: 'string' }),
   fn('type', 'Escribe texto en el campo con esa etiqueta.', { label: 'string', text: 'string' }),
   fn('set_offline', 'Corta (true) o devuelve (false) la red.', { offline: 'boolean' }),
   fn('resize', 'Cambia el tamaño de la ventana.', { width: 'number', height: 'number' }),
-  fn('screenshot', 'Captura la pantalla y guarda el archivo.', {}),
+  fn('screenshot', 'Guarda una captura para el reporte. Vos no la ves.', {}),
   fn('finish', 'Termina el caso. verdict: PASS, FAIL o BLOCKED.', {
     verdict: 'string',
     reason: 'string',
