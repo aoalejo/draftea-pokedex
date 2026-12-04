@@ -54,7 +54,7 @@
     }
   },
   "ageYesterday": "ayer",
-  "ageDays": "hace {count} días",
+  "ageDays": "{count, plural, other{hace {count} días}}",
   "@ageDays": {
     "placeholders": {
       "count": {

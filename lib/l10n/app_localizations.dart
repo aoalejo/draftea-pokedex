@@ -223,7 +223,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageDays.
   ///
   /// In es, this message translates to:
-  /// **'hace {count} días'**
+  /// **'{count, plural, other{hace {count} días}}'**
   String ageDays(int count);
 
   /// No description provided for @sectionData.

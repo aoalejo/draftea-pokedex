@@ -141,7 +141,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~50 líneas · **Refs:** D22, contracts/repository.md · **Commit:** `feat(domain): add resource type and repository contract`
   - **Depende de:** T007 y T008.
 
-- [ ] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
+- [X] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
   - **Caso de uso:** mostrar `#025`, "Mr Mime", "0,4 m" y "6,0 kg" (FR-002, FR-010).
   - **Éxito:**
     - `formatNumber(25) == '#025'` y `formatNumber(1025) == '#1025'`.
@@ -151,7 +151,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/pokemon_format.dart` y su test.
   - **Tamaño:** ~90 líneas · **Refs:** D6 (unidades), data-model.md `PokemonSummary.name`, `PokemonDetail.heightDecimeters`, `PokemonDetail.weightHectograms` · **Commit:** `feat(core): add number, name and unit formatting`
 
-- [ ] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
+- [X] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
   - **Caso de uso:** el aviso dice "datos descargados hace 3 horas" (FR-015).
   - **Éxito:**
     - `String relativeAge(DateTime fetchedAt, DateTime now, AppLocalizations l10n)` devuelve:
