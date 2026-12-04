@@ -34,9 +34,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - Las pantallas separan una **vista pura** (recibe estado y callbacks) del contenedor con `BlocBuilder`, para poder testearlas y armar goldens (D24).
 - **PRs (D29):**
   - Rama `pr/NN-slug` desde `001-pokedex-list-detail-offline`. El PR va contra esa misma rama y se mergea con merge commit.
-  - Menos de 400 líneas, contando agregadas más borradas. No cuentan `pubspec.lock`, `lib/l10n/app_localizations*.dart` (generados), `*.g.dart`, `ios/Podfile`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
+  - Menos de 400 líneas, contando agregadas más borradas. No cuentan los archivos generados por herramientas (`lib/l10n/app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`, `ios/Podfile`), `pubspec.lock`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
     ```bash
-    git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
+    git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
     ```
   - Sonnet revisa con `gh pr diff` contra la definición de éxito de cada ficha y contra la constitución, y deja su revisión como comentario. Hay hasta 2 vueltas de cambios; si no converge, toma el PR el agente principal.
   - **Al mergear cada PR,** el agente principal anota en `docs/AI_USAGE.md` (etapa de implementación) qué rechazó o corrigió la revisión y cualquier error del agente que se haya detectado.
