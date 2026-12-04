@@ -2,7 +2,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/core/network/dio_factory.dart';
+import 'package:pokedex/features/pokedex/data/cached_resource_loader.dart';
 import 'package:pokedex/features/pokedex/data/remote/pokeapi_remote_data_source.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
 
 import '../../../../helpers/fake_http_adapter.dart';
 import '../../../../helpers/fixture.dart';
@@ -55,10 +58,11 @@ void main() {
         ),
       );
 
-      final remote = await _source(adapter).fetchPage(0);
+      final remote =
+          await _source(adapter).fetchPage(0) as RemoteFresh<PokemonPage>;
 
-      expect(remote.page.offset, 0);
-      expect(remote.page.items, hasLength(30));
+      expect(remote.value.offset, 0);
+      expect(remote.value.items, hasLength(30));
       expect(remote.maxAgeSeconds, 3600);
       expect(remote.etag, 'W/"abc"');
     });
@@ -68,10 +72,49 @@ void main() {
         (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
       );
 
-      final remote = await _source(adapter).fetchPage(0);
+      final remote =
+          await _source(adapter).fetchPage(0) as RemoteFresh<PokemonPage>;
 
       expect(remote.maxAgeSeconds, 86400);
       expect(remote.etag, isNull);
+    });
+
+    test('manda If-None-Match si hay un ETag guardado', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
+      );
+
+      await _source(adapter).fetchPage(0, etag: 'W/"abc"');
+
+      expect(adapter.requests.single.headers['If-None-Match'], 'W/"abc"');
+    });
+
+    test('no manda If-None-Match sin ETag guardado', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
+      );
+
+      await _source(adapter).fetchPage(0);
+
+      expect(
+        adapter.requests.single.headers.containsKey('If-None-Match'),
+        isFalse,
+      );
+    });
+
+    test('un 304 es RemoteNotModified y no un error', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(
+          '',
+          status: 304,
+          headers: {'cache-control': 'public, max-age=600'},
+        ),
+      );
+
+      final remote = await _source(adapter).fetchPage(0, etag: 'W/"abc"');
+
+      expect(remote, isA<RemoteNotModified<PokemonPage>>());
+      expect((remote as RemoteNotModified<PokemonPage>).maxAgeSeconds, 600);
     });
 
     test('un 404 es NotFoundFailure', () async {
@@ -189,10 +232,11 @@ void main() {
         ),
       );
 
-      final remote = await _source(adapter).fetchDetail(25);
+      final remote =
+          await _source(adapter).fetchDetail(25) as RemoteFresh<PokemonDetail>;
 
-      expect(remote.detail.id, 25);
-      expect(remote.detail.name, 'pikachu');
+      expect(remote.value.id, 25);
+      expect(remote.value.name, 'pikachu');
       expect(remote.maxAgeSeconds, 3600);
       expect(remote.etag, 'W/"d"');
     });
@@ -202,7 +246,8 @@ void main() {
         (_) => jsonResponse(fixture('pokemon_25.json')),
       );
 
-      final remote = await _source(adapter).fetchDetail(25);
+      final remote =
+          await _source(adapter).fetchDetail(25) as RemoteFresh<PokemonDetail>;
 
       expect(remote.maxAgeSeconds, 86400);
       expect(remote.etag, isNull);
