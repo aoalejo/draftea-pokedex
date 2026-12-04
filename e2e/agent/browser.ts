@@ -1,16 +1,16 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import type { BrowserContext, Page } from '@playwright/test';
-import { isLocalUrl } from './config';
+import { appTarget } from './config';
 import type { ToolCall } from './llm';
 
 const MAX_TREE = 6000;
 
-/** El contexto solo deja navegar (documentos) a localhost; los recursos pasan. */
-export async function guardNavigation(context: BrowserContext) {
+/** El contexto solo deja navegar (documentos) dentro del origen de la app; los recursos pasan. */
+export async function guardNavigation(context: BrowserContext, appUrl: string) {
   await context.route('**/*', (route) => {
     const req = route.request();
-    if (req.isNavigationRequest() && !isLocalUrl(req.url())) return route.abort();
+    if (req.isNavigationRequest() && !appTarget(req.url(), appUrl)) return route.abort();
     return route.continue();
   });
 }
@@ -29,6 +29,7 @@ export interface ToolEnv {
   context: BrowserContext;
   shotsDir: string;
   caseId: string;
+  appUrl: string;
 }
 
 /** Ejecuta una herramienta y devuelve una línea corta de resultado. */
@@ -38,13 +39,19 @@ export async function runTool(env: ToolEnv, call: ToolCall): Promise<string> {
   const label = String(a.label ?? '');
   switch (call.name) {
     case 'navigate': {
-      const url = String(a.url ?? '');
-      if (!isLocalUrl(url)) return `RECHAZADO: solo se navega a localhost (${url})`;
+      const raw = String(a.url ?? '');
+      const url = appTarget(raw, env.appUrl);
+      if (!url) return `RECHAZADO: la app está en ${env.appUrl} y solo se navega dentro de ella (${raw})`;
       await page.goto(url, { waitUntil: 'load', timeout: 20_000 });
       return `abrió ${url}`;
     }
     case 'tap':
-      await page.getByLabel(label).first().click({ timeout: 5000 });
+      // Los botones de Flutter web exponen su texto como nombre accesible (rol button).
+      await page
+        .getByRole('button', { name: label })
+        .or(page.getByLabel(label))
+        .first()
+        .click({ timeout: 5000 });
       return `tocó "${label}"`;
     case 'type':
       await page.getByLabel(label).first().fill(String(a.text ?? ''), { timeout: 5000 });

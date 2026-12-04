@@ -35,6 +35,22 @@ export function redact(text: string, apiKey: string): string {
   return apiKey ? text.split(apiKey).join('[REDACTED]') : text;
 }
 
+/**
+ * Resuelve [raw] contra la app (acepta rutas como `/#/pokemon/25`) y la devuelve solo si
+ * queda en el mismo origen que [appUrl]. Cualquier otro puerto o host de localhost es otra
+ * cosa, no la app: en la primera corrida el agente terminó en `localhost:3000` y en
+ * `http://localhost`.
+ */
+export function appTarget(raw: string, appUrl: string): string | null {
+  try {
+    const app = new URL(appUrl);
+    const u = new URL(raw, app);
+    return isLocalUrl(u.href) && u.origin === app.origin ? u.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function isLocalUrl(raw: string): boolean {
   try {
     const u = new URL(raw);
