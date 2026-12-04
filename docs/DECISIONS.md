@@ -300,3 +300,21 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** se deja así. Con el tinte al 10 % de D30 se nota poco, y no justifica una tarea el día de la entrega. Va a "Pendientes" del README.
 - **Descartado:** poner los píxeles con saturación < 0,15 en una cubeta aparte (recomendación del agente); descartarlos, porque un gris con detalles rojos quedaría rojo.
 - **Origen:** revisión del PR-22 (4/12).
+
+## D33 · Alejo revisa solo los PRs críticos
+
+- **Contexto:** con 4 PRs en paralelo, la revisión de Alejo pasó a ser el cuello de botella, y la entrega es hoy a las 15:59.
+- **Decisión (Alejo, 4/12):** Alejo revisa solo los PRs con funciones críticas, de arquitectura o de conexión. El resto se mergea con la aprobación de Sonnet; el agente principal verifica el comentario y corre `analyze` y los tests en la rama integrada después de cada merge.
+  - **Críticos:**
+    - PR-02b: contrato del repositorio y errores tipados.
+    - PR-05: fuente remota.
+    - PR-06: repositorio y Cubit del listado.
+    - PR-08: dependencias y router.
+    - PR-10: datos del detalle.
+    - PR-14, PR-15 y PR-16: caché local, algoritmo de caché y ETag.
+    - PR-17: monitor de conexión.
+    - PR-25: CSP, porque limita a qué hosts se conecta la app.
+    - Propuestos por el agente, a confirmar: PR-28, el agente E2E que maneja la clave del LLM, y PR-30, el README.
+  - **Solo Sonnet:** PR-07, PR-09, PR-11, PR-12, PR-13, PR-18 a PR-21, PR-23, PR-24, PR-26, PR-27 y PR-29.
+- **Descartado:** que Alejo revise todos los PRs (no entra en el tiempo) o ninguno (la arquitectura es suya, ver la regla de CLAUDE.md).
+- **Origen:** pedido de Alejo después de mergear la segunda tanda (4/12).
