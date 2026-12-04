@@ -637,7 +637,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 ## Phase 8: Seguridad tardía (D18)
 
-- [ ] T053 Declarar la CSP en `web/index.html` y verificarla en la build release (PR-25)
+- [x] T053 Declarar la CSP en `web/index.html` y verificarla en la build release (PR-25)
   - **Caso de uso:** que la web solo se conecte con la PokéAPI y con raw.githubusercontent.com (FR-034).
   - **Éxito:**
     - `<meta http-equiv="Content-Security-Policy">` con el borrador de [research.md](research.md#seguridad-d18-borrador-de-la-csp).
