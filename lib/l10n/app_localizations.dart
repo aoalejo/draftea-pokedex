@@ -411,6 +411,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Hada'**
   String get typeFairy;
+
+  /// No description provided for @typeUnknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Desconocido'**
+  String get typeUnknown;
 }
 
 class _AppLocalizationsDelegate
