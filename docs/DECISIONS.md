@@ -436,3 +436,26 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - **Casos de uso:** al escribirlos hay que separar lo que se verifica con el árbol de lo visual, y no pedir tiempos que el agente no puede medir.
 - **Descartado:** usar el nivel 3 como gate de CI, porque no es determinístico. También declarar lo visual como exclusivo del nivel 2: Alejo prefiere darle visión al agente.
 - **Origen:** grill de cierre del nivel 3 (4/12).
+
+## D46 · Correcciones posteriores a la entrega: refresco y caché del navegador
+
+- **Contexto:** una revisión posterior a la entrega encontró dos fallas, y las dos se confirmaron antes de decidir.
+  - **Salto en la lista:** al refrescar estando al final del listado, `onItemVisible` pide la página siguiente durante el refresco. Ese pedido sobrevive cuando la página 1 nueva rearma la lista, así que queda #1–30 seguido de #61–90. Un test lo reproduce (`Expected: <31> Actual: <61>`).
+  - **"Refrescar" en web no salía a la red:** la PokéAPI responde `max-age=86400`. En Chrome, la página 1 refrescada llegó con `fromDiskCache=true`. El E2E no lo veía porque los tests que tocan la red usan `route`, y eso apaga la caché del navegador.
+- **Decisión (Alejo, grill post-entrega):**
+  - **Caché del navegador:** todo refresco forzado manda `Cache-Control: no-cache`. La PokéAPI lo acepta por CORS, con un preflight que el navegador guarda 24 h. En mobile no cambia nada, porque `dio` no tiene caché HTTP.
+  - **Qué es "consultar al servicio" al refrescar:** saltear las cachés del lado de la app, incluida la del navegador. La respuesta del CDN de la API cuenta como del servicio (glosario, FR-030).
+  - **Entrega:** un PR contra `main` que queda abierto, implementado por Haiku y revisado por Sonnet. `main` queda como se entregó.
+  - **Salto en la lista:** dos cambios.
+    - Una guarda: `onItemVisible` y `retryLoadMore` no hacen nada mientras se refresca.
+    - Al rearmar la lista con la página 1 de la red, se cancelan los pedidos en curso de las demás páginas. Es la misma regla que tendría un número de generación ("nada de antes del rearmado sobrevive"), pero con el mecanismo que el Cubit ya usa: una suscripción cancelada no vuelve a llamar.
+  - **Tests:**
+    - el del Cubit que reproduce el salto;
+    - uno de la fuente remota con el adaptador falso de `dio`, que verifica el header con y sin refresco forzado;
+    - un E2E de nivel 2 en Chrome que verifica, con el protocolo de DevTools y sin `route`, que "Refrescar" no llega desde la caché del navegador.
+- **Descartado:**
+  - Un parámetro anti-caché, porque esquiva también el CDN: cada refresco le pegaría al servidor de origen.
+  - Un cliente HTTP basado en `fetch`, porque suma una dependencia.
+  - Corregir solo los docs, porque FR-030 seguiría sin cumplirse en web.
+  - Un número de generación por pedido, porque tendría que subir justo al rearmar la lista y suma un segundo mecanismo de invalidación. Se puede revisar si aparece otro camino que reciba datos sin pasar por `_request`.
+- **Origen:** revisión externa y grill post-entrega (4/12).
