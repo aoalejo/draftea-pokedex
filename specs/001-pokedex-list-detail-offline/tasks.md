@@ -70,7 +70,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T001 (los dos tocan `pubspec.yaml`).
   - **Tamaño:** ~15 líneas (binarios excluidos) · **Refs:** research.md (Roboto en el SDK) · **Commit:** `chore(fonts): bundle Roboto from the Flutter SDK`
 
-- [ ] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
+- [X] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
   - **Caso de uso:** detectar errores temprano y cumplir "sin print".
   - **Éxito:**
     - Además de `flutter_lints`, activa `avoid_print`, `prefer_const_constructors`, `prefer_final_locals`, `always_declare_return_types`, `require_trailing_commas` y `directives_ordering`.
