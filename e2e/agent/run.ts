@@ -1,0 +1,183 @@
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { chromium } from '@playwright/test';
+import { guardNavigation, readTree, runTool } from './browser';
+import { isLocalUrl, loadConfig, redact, type AgentConfig } from './config';
+import { nextToolCall } from './llm';
+
+export const MAX_STEPS = 25;
+export const MAX_MS = 3 * 60_000;
+type Verdict = 'PASS' | 'FAIL' | 'BLOCKED';
+
+export interface CaseResult {
+  id: string;
+  verdict: Verdict;
+  reason: string;
+  steps: string[];
+  video?: string;
+}
+
+export interface RunOptions {
+  appUrl: string;
+  casesDir: string;
+  outDir: string;
+  only?: string[];
+}
+
+const SYSTEM = `Sos un tester de UI que prueba una Pokédex web como lo haría una persona.
+Cada turno recibís el caso, un resumen de tus pasos y el árbol de accesibilidad actual.
+Respondé siempre con UNA herramienta. Cuando puedas decidir, llamá a finish con verdict PASS, FAIL o BLOCKED y una razón corta.`;
+
+export function normalizeVerdict(v: unknown): Verdict {
+  const s = String(v ?? '').trim().toUpperCase();
+  return s === 'PASS' || s === 'BLOCKED' ? s : 'FAIL';
+}
+
+async function runCase(
+  cfg: AgentConfig,
+  browser: import('@playwright/test').Browser,
+  opts: RunOptions,
+  id: string,
+  caseText: string,
+): Promise<CaseResult> {
+  const videoDir = join(opts.outDir, 'videos', id);
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 800 },
+    recordVideo: { dir: videoDir, size: { width: 1280, height: 800 } },
+  });
+  await guardNavigation(context);
+  const page = await context.newPage();
+  const env = { page, context, shotsDir: join(opts.outDir, 'shots'), caseId: id };
+  const steps: string[] = [];
+  const started = Date.now();
+  let verdict: Verdict = 'BLOCKED';
+  let reason = `límite de ${MAX_STEPS} pasos o de 3 minutos`;
+
+  try {
+    await page.goto(opts.appUrl, { waitUntil: 'load', timeout: 20_000 });
+    for (let i = 0; i < MAX_STEPS && Date.now() - started < MAX_MS; i++) {
+      const user =
+        `CASO ${id}:\n${caseText.slice(0, 4000)}\n\nPASOS PREVIOS (resumen):\n` +
+        `${steps.slice(-8).join('\n') || '(ninguno)'}\n\nÁRBOL ACTUAL:\n${await readTree(page)}`;
+      const call = await nextToolCall(
+        cfg,
+        [
+          { role: 'system', content: SYSTEM },
+          { role: 'user', content: user },
+        ],
+        MAX_MS - (Date.now() - started),
+      );
+      if (call.name === 'finish') {
+        verdict = normalizeVerdict(call.args.verdict);
+        reason = String(call.args.reason ?? '');
+        steps.push(`${i + 1}. finish ${verdict}`);
+        break;
+      }
+      let result: string;
+      try {
+        result = await runTool(env, call);
+      } catch (e) {
+        result = `ERROR: ${(e as Error).message.split('\n')[0]}`;
+      }
+      steps.push(`${i + 1}. ${call.name} → ${result}`.slice(0, 200));
+    }
+  } catch (e) {
+    verdict = 'FAIL';
+    reason = `error del runner: ${(e as Error).message.split('\n')[0]}`;
+  }
+
+  const video = page.video();
+  await context.close();
+  let videoRel: string | undefined;
+  try {
+    const target = join(opts.outDir, 'videos', `${id}.webm`);
+    renameSync(await video!.path(), target);
+    videoRel = `videos/${id}.webm`;
+  } catch {
+    /* sin video */
+  }
+  const safe = (t: string) => redact(t, cfg.apiKey);
+  return { id, verdict, reason: safe(reason), steps: steps.map(safe), video: videoRel };
+}
+
+const esc = (s: string) =>
+  s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+export function renderReport(results: CaseResult[]): string {
+  const rows = results
+    .map(
+      (r) => `<section><h2>${esc(r.id)} · <span class="${r.verdict}">${r.verdict}</span></h2>
+<p>${esc(r.reason)}</p><ol>${r.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+${r.video ? `<video src="${esc(r.video)}" controls width="480"></video>` : ''}</section>`,
+    )
+    .join('\n');
+  return `<!doctype html><meta charset="utf-8"><title>Reporte E2E nivel 3</title>
+<style>body{font-family:sans-serif;margin:2rem}.PASS{color:green}.FAIL{color:red}.BLOCKED{color:#b80}</style>
+<h1>Reporte E2E nivel 3</h1>${rows}`;
+}
+
+async function appReachable(url: string) {
+  return fetch(url).then(() => true, () => false);
+}
+
+export async function runAgent(opts: RunOptions, env = process.env): Promise<CaseResult[]> {
+  const loaded = loadConfig(env);
+  if ('missing' in loaded) {
+    console.warn(`Faltan ${loaded.missing.join(', ')}: se corre solo el nivel 2.`);
+    spawnSync('npx', ['playwright', 'test'], { stdio: 'inherit' });
+    return [];
+  }
+  const cfg = loaded.config;
+  if (!isLocalUrl(opts.appUrl)) throw new Error('APP_URL debe ser localhost');
+
+  let server: ReturnType<typeof spawn> | undefined;
+  if (!(await appReachable(opts.appUrl))) {
+    const port = new URL(opts.appUrl).port || '8080';
+    server = spawn('python3', ['-m', 'http.server', port, '-d', resolve('../build/web')], {
+      stdio: 'ignore',
+    });
+    await new Promise((r) => setTimeout(r, 1500));
+  }
+
+  mkdirSync(join(opts.outDir, 'videos'), { recursive: true });
+  const ids = readdirSync(opts.casesDir)
+    .filter((f) => /^CU-\d+\.md$/.test(f))
+    .map((f) => f.replace('.md', ''))
+    .filter((id) => !opts.only?.length || opts.only.includes(id));
+
+  const browser = await chromium.launch();
+  const results: CaseResult[] = [];
+  const queue = [...ids];
+  const worker = async () => {
+    for (let id = queue.shift(); id; id = queue.shift()) {
+      const text = readFileSync(join(opts.casesDir, `${id}.md`), 'utf8');
+      const r = await runCase(cfg, browser, opts, id, text);
+      console.log(`${r.id}: ${r.verdict}`);
+      results.push(r);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(cfg.maxParallel, ids.length) }, worker));
+  await browser.close();
+  server?.kill();
+
+  results.sort((a, b) => a.id.localeCompare(b.id));
+  writeFileSync(join(opts.outDir, 'report.html'), renderReport(results));
+  console.log(`Reporte: ${join(opts.outDir, 'report.html')}`);
+  return results;
+}
+
+if (process.argv[1]?.endsWith('run.ts')) {
+  runAgent({
+    appUrl: process.env.APP_URL ?? 'http://localhost:8080/',
+    casesDir: resolve('casos'),
+    outDir: resolve('out'),
+    only: process.argv.slice(2),
+  }).then(
+    (rs) => process.exit(rs.some((r) => r.verdict === 'FAIL') ? 1 : 0),
+    (e) => {
+      console.error(redact(String(e.message ?? e), process.env.LLM_API_KEY ?? ''));
+      process.exit(1);
+    },
+  );
+}

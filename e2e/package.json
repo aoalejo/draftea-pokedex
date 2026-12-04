@@ -5,7 +5,9 @@
   "description": "Harness E2E de la Pokédex sobre la build web (D19)",
   "scripts": {
     "test": "playwright test",
-    "level2": "playwright test"
+    "level2": "playwright test",
+    "agent": "tsx agent/run.ts",
+    "test:agent": "tsx --test agent/run.test.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
