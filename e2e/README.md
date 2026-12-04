@@ -35,7 +35,7 @@ npm run test:agent       # test del runner con un LLM falso en localhost
 ```
 
 - Si faltan `LLM_BASE_URL`, `LLM_API_KEY` o `LLM_MODEL`, avisa y corre solo el nivel 2.
-- Límites por caso: 25 pasos y 3 minutos (si se agotan, el veredicto es `BLOCKED`). Un veredicto que no se reconoce cuenta como `FAIL`.
+- Límites por caso: 75 pasos y 10 minutos (si se agotan, el veredicto es `BLOCKED`). Con 25 pasos y 3 minutos, el modelo local se cortaba antes de decidir en 8 de 10 casos. Un veredicto que no se reconoce cuenta como `FAIL`.
 - Hasta `LLM_MAX_PARALLEL` casos a la vez (4 por defecto), cada uno en su contexto de navegador. Cada paso manda solo el árbol de accesibilidad recortado, el caso y un resumen corto.
 - La navegación solo se permite dentro del origen de la app (`APP_URL`, por defecto `http://localhost:8091/`, que tiene que ser local); cualquier otra URL, incluso otro puerto de localhost, se rechaza. El agente recibe esa dirección en cada paso.
 - Usa su propio puerto (8091) para no compartir el servidor del nivel 2, que se apaga al terminar.
