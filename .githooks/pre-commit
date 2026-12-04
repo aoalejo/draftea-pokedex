@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+# Bloquea el commit si gitleaks encuentra secretos en lo staged (D18).
+# Activación (una vez por clon): git config core.hooksPath .githooks
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks no está instalado; se omite el chequeo de secretos." >&2
+  exit 0
+fi
+
+gitleaks git --staged --no-banner . || {
+  echo "pre-commit: gitleaks encontró posibles secretos. Revisá el commit antes de seguir." >&2
+  exit 1
+}

@@ -51,7 +51,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dependencias, lints, l10n, fuentes y hook de secretos. Es todo el PR-01.
 
-- [ ] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
+- [X] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
   - **Caso de uso:** el resto de las tareas necesita los paquetes fijados para Flutter 3.35.7.
   - **Éxito:**
     - `fvm flutter pub get` sin errores y con las versiones de [plan.md › Primary Dependencies](plan.md#technical-context).
@@ -60,7 +60,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pubspec.yaml` (y `pubspec.lock`, generado).
   - **Tamaño:** ~35 líneas · **Refs:** D11–D20, D15 · **Commit:** `chore(deps): add state, network, storage, routing and l10n packages`
 
-- [ ] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
+- [X] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
   - **Caso de uso:** la web no debe pedirle fuentes a `fonts.gstatic.com` al iniciar (FR-033, D15).
   - **Éxito:**
     - `assets/fonts/Roboto-Regular.ttf`, `Roboto-Medium.ttf` y `Roboto-Bold.ttf`, copiados de `~/fvm/versions/3.35.7/bin/cache/artifacts/material_fonts/`.
@@ -70,7 +70,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T001 (los dos tocan `pubspec.yaml`).
   - **Tamaño:** ~15 líneas (binarios excluidos) · **Refs:** research.md (Roboto en el SDK) · **Commit:** `chore(fonts): bundle Roboto from the Flutter SDK`
 
-- [ ] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
+- [X] T003 [P] Endurecer los lints en `analysis_options.yaml` (PR-01)
   - **Caso de uso:** detectar errores temprano y cumplir "sin print".
   - **Éxito:**
     - Además de `flutter_lints`, activa `avoid_print`, `prefer_const_constructors`, `prefer_final_locals`, `always_declare_return_types`, `require_trailing_commas` y `directives_ordering`.
@@ -79,7 +79,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `analysis_options.yaml`.
   - **Tamaño:** ~20 líneas · **Refs:** constitución VII · **Commit:** `chore(lint): enable stricter analysis rules`
 
-- [ ] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
+- [X] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
   - **Caso de uso:** todos los textos de la interfaz salen de un ARB (FR-035, D17).
   - **Éxito:**
     - `l10n.yaml` con `arb-dir: lib/l10n`, `template-arb-file: app_es.arb` y `output-localization-file: app_localizations.dart`.
@@ -89,7 +89,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `l10n.yaml`, `lib/l10n/app_es.arb` (más los generados).
   - **Tamaño:** ~110 líneas · **Refs:** D17, contracts/ui.md, GLOSSARY.md · **Commit:** `feat(l10n): add Spanish ARB and gen-l10n config`
 
-- [ ] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
+- [X] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
   - **Caso de uso:** evitar commitear secretos, como la clave de `e2e/.env` (D18).
   - **Éxito:**
     - El script es ejecutable y corre `gitleaks git --staged --no-banner .` (bloquea si encuentra algo).
@@ -98,7 +98,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `.githooks/pre-commit`.
   - **Tamaño:** ~25 líneas · **Refs:** D18 · **Commit:** `chore(security): add gitleaks pre-commit hook`
 
-- [ ] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
+- [X] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
   - **Caso de uso:** arrancar sin el contador de ejemplo y con español como único idioma.
   - **Éxito:**
     - `main.dart` corre una app mínima con `AppLocalizations.delegate` y los delegados de Material, locale `es`, que muestra `appTitle`.
