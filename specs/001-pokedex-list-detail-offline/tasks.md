@@ -336,7 +336,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: tocar Pikachu y comparar los datos con la API. `/#/pokemon/abc` muestra "no encontrado" sin consultar (quickstart V5 y V6).
 
-- [ ] T027 [P] [US2] Parsear el detalle en `lib/features/pokedex/data/dto/pokemon_detail_dto.dart` (PR-10)
+- [x] T027 [P] [US2] Parsear el detalle en `lib/features/pokedex/data/dto/pokemon_detail_dto.dart` (PR-10)
   - **Caso de uso:** quedarse solo con lo que muestra la UI y validar el JSON (FR-010, FR-013).
   - **Éxito:**
     - `fromApi(json)` arma `PokemonDetail` según data-model.md:
