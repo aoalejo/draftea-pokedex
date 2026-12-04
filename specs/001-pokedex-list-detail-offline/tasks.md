@@ -650,7 +650,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 ## Phase 9: E2E (D19)
 
-- [ ] T054 Armar el andamiaje de Playwright en `e2e/` y el flag de semántica en `lib/main.dart` (PR-26)
+- [x] T054 Armar el andamiaje de Playwright en `e2e/` y el flag de semántica en `lib/main.dart` (PR-26)
   - **Caso de uso:** correr casos de uso contra la build web, con elementos encontrables por etiqueta.
   - **Éxito:**
     - `e2e/package.json` (con `@playwright/test`, `typescript` y `tsx`), `tsconfig.json` y `playwright.config.ts`, con `webServer` que corre `python3 -m http.server 8080 -d ../build/web` y video siempre.
