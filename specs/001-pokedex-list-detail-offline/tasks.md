@@ -760,7 +760,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-11b | `pr/11b-detail-route` | T030 | 200 | PR-08 | PR-12 |
 | PR-12 | `pr/12-detail-widgets` | T031 (cabecera y datos) | 349 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
 | PR-12b | `pr/12b-detail-sections` | T031 (estadísticas, habilidades y skeleton) | 392 | PR-02, PR-03 | PR-12 |
-| PR-13 | `pr/13-detail-page` | T032–T033 | 240 | PR-11, PR-12 | PR-15 |
+| PR-13 | `pr/13-detail-page` | T032–T033 | 240 | PR-11, PR-11b, PR-12, PR-12b | PR-15 |
 | PR-14 | `pr/14-cache-local` | T034–T035 | 485 | PR-02 | PR-06 a PR-13 |
 | PR-15 | `pr/15-cache-loader` | T036 (loader) | 490 | PR-14 | PR-09 a PR-13 |
 | PR-15b | `pr/15b-local-hardening` | T036 (fuente local, D35) | 130 | PR-14 | PR-15 |
