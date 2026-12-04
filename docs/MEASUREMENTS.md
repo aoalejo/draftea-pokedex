@@ -23,7 +23,8 @@ Respaldo numérico de SC-001 a SC-009 (T060, D4). Este documento tiene la parte 
 | SC-006 | Ancho de 320 a 1920 px, vertical y horizontal, sin contenido cortado | 8 anchos x 2 orientaciones x (listado y detalle) = **32** casos, sin overflow (ver abajo) | Sí |
 | SC-007 | Links directos válidos abren el Pokémon correcto; atrás vuelve donde corresponde | **20/20** ids al azar (semilla fija) en pestaña nueva; atrás vuelve al listado en **5/5** | Sí |
 | SC-008 | Cada fallo da un mensaje y una salida, nunca pantalla en blanco | **7/7** casos (ver abajo) | Sí |
-| SC-009 | 60 fps en el Redmi Note 13 Pro+ y en el iPhone 11 | Pendiente: Alejo | Pendiente |
+| SC-009 (Android) | 60 fps en el Redmi Note 13 Pro+ | Build profile: **458 de 460** cuadros dentro de 16,7 ms; los 2 lentos son los primeros 0,22 s de la grabación, ninguno durante el scroll (ver abajo) | Sí |
+| SC-009 (iOS) | 60 fps en el iPhone 11 | Pendiente: Alejo | Pendiente |
 
 ### Notas por criterio
 
@@ -79,7 +80,7 @@ Pendiente: Alejo. Resultado: _sin datos_.
 
 ### SC-009 (60 fps)
 
-Pendiente: Alejo. Resultado: _sin datos_.
+Redmi medido en build profile (abajo). iPhone 11: pendiente, Alejo.
 
 1. `fvm flutter run --profile -d <dispositivo>` (nunca en debug).
 2. DevTools › Performance.
@@ -88,10 +89,24 @@ Pendiente: Alejo. Resultado: _sin datos_.
 
 | Dispositivo | fps | Cuadros lentos (UI / raster) | Pasa |
 |---|---|---|---|
-| Xiaomi Redmi Note 13 Pro+ | pendiente (profile) | pendiente (profile) | pendiente |
+| Xiaomi Redmi Note 13 Pro+ | 60 (todos los cuadros del scroll dentro del presupuesto) | 0 / 2, ambos al empezar la grabación | Sí |
 | iPhone 11 | pendiente | pendiente | pendiente |
 
-**Medición preliminar en el Redmi Note 13 Pro+, en build debug** (4/12, 10:54).
+**Medición en el Redmi Note 13 Pro+, build profile** (4/12, 11:47). Es la que vale para SC-009.
+
+Datos:
+- Export de DevTools de Alejo, con `isProfileBuild: true`, Flutter 3.35.7, motor Impeller.
+- Pantalla a 60 Hz según DevTools (presupuesto de 16,7 ms por cuadro).
+- App instalada de cero (caché vacía), scroll del listado con red mientras cargaban páginas e imágenes.
+- 460 cuadros en 5 tandas de scroll, la más larga de 263 cuadros (unos 4,4 s seguidos). Flutter solo dibuja cuadros cuando algo se mueve, así que los 271 s de grabación incluyen pausas sin cuadros.
+
+Resultado:
+- **UI (build):** mediana de 0,9 ms; p90 de 1,8 ms; p99 de 3,3 ms; máximo de 13,1 ms. Ningún cuadro pasa el presupuesto.
+- **Raster:** mediana de 2,2 ms; p90 de 3,6 ms; p99 de 7,2 ms. Dos cuadros lo pasan: el primero de la grabación (136,5 ms) y otro a los 0,22 s (28,3 ms). Ninguno durante el scroll.
+- **Cuadros que pasan el presupuesto:** 2 de 460 (0,4 %).
+- Frente a la build debug, el build bajó de 1,4 a 0,9 ms de mediana y el p99 de 14,2 a 3,3 ms.
+
+**Medición preliminar en el Redmi Note 13 Pro+, en build debug** (4/12, 10:54). Queda como referencia.
 
 Datos:
 - Export de DevTools de Alejo.
