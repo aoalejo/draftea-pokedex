@@ -134,6 +134,26 @@ void main() {
 
       expect(find.text('No se pudieron cargar más Pokémon'), findsOneWidget);
     });
+
+    testWidgets('el texto del pie llega a la semántica (V15)', (tester) async {
+      await tester.pumpWidget(
+        _host(
+          LoadMoreFailedFooter(failure: const NetworkFailure(), onRetry: () {}),
+        ),
+      );
+
+      expect(
+        find.bySemanticsLabel('Sin conexión: no se pueden cargar más'),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .getSemantics(find.text('Sin conexión: no se pueden cargar más'))
+            .flagsCollection
+            .isLiveRegion,
+        isTrue,
+      );
+    });
   });
 
   group('LoadingMoreBar', () {
