@@ -6,6 +6,7 @@ import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_type.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
@@ -19,6 +20,13 @@ import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_skel
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/stat_bars.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
+
+/// Desde este ancho (D6, Material 3) el detalle usa dos columnas.
+/// Local hasta que `lib/core/layout/breakpoints.dart` (otro PR) lo unifique.
+const double _twoColumnMinWidth = 840;
+
+/// Ancho máximo del contenido en dos columnas (D6).
+const double _maxContentWidth = 1200;
 
 /// Vista pura del detalle (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.
 class PokemonDetailView extends StatelessWidget {
@@ -90,18 +98,8 @@ class PokemonDetailView extends StatelessWidget {
             id: detail.id,
             spriteUrl: spriteUrl(detail.id),
             types: detail.types,
-            builder: (BuildContext context, Color color) => Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                DetailHeader.fromDetail(detail, color: color),
-                DetailFacts(
-                  heightDecimeters: detail.heightDecimeters,
-                  weightHectograms: detail.weightHectograms,
-                ),
-                StatBars(stats: detail.stats, color: color),
-                AbilitiesSection(abilities: detail.abilities),
-              ],
-            ),
+            builder: (BuildContext context, Color color) =>
+                _loadedLayout(context, detail, color),
           ),
         ],
       ),
@@ -124,6 +122,53 @@ class PokemonDetailView extends StatelessWidget {
         ],
       ),
     };
+  }
+
+  /// Con datos: una columna, o desde 840 px y en horizontal, la cabecera a la
+  /// izquierda y los datos a la derecha (FR-021).
+  Widget _loadedLayout(
+    BuildContext context,
+    PokemonDetail detail,
+    Color color,
+  ) {
+    final Widget header = DetailHeader.fromDetail(detail, color: color);
+    final Widget facts = DetailFacts(
+      heightDecimeters: detail.heightDecimeters,
+      weightHectograms: detail.weightHectograms,
+    );
+    final Widget stats = StatBars(stats: detail.stats, color: color);
+    final Widget abilities = AbilitiesSection(abilities: detail.abilities);
+
+    if (!_isTwoColumn(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[header, facts, stats, abilities],
+      );
+    }
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Expanded(child: header),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[facts, stats, abilities],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static bool _isTwoColumn(BuildContext context) {
+    final bool wide = MediaQuery.sizeOf(context).width >= _twoColumnMinWidth;
+    final bool landscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    return wide || landscape;
   }
 
   Widget _previewHeader(PokemonSummary preview) => DetailColorScope(
