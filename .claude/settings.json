@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_input.path // empty'); case \"$f\" in *.env.example) ;; *.env|*.env.*) echo 'Bloqueado: archivo con secretos' >&2; exit 2;; esac"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.env.example) ;; *.env|*.env.*|*/challenge/*) echo 'Bloqueado: secretos o enunciado original' >&2; exit 2;; esac"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "c=$(jq -r '.tool_input.command // empty'); if printf '%s' \"$c\" | sed 's/\\.env\\.example//g' | grep -Eq -- '--no-verify|git +push.*[[:space:]](-f|--force[a-z-]*)([[:space:]]|$)|reset +--hard|(^|[^[:alnum:]_])\\.env([^[:alnum:]_]|$)'; then echo 'Bloqueado por la política del repo' >&2; exit 2; fi"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.dart) fvm dart format \"$f\" >/dev/null 2>&1;; esac; exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$(jq -r '.stop_hook_active')\" = true ] && exit 0; cd \"$CLAUDE_PROJECT_DIR\" && out=$(fvm flutter analyze --no-pub 2>&1) || { printf '%s\\n' \"$out\" | tail -20 >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}
