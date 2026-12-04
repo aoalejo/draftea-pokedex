@@ -33,6 +33,8 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
 
   LoadMoreStatus _loadMore = LoadMoreStatus.idle;
   Failure? _loadMoreFailure;
+  bool _refreshing = false;
+  bool _refreshedFromNetwork = false;
 
   /// Su future se completa cuando el pedido termina, falla o se cancela.
   Future<void> load() {
@@ -45,6 +47,23 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   }
 
   Future<void> retry() => load();
+
+  /// Trae de nuevo la primera página aunque esté vigente (FR-030). Cuando llega
+  /// de la red, la lista se arma desde esa página. Sin red, lo mostrado queda.
+  /// Devuelve true si la red respondió: la pantalla lo usa para `acknowledge()`.
+  Future<bool> refresh() async {
+    _cancelRequests();
+    _loadMore = LoadMoreStatus.idle;
+    _loadMoreFailure = null;
+    _refreshing = true;
+    _refreshedFromNetwork = false;
+    _publish();
+    await _request(0, forceRefresh: true);
+    if (isClosed) return false;
+    _refreshing = false;
+    _publish();
+    return _refreshedFromNetwork;
+  }
 
   void onItemVisible(int index) {
     final current = state;
@@ -71,7 +90,7 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
     return _request(offset);
   }
 
-  Future<void> _request(int offset) {
+  Future<void> _request(int offset, {bool forceRefresh = false}) {
     final existing = _requests[offset];
     if (existing != null) return existing.completer.future;
 
@@ -79,12 +98,19 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
     _requests[offset] = request;
     var receivedData = false;
     request.subscription = _repository
-        .watchPage(offset)
+        .watchPage(offset, forceRefresh: forceRefresh)
         .listen(
           (resource) {
             switch (resource) {
-              case ResourceData<PokemonPage>():
+              case ResourceData<PokemonPage>(:final source):
                 receivedData = true;
+                if (_refreshing && offset == 0) {
+                  if (source == DataSource.network) {
+                    _refreshedFromNetwork = true;
+                    // La página 1 nueva arma la lista: se descartan las siguientes.
+                    _pages.removeWhere((int key, _) => key > 0);
+                  }
+                }
                 _pages[offset] = resource;
                 if (offset > 0) {
                   _loadMore = LoadMoreStatus.idle;
@@ -158,6 +184,7 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
         oldestFetchedAt: _pages.values
             .map((page) => page.fetchedAt)
             .reduce((a, b) => a.isBefore(b) ? a : b),
+        isRefreshing: _refreshing,
       ),
     );
   }

@@ -5,6 +5,7 @@ import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_cubit.dart';
@@ -21,6 +22,7 @@ class PokemonListView extends StatefulWidget {
     required this.onRetry,
     required this.onRetryLoadMore,
     required this.onOpen,
+    this.onRefresh,
     super.key,
   });
 
@@ -29,6 +31,9 @@ class PokemonListView extends StatefulWidget {
   final VoidCallback onRetry;
   final VoidCallback onRetryLoadMore;
   final ValueChanged<PokemonSummary> onOpen;
+
+  /// Deslizar hacia abajo desde el principio (FR-030). Null no hace nada.
+  final Future<void> Function()? onRefresh;
 
   @override
   State<PokemonListView> createState() => _PokemonListViewState();
@@ -92,33 +97,39 @@ class _PokemonListViewState extends State<PokemonListView> {
     final bool hasFooter = !state.hasMore || state.loadMoreFailure != null;
     final int footerCount = hasFooter ? 1 : 0;
 
-    return Stack(
-      children: <Widget>[
-        ListView.builder(
-          controller: _controller,
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          itemCount: state.items.length + footerCount,
-          itemBuilder: (BuildContext context, int index) {
-            if (index == state.items.length) return _footer(state);
-            _notifyVisible(index);
-            final PokemonSummary summary = state.items[index];
-            return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 6),
-              child: PokemonCard(
-                summary: summary,
-                onTap: () => widget.onOpen(summary),
-              ),
-            );
-          },
-        ),
-        if (state.loadMore == LoadMoreStatus.loading)
-          const Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: LoadingMoreBar(),
+    return RefreshIndicator(
+      onRefresh: widget.onRefresh ?? () async {},
+      child: Stack(
+        children: <Widget>[
+          ListView.builder(
+            controller: _controller,
+            // Siempre scrollable: el gesto de refresco tiene que funcionar aunque
+            // lo cargado no llene la pantalla.
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            itemCount: state.items.length + footerCount,
+            itemBuilder: (BuildContext context, int index) {
+              if (index == state.items.length) return _footer(state);
+              _notifyVisible(index);
+              final PokemonSummary summary = state.items[index];
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: PokemonCard(
+                  summary: summary,
+                  onTap: () => widget.onOpen(summary),
+                ),
+              );
+            },
           ),
-      ],
+          if (state.loadMore == LoadMoreStatus.loading)
+            const Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: LoadingMoreBar(),
+            ),
+        ],
+      ),
     );
   }
 
@@ -155,9 +166,20 @@ class _PokemonListScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PokemonListCubit cubit = context.read<PokemonListCubit>();
+    final AppLocalizations l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(AppLocalizations.of(context).appTitle)),
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: <Widget>[
+          if (showsRefreshButton())
+            TextButton.icon(
+              onPressed: () => _refresh(context),
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.refresh),
+            ),
+        ],
+      ),
       body: Column(
         children: <Widget>[
           BlocBuilder<PokemonListCubit, PokemonListState>(
@@ -175,8 +197,7 @@ class _PokemonListScaffold extends StatelessWidget {
                                 DateTime.now(),
                                 AppLocalizations.of(context),
                               ),
-                        onUpdate: () =>
-                            context.read<ConnectivityCubit>().acknowledge(),
+                        onUpdate: () => _refresh(context),
                       );
                     },
               );
@@ -190,6 +211,7 @@ class _PokemonListScaffold extends StatelessWidget {
                   onItemVisible: cubit.onItemVisible,
                   onRetry: cubit.retry,
                   onRetryLoadMore: cubit.retryLoadMore,
+                  onRefresh: () => _refresh(context),
                   onOpen: (PokemonSummary summary) =>
                       context.push('/pokemon/${summary.id}', extra: summary),
                 );
@@ -199,5 +221,13 @@ class _PokemonListScaffold extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// Refresca el listado. Si la red respondió, la franja pasa a "Online" (FR-031).
+  Future<void> _refresh(BuildContext context) async {
+    final bool responded = await context.read<PokemonListCubit>().refresh();
+    if (responded && context.mounted) {
+      context.read<ConnectivityCubit>().acknowledge();
+    }
   }
 }
