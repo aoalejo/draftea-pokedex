@@ -60,6 +60,8 @@ npm test                                   # nivel 2: smoke, CSP y CU-001 a CU-0
 
 El **nivel 3** es un agente con LLM que recorre los casos de uso como un usuario y deja un veredicto con video en `e2e/out/report.html`. Lee la configuración de las variables de entorno `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` (ver [`e2e/.env.example`](e2e/.env.example)) y no carga ningún archivo. Instrucciones en [`e2e/README.md`](e2e/README.md).
 
+Se corrió cuatro veces con un modelo local (Qwen 35B), arreglando el harness entre corridas. Mejor resultado: 6 de 10 casos en PASS. Los 3 BLOCKED explican qué herramienta les faltó (scroll, ver la red, ver la pantalla), y CU-010 quedó pendiente. Ningún resultado marcó un bug de la app. No es un gate de CI: es una regresión exploratoria para correr fuera de horario (D45). El detalle y los próximos pasos están en [`e2e/README.md`](e2e/README.md#nivel-3-resultados-y-próximos-pasos-d45).
+
 ## Estructura
 
 ```
@@ -73,7 +75,7 @@ lib/
 test/                     # espejo de lib/, con fixtures reales de la PokéAPI y goldens
 e2e/                      # Playwright (niveles 2 y 3) y casos de uso
 specs/001-…/              # spec, plan, contratos, modelo de datos y tareas (Spec Kit)
-docs/                     # decisiones (D1–D44), ADRs, glosario, uso de IA, mediciones, mockups
+docs/                     # decisiones (D1–D45), ADRs, glosario, uso de IA, mediciones, mockups
 ```
 
 ## Decisiones (respuestas del challenge)
@@ -105,8 +107,8 @@ La web comparte todo el código con mobile:
 - **Validación en dispositivos:**
   - **Tests:** la verificación fuerte está en los unitarios, de widgets, goldens y E2E en Chrome.
   - **Android:** se probó en un Xiaomi Redmi Note 13 Pro+, en profile y en release.
-  - **iOS:** se probó en el simulador.
-  - **Mediciones:** están en [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Las del iPhone 11 quedaron pendientes.
+  - **iOS:** se probó en el simulador y en un iPhone 11, en profile.
+  - **Mediciones:** están en [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
 ### Gestión de estado y side-effects
 
@@ -174,6 +176,7 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
   - smoke;
   - CSP;
   - los 10 casos de uso, incluido el offline real con `setOffline` y la recarga sin red.
+- **E2E nivel 3 (agente con LLM):** 6 de 10 casos en PASS, como regresión exploratoria y no como gate (D45).
 - **Números:**
   - **Tests:** 439 con `flutter test` y 45 con Playwright.
   - **Cobertura de líneas:** 97,7 % en total, con `domain` y `data` al 100 % ([`docs/COVERAGE.md`](docs/COVERAGE.md)).
@@ -182,8 +185,8 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
     - primera página en 580 ms;
     - menos de 27 KB y una sola consulta por página;
     - recarga sin red en unos 540 ms.
-  - **En el Redmi, sin red:** listado en 898 ms y detalle en 680 ms, abriendo la app en frío.
-  - **Scroll en build profile:** 458 de 460 cuadros dentro de los 16,7 ms.
+  - **Sin red, abriendo la app en frío:** listado en 898 ms en el Redmi y en 450 ms en el iPhone 11.
+  - **Scroll en build profile:** 458 de 460 cuadros dentro de los 16,7 ms en el Redmi, y 328 de 329 en el iPhone 11.
 - **Lo primero que agregaría:**
   1. `integration_test` en dispositivos reales para el offline en mobile.
   2. Automatizar en CI las mediciones que hoy se hicieron a mano (60 fps y arranque sin red).
@@ -200,7 +203,7 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
 
 ### Pendientes (top 5, priorizados)
 
-1. **iOS en un dispositivo real:** medir arranque sin red y 60 fps en un iPhone 11, y probar el offline en iOS. En el simulador solo se probó con red.
+1. **Nivel 3 del E2E** (D45): herramienta de scroll, visión (un modelo con visión que reciba las capturas) y lectura de la red. Con eso pasarían los 3 casos BLOCKED y CU-010. Después, una corrida con un modelo más capaz para comparar.
 2. **Master-detail desde 1200 px:** lista y detalle lado a lado en escritorio.
 3. **"Mostrar variaciones":** megas y formas regionales (#10001 en adelante), como opción.
 4. **Habilidades traducidas:** hoy se muestran como las da la API. Traducirlas pide una consulta a `/ability` por cada una.

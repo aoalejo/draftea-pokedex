@@ -422,3 +422,17 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Descartado:** 150 px de alto (V12 B), porque se ve pesada. Horizontal solo en el teléfono (V12 C), porque deja dos diseños para mantener.
 - **Ajuste del agente (validado por Alejo):** el mockup decía "hasta 340 px". Con un máximo, a 768 px salían 3 columnas de unos 237 px y el número no entraba. Por eso la cuenta usa un mínimo de 300 px.
 - **Origen:** propuesta de Alejo y mockup `docs/mockups/v12-tarjeta-horizontal.html` (4/12).
+
+## D45 · Nivel 3 del E2E: resultados y próximos pasos
+
+- **Contexto:** el runner del nivel 3 (D19, D38) se corrió por primera vez el 4/12 contra un modelo local (Qwen 35B, 3B activos). Se hicieron cuatro corridas, con arreglos al harness entre una y otra (#60, #61, #62). Mejor resultado por caso: 6 de 10 en PASS. Los 3 BLOCKED explican qué herramienta les faltó, y CU-010 quedó pendiente. Ningún resultado marcó un bug de la app; el nivel 2 cubre los mismos casos y pasa 45 de 45.
+- **Decisión (Alejo, grill de cierre):**
+  - **Rol:** no es un gate de CI. Es una regresión exploratoria que corre fuera del horario laboral y deja un reporte de "qué salió mal o distinto" respecto de los últimos días. El gate sigue siendo el nivel 2.
+  - **Próximos pasos, en orden:**
+    1. Una herramienta de scroll. Sin ella no se puede probar el scroll infinito (CU-002), y esta app la necesita.
+    2. Visión: pedir un modelo con visión y que el harness le mande las capturas. Los casos visuales (CU-007, 008 y 009) no se pueden verificar con el árbol de accesibilidad.
+    3. Una herramienta `network_log`, para CU-009 (pedidos de imágenes) y CU-010 (cero consultas dentro de la vigencia).
+    4. Una corrida de comparación con un modelo más capaz. Las fallas parecen del harness más que del modelo, pero la comparación lo confirma.
+  - **Casos de uso:** al escribirlos hay que separar lo que se verifica con el árbol de lo visual, y no pedir tiempos que el agente no puede medir.
+- **Descartado:** usar el nivel 3 como gate de CI, porque no es determinístico. También declarar lo visual como exclusivo del nivel 2: Alejo prefiere darle visión al agente.
+- **Origen:** grill de cierre del nivel 3 (4/12).
