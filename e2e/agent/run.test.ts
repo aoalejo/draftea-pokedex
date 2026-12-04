@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { isLocalUrl, loadConfig } from './config';
+import { appTarget, isLocalUrl, loadConfig } from './config';
 import { normalizeVerdict, runAgent } from './run';
 
 const KEY = 'sk-test-SECRET-123';
@@ -26,6 +26,15 @@ test('solo localhost y veredicto desconocido es FAIL', () => {
   assert.equal(isLocalUrl('http://localhost:8080/'), true);
   assert.equal(isLocalUrl('https://example.com/'), false);
   assert.equal(normalizeVerdict('quizás'), 'FAIL');
+});
+
+test('solo se navega dentro del origen de la app', () => {
+  const app = 'http://localhost:8091/';
+  assert.equal(appTarget('/#/pokemon/25', app), 'http://localhost:8091/#/pokemon/25');
+  assert.equal(appTarget('http://localhost:8091/#/', app), 'http://localhost:8091/#/');
+  assert.equal(appTarget('http://localhost:3000/', app), null);
+  assert.equal(appTarget('http://localhost/', app), null);
+  assert.equal(appTarget('https://example.com/', app), null);
 });
 
 test('LLM falso: secuencia fija hasta PASS, URL externa rechazada, clave oculta', async () => {
