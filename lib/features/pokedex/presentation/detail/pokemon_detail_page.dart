@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
+import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_cubit.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_state.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/abilities_section.dart';
@@ -50,8 +51,8 @@ class PokemonDetailView extends StatelessWidget {
             AbilitiesSection(abilities: detail.abilities),
           ],
         ),
-        DetailNotFound() => _DetailScroll(
-          children: <Widget>[_NotFoundBody(onGoToList: onGoToList)],
+        DetailNotFound() => const _DetailScroll(
+          children: <Widget>[NotFoundBody()],
         ),
         DetailError(:final failure, :final preview) => _DetailScroll(
           children: <Widget>[
@@ -107,39 +108,6 @@ class _DetailScroll extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
-      ),
-    );
-  }
-}
-
-/// "No encontrado": el id no existe en la API. Sin botón de reintentar.
-class _NotFoundBody extends StatelessWidget {
-  const _NotFoundBody({required this.onGoToList});
-
-  final VoidCallback onGoToList;
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
-    final ColorScheme scheme = Theme.of(context).colorScheme;
-
-    return Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(Icons.search_off, size: 48, color: scheme.onSurfaceVariant),
-          const SizedBox(height: 16),
-          Text(
-            l10n.notFoundTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 8),
-          Text(l10n.notFoundBody, textAlign: TextAlign.center),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: onGoToList, child: Text(l10n.goToList)),
-        ],
       ),
     );
   }
