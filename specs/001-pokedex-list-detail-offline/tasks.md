@@ -192,7 +192,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/pokemon_id.dart`, `lib/features/pokedex/data/sprite_urls.dart` y sus tests.
   - **Tamaño:** ~70 líneas · **Refs:** D9, FR-006 · **Commit:** `feat(data): extract ids and build sprite urls`
 
-- [ ] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
+- [X] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
   - **Caso de uso:** probar DTOs y repositorio con respuestas reales, sin red.
   - **Éxito:**
     - Con `curl`, guardar `pokemon_page_offset0_limit30.json` (`/pokemon?offset=0&limit=30`), `pokemon_page_offset1020_limit5.json`, `pokemon_25.json`, `pokemon_6.json` y `pokemon_1.json`.
