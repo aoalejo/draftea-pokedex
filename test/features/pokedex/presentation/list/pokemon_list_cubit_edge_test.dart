@@ -242,4 +242,29 @@ void main() {
       await c.close();
     });
   });
+
+  group('stream que se cierra sin emitir', () {
+    test('la carga inicial pasa a error inesperado', () async {
+      stub(0, () => const Stream<Resource<PokemonPage>>.empty());
+      final c = cubit();
+
+      await c.load();
+
+      expect(c.state, const ListError(UnexpectedFailure()));
+      await c.close();
+    });
+
+    test('cargar más vuelve a idle sin perder ítems', () async {
+      stub(0, () => Stream.value(_data(0)));
+      stub(30, () => const Stream<Resource<PokemonPage>>.empty());
+      final c = cubit();
+      await c.load();
+
+      c.onItemVisible(20);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(c.state, _loaded(_first, oldest: _t0));
+      await c.close();
+    });
+  });
 }

@@ -104,7 +104,12 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
             _finish(offset, request);
             if (!receivedData) _onFailure(offset, const UnexpectedFailure());
           },
-          onDone: () => _finish(offset, request),
+          onDone: () {
+            // Si una falla ya cerró el pedido, el cierre del stream no cambia nada.
+            final stillPending = identical(_requests[offset], request);
+            _finish(offset, request);
+            if (stillPending && !receivedData) _onEmptyStream(offset);
+          },
         );
     return request.completer.future;
   }
@@ -112,6 +117,17 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   void _finish(int offset, _Request request) {
     if (identical(_requests[offset], request)) _requests.remove(offset);
     if (!request.completer.isCompleted) request.completer.complete();
+  }
+
+  /// El stream se cerró sin dato ni falla: sin esto, la UI quedaría cargando para siempre.
+  void _onEmptyStream(int offset) {
+    if (offset == 0) {
+      if (_pages.isEmpty) emit(const ListError(UnexpectedFailure()));
+      return;
+    }
+    _loadMore = LoadMoreStatus.idle;
+    _loadMoreFailure = null;
+    _publish();
   }
 
   void _onFailure(int offset, Failure failure) {
