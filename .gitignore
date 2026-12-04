@@ -56,3 +56,8 @@ challenge/
 !.env.example
 e2e/.env
 e2e/out/
+
+# Node / Playwright (e2e)
+node_modules/
+e2e/test-results/
+e2e/playwright-report/
