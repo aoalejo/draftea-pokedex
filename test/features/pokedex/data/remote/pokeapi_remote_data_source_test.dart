@@ -20,6 +20,57 @@ DioException _dioError(RequestOptions options, DioExceptionType type) {
 }
 
 void main() {
+  group('refresco forzado (D46)', () {
+    test('fetchPage con forceRefresh manda Cache-Control: no-cache', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
+      );
+
+      await _source(adapter).fetchPage(0, forceRefresh: true);
+
+      expect(adapter.requests.single.headers['Cache-Control'], 'no-cache');
+    });
+
+    test('fetchPage sin forceRefresh no manda Cache-Control', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
+      );
+
+      await _source(adapter).fetchPage(0);
+
+      expect(
+        adapter.requests.single.headers.containsKey('Cache-Control'),
+        isFalse,
+      );
+    });
+
+    test(
+      'fetchDetail con forceRefresh manda Cache-Control: no-cache',
+      () async {
+        final adapter = FakeHttpAdapter(
+          (_) => jsonResponse(fixture('pokemon_25.json')),
+        );
+
+        await _source(adapter).fetchDetail(25, forceRefresh: true);
+
+        expect(adapter.requests.single.headers['Cache-Control'], 'no-cache');
+      },
+    );
+
+    test('fetchDetail sin forceRefresh no manda Cache-Control', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_25.json')),
+      );
+
+      await _source(adapter).fetchDetail(25);
+
+      expect(
+        adapter.requests.single.headers.containsKey('Cache-Control'),
+        isFalse,
+      );
+    });
+  });
+
   group('PokeApiRemoteDataSource.fetchPage', () {
     test('pide 30 ítems desde el offset 0', () async {
       final adapter = FakeHttpAdapter(
