@@ -9,14 +9,20 @@ import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/presentation/widgets/pokemon_image.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
-/// Alto de la tarjeta cuando no hay altura acotada (p. ej. en tests).
+/// Alto de la celda cuando no hay altura acotada (p. ej. en tests). La tarjeta
+/// en sí mide esto menos el margen de [_cardMargin].
 const double _fallbackHeight = 120;
+
+/// Margen del `Card` (el de Material 3 por defecto). Se fija explícito para
+/// poder descontarlo del alto: sin eso, la forma se calcula con la altura de la
+/// celda y el círculo queda corrido 4 px respecto del semicírculo.
+const EdgeInsets _cardMargin = EdgeInsets.all(4);
 
 /// Radio de las esquinas derechas (D44).
 const double _rightRadius = 12;
 
 /// Tarjeta horizontal de un Pokémon en el listado (D44): a la izquierda, un
-/// semicírculo del alto de la tarjeta con el sprite en un círculo blanco
+/// semicírculo del alto de la tarjeta (celda menos el margen) con el sprite en un círculo blanco
 /// concéntrico; a la derecha, el número de fondo y el nombre, alineados a la
 /// derecha. Pide a [PokemonColorCache] el color de su miniatura al construirse
 /// y tiñe el fondo con un 10 % de ese color (FR-037). Sin color, queda neutra.
@@ -30,8 +36,8 @@ class PokemonCard extends StatefulWidget {
   State<PokemonCard> createState() => _PokemonCardState();
 }
 
-/// Forma de la tarjeta: las esquinas izquierdas son la mitad del alto (un
-/// semicírculo) y las derechas, 12 px. El borde de foco solo aparece con [focused].
+/// Forma de la tarjeta: las esquinas izquierdas son la mitad del alto propio
+/// de la tarjeta (un semicírculo) y las derechas, 12 px. El borde de foco solo aparece con [focused].
 ShapeBorder _cardShape(
   double height, {
   required bool focused,
@@ -119,7 +125,10 @@ class _PokemonCardState extends State<PokemonCard> {
       // La forma depende del alto real, así que se mide con LayoutBuilder.
       child: LayoutBuilder(
         builder: (BuildContext context, BoxConstraints constraints) {
-          final double height = constraints.constrainHeight(_fallbackHeight);
+          // Alto de la tarjeta: la celda menos el margen del Card.
+          final double height =
+              constraints.constrainHeight(_fallbackHeight) -
+              _cardMargin.vertical;
           final ShapeBorder shape = _cardShape(
             height,
             focused: _focused,
@@ -128,6 +137,7 @@ class _PokemonCardState extends State<PokemonCard> {
           return Card(
             // En reposo igual que antes (elevación 2, sin borde); el hover y el foco
             // solo suman elevación y un borde visible.
+            margin: _cardMargin,
             elevation: _hovered ? 6 : 2,
             color: tint == null
                 ? null
