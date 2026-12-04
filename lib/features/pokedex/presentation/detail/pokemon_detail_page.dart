@@ -228,10 +228,14 @@ class _DetailScroll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Android 15+ dibuja de borde a borde: sin este margen, lo último del
+    // detalle queda debajo de la barra de navegación del sistema.
+    final EdgeInsets insets = MediaQuery.paddingOf(context);
     return SingleChildScrollView(
       // Siempre scrollable: el gesto de refresco tiene que funcionar aunque
       // el contenido no llene la pantalla.
       physics: const AlwaysScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(insets.left, 0, insets.right, insets.bottom),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,
