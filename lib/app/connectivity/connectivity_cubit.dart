@@ -31,8 +31,14 @@ final class ConnectivityRestored extends ConnectivityState {
 
 /// Traduce los cambios del [ConnectionMonitor] a los estados de la franja.
 class ConnectivityCubit extends Cubit<ConnectivityState> {
+  /// Arranca con el estado que el monitor ya conoce. El stream del monitor no
+  /// repite el último valor, así que un Cubit creado tarde no se enteraría.
   ConnectivityCubit({required ConnectionMonitor monitor})
-    : super(const ConnectivityOnline()) {
+    : super(
+        monitor.isOnline
+            ? const ConnectivityOnline()
+            : const ConnectivityOffline(),
+      ) {
     _subscription = monitor.changes.listen(_onNetworkChanged);
   }
 

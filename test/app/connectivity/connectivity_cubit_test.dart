@@ -56,6 +56,23 @@ void main() {
     expect: () => [const ConnectivityOffline()],
   );
 
+  test(
+    'un monitor que ya está offline antes de crear el Cubit da Offline inicial',
+    () async {
+      final noNetwork = ConnectionMonitor(
+        connectivity: const Stream<List<ConnectivityResult>>.empty(),
+        checkConnectivity: () async => [ConnectivityResult.none],
+      );
+      addTearDown(noNetwork.dispose);
+      await settle();
+
+      final cubit = ConnectivityCubit(monitor: noNetwork);
+      addTearDown(cubit.close);
+
+      expect(cubit.state, const ConnectivityOffline());
+    },
+  );
+
   blocTest<ConnectivityCubit, ConnectivityState>(
     'Online pasa a Offline cuando el plugin no ve red',
     build: () => ConnectivityCubit(monitor: monitor),
