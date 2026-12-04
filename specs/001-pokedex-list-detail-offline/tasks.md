@@ -183,7 +183,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/network_log_interceptor.dart` y su test.
   - **Tamaño:** ~60 líneas · **Refs:** D12, D18 · **Commit:** `feat(core): add debug network log interceptor`
 
-- [ ] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
+- [X] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
   - **Caso de uso:** el listado no hace consultas por ítem: el id sale de la URL y la imagen se arma con el id (FR-006).
   - **Éxito:**
     - `int? pokemonIdFromUrl(String url)` usa la regex `^https://pokeapi\.co/api/v2/pokemon/(\d+)/$` y devuelve `null` si no matchea o si el id queda fuera de 1..1025 (data-model.md › Validaciones, `PokemonSummary.id`).
