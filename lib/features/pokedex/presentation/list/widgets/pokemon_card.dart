@@ -66,8 +66,14 @@ class _PokemonCardState extends State<PokemonCard> {
     final String name = displayName(widget.summary.name);
     final Color? tint = _tint;
 
+    // Sin `focusable` la tarjeta no es un nodo enfocable en el árbol de semántica:
+    // en web el Tab del navegador la salta (V15). `onTap` lo expone como acción,
+    // así Enter sobre el nodo la abre igual que el toque.
     return Semantics(
       button: true,
+      focusable: true,
+      focused: _focused,
+      onTap: widget.onTap,
       label: l10n.pokemonSemanticLabel(name, widget.summary.id.toString()),
       excludeSemantics: true,
       child: Card(

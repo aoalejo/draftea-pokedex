@@ -197,7 +197,14 @@ class LoadMoreFailedFooter extends StatelessWidget {
       child: Row(
         children: <Widget>[
           Expanded(
-            child: Text(isNetwork ? l10n.loadMoreOffline : l10n.loadMoreFailed),
+            // Sin excludeSemantics ni MergeSemantics: el texto queda como nodo propio
+            // en la semántica (V15/semántica). liveRegion lo anuncia al aparecer.
+            child: Semantics(
+              liveRegion: true,
+              child: Text(
+                isNetwork ? l10n.loadMoreOffline : l10n.loadMoreFailed,
+              ),
+            ),
           ),
           TextButton(onPressed: onRetry, child: Text(l10n.retry)),
         ],
