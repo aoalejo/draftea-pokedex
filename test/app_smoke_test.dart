@@ -1,12 +1,42 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pokedex/main.dart';
+import 'package:pokedex/app/app.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
+import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
+import 'package:pokedex/features/pokedex/domain/resource.dart';
+import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
+
+/// Repositorio falso que no emite nada: el listado queda en carga.
+class _SilentRepository implements PokemonRepository {
+  const _SilentRepository();
+
+  @override
+  Stream<Resource<PokemonPage>> watchPage(
+    int offset, {
+    bool forceRefresh = false,
+  }) => const Stream<Resource<PokemonPage>>.empty();
+
+  @override
+  Stream<Resource<PokemonDetail>> watchDetail(
+    int id, {
+    bool forceRefresh = false,
+  }) => const Stream<Resource<PokemonDetail>>.empty();
+}
 
 void main() {
-  testWidgets('la app arranca en español y muestra "Pokédex"', (
+  testWidgets('la app arranca en el listado, en español, cargando', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const PokedexApp());
+    await tester.pumpWidget(
+      RepositoryProvider<PokemonRepository>.value(
+        value: const _SilentRepository(),
+        child: const PokedexApp(),
+      ),
+    );
+    await tester.pump();
 
     expect(find.text('Pokédex'), findsOneWidget);
+    expect(find.byType(ListSkeleton), findsOneWidget);
   });
 }
