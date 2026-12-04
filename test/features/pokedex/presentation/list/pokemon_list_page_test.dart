@@ -1,7 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
@@ -15,6 +18,7 @@ import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dart';
+import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_state.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
@@ -451,5 +455,105 @@ void main() {
       expect(card.top, lessThan(400));
       expect(card.bottom, greaterThan(0));
     },
+  );
+
+  testWidgets(
+    'Tab desde el inicio llega a la primera tarjeta, pasando por Refrescar (V15, FR-025)',
+    (tester) async {
+      // Web y escritorio muestran el botón Refrescar en la barra (D5).
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        usePhoneSize(tester);
+        await tester.pumpWidget(_host(repository));
+
+        repository.page(0).add(_data(0));
+        await tester.pump();
+        await tester.pump();
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), isNull);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), 1);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    },
+  );
+
+  testWidgets(
+    'Enter sobre una tarjeta enfocada abre su detalle (V15, FR-025)',
+    (tester) async {
+      usePhoneSize(tester);
+      PokemonSummary? opened;
+      await tester.pumpWidget(
+        _listViewHost(
+          items: _items(0, 5),
+          onOpen: (PokemonSummary summary) => opened = summary,
+        ),
+      );
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(_focusedCardId(), 1);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(opened?.id, 1);
+    },
+  );
+
+  testWidgets('la tarjeta se expone en semántica como botón enfocable', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(_listViewHost(items: _items(0, 2), onOpen: (_) {}));
+    await tester.pump();
+
+    final SemanticsNode node = tester.getSemantics(
+      find.byType(PokemonCard).first,
+    );
+    expect(node.flagsCollection.isButton, isTrue);
+    expect(node.flagsCollection.isFocusable, isTrue);
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+  });
+}
+
+/// Número de la tarjeta que tiene el foco, o null si el foco no está en una tarjeta.
+int? _focusedCardId() {
+  final BuildContext? context = FocusManager.instance.primaryFocus?.context;
+  return context?.findAncestorWidgetOfExactType<PokemonCard>()?.summary.id;
+}
+
+/// Solo el listado (sin barra ni Cubit de página), para probar la tarjeta y su foco.
+Widget _listViewHost({
+  required List<PokemonSummary> items,
+  required ValueChanged<PokemonSummary> onOpen,
+}) {
+  return RepositoryProvider<PokemonColorCache>(
+    create: (_) => PokemonColorCache(resolver: (_) async => null),
+    child: MaterialApp(
+      theme: buildLightTheme(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('es'),
+      home: Scaffold(
+        body: PokemonListView(
+          state: ListLoaded(
+            items: items,
+            hasMore: false,
+            loadMore: LoadMoreStatus.idle,
+            oldestFetchedAt: _fetchedAt,
+          ),
+          onItemVisible: (_) {},
+          onRetry: () {},
+          onRetryLoadMore: () {},
+          onOpen: onOpen,
+        ),
+      ),
+    ),
   );
 }
