@@ -243,7 +243,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/pokemon_repository_impl.dart` y su test.
   - **Tamaño:** ~120 líneas · **Refs:** D22, contracts/repository.md · **Commit:** `feat(data): add online pokemon repository with request dedupe`
 
-- [ ] T019 [US1] Crear `PokemonListCubit` y sus estados en `lib/features/pokedex/presentation/list/` (PR-06)
+- [x] T019 [US1] Crear `PokemonListCubit` y sus estados en `lib/features/pokedex/presentation/list/` (PR-06)
   - **Caso de uso:** paginar, cargar más al llegar al ítem 20 de cada 30 y mostrar los estados de FR-007.
   - **Éxito:**
     - Estados sellados (D23): `ListLoading`, `ListLoaded(items, hasMore, loadMore: LoadMoreStatus {idle, loading, failed}, loadMoreFailure, oldestFetchedAt, isRefreshing)`, `ListEmpty` y `ListError(failure)`.
