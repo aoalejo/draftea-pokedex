@@ -115,6 +115,29 @@ void main() {
         throwsA(isA<FormatException>()),
       );
     });
+
+    test('lanza FormatException si una estadística no es un objeto', () {
+      final json = _json('pokemon_25.json');
+      json['stats'] = [42];
+
+      expect(
+        () => PokemonDetailDto.fromApi(json),
+        throwsA(isA<FormatException>()),
+      );
+    });
+
+    test('lanza FormatException si is_hidden de una habilidad no es bool', () {
+      final json = _json('pokemon_25.json');
+      final abilities = json['abilities'] as List<dynamic>;
+      final first = Map<String, dynamic>.from(abilities.first as Map);
+      first['is_hidden'] = 'yes';
+      json['abilities'] = [first, ...abilities.skip(1)];
+
+      expect(
+        () => PokemonDetailDto.fromApi(json),
+        throwsA(isA<FormatException>()),
+      );
+    });
   });
 
   group('PokemonDetailDto cache', () {

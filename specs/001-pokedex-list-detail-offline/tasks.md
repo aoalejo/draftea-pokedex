@@ -696,7 +696,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 ## Phase 10: Entrega (Polish & Cross-Cutting Concerns)
 
-- [ ] T059 Llevar la cobertura de `domain` y `data` a 80 % o más y reportarla en `docs/COVERAGE.md` (PR-29)
+- [x] T059 Llevar la cobertura de `domain` y `data` a 80 % o más y reportarla en `docs/COVERAGE.md` (PR-29)
   - **Caso de uso:** la meta de D24.
   - **Éxito:** `fvm flutter test --coverage` más un resumen por carpeta (con `lcov --summary` o un script) en `docs/COVERAGE.md`. Tests extra donde falte.
   - **Archivos:** tests y `docs/COVERAGE.md`.
