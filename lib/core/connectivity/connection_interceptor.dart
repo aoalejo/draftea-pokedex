@@ -4,9 +4,9 @@ import 'connection_monitor.dart';
 
 /// Avisa al [ConnectionMonitor] según el resultado de cada consulta (D14).
 ///
-/// Una respuesta aceptada (2xx o 304) cuenta como red disponible. Un timeout o
-/// un error de conexión cuenta como falla de red. Un 404 o un 500 no dicen
-/// nada sobre la red, así que no cambian el estado.
+/// Cualquier respuesta del servidor cuenta como red disponible, también un 404
+/// o un 500: el servidor se alcanzó. Un timeout o un error de conexión sin
+/// respuesta cuenta como falla de red.
 class ConnectionInterceptor extends Interceptor {
   ConnectionInterceptor(this._monitor);
 
@@ -23,7 +23,11 @@ class ConnectionInterceptor extends Interceptor {
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
-    if (_isNetworkFailure(err.type)) _monitor.reportNetworkFailure();
+    if (err.response != null) {
+      _monitor.reportSuccessfulResponse();
+    } else if (_isNetworkFailure(err.type)) {
+      _monitor.reportNetworkFailure();
+    }
     handler.next(err);
   }
 }

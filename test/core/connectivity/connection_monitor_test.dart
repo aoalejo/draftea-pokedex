@@ -12,7 +12,10 @@ void main() {
 
   setUp(() {
     plugin = StreamController<List<ConnectivityResult>>();
-    monitor = ConnectionMonitor(connectivity: plugin.stream);
+    monitor = ConnectionMonitor(
+      connectivity: plugin.stream,
+      checkConnectivity: () async => [ConnectivityResult.wifi],
+    );
     changes = [];
     subscription = monitor.changes.listen(changes.add);
   });
@@ -75,6 +78,40 @@ void main() {
 
     expect(monitor.isOnline, isTrue);
     expect(changes, [false, true]);
+  });
+
+  test('al iniciar, sin red en el plugin arranca offline', () async {
+    final offline = ConnectionMonitor(
+      connectivity: const Stream<List<ConnectivityResult>>.empty(),
+      checkConnectivity: () async => [ConnectivityResult.none],
+    );
+    final emitted = <bool>[];
+    final sub = offline.changes.listen(emitted.add);
+
+    await pumpEventQueue();
+
+    expect(offline.isOnline, isFalse);
+    expect(emitted, [false]);
+    await sub.cancel();
+    await offline.dispose();
+  });
+
+  test('al iniciar, con red en el plugin no emite nada', () async {
+    await pumpEventQueue();
+
+    expect(monitor.isOnline, isTrue);
+    expect(changes, isEmpty);
+  });
+
+  test('si el plugin falla al iniciar, queda online sin romper', () async {
+    final failing = ConnectionMonitor(
+      connectivity: const Stream<List<ConnectivityResult>>.empty(),
+      checkConnectivity: () => Future.error(StateError('plugin roto')),
+    );
+    await pumpEventQueue();
+
+    expect(failing.isOnline, isTrue);
+    await failing.dispose();
   });
 
   test('dispose cierra changes', () async {

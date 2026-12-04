@@ -5,13 +5,19 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 /// Junta las dos señales de red de D14: lo que ve el plugin y el resultado de
 /// las consultas, que reporta el `ConnectionInterceptor`.
 ///
-/// Una falla de red pasa a `offline`; una respuesta correcta vuelve a `online`.
+/// Al iniciar consulta el plugin una vez (FR-015: la franja tiene que saber si
+/// hay red aunque no se haga ninguna consulta). Después, una falla de red pasa
+/// a `offline` y una respuesta a `online`.
 /// [changes] solo emite cuando el valor cambia, sin repetidos.
 class ConnectionMonitor {
-  ConnectionMonitor({required Stream<List<ConnectivityResult>> connectivity})
-    : _changes = StreamController<bool>.broadcast() {
-    _subscription = connectivity.listen(
-      (results) => _set(results.any((r) => r != ConnectivityResult.none)),
+  ConnectionMonitor({
+    required Stream<List<ConnectivityResult>> connectivity,
+    Future<List<ConnectivityResult>> Function()? checkConnectivity,
+  }) : _changes = StreamController<bool>.broadcast() {
+    _subscription = connectivity.listen(_onPluginResults);
+    (checkConnectivity ?? _defaultCheck)().then(
+      _onPluginResults,
+      onError: (_) {},
     );
   }
 
@@ -28,7 +34,7 @@ class ConnectionMonitor {
   /// Una consulta falló por red (timeout o error de conexión).
   void reportNetworkFailure() => _set(false);
 
-  /// Una consulta respondió bien.
+  /// Una consulta respondió: el servidor se alcanzó, así que hay red.
   void reportSuccessfulResponse() => _set(true);
 
   /// Corta la escucha del plugin y cierra [changes].
@@ -37,9 +43,15 @@ class ConnectionMonitor {
     await _changes.close();
   }
 
+  void _onPluginResults(List<ConnectivityResult> results) =>
+      _set(results.any((r) => r != ConnectivityResult.none));
+
   void _set(bool isOnline) {
     if (isOnline == _isOnline) return;
     _isOnline = isOnline;
     _changes.add(isOnline);
   }
 }
+
+Future<List<ConnectivityResult>> _defaultCheck() =>
+    Connectivity().checkConnectivity();

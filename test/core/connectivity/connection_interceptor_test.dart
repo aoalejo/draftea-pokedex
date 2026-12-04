@@ -34,7 +34,10 @@ void main() {
 
   setUp(() {
     plugin = StreamController<List<ConnectivityResult>>();
-    monitor = ConnectionMonitor(connectivity: plugin.stream);
+    monitor = ConnectionMonitor(
+      connectivity: plugin.stream,
+      checkConnectivity: () async => [ConnectivityResult.wifi],
+    );
     dio = createDio(interceptors: [ConnectionInterceptor(monitor)]);
     changes = [];
     subscription = monitor.changes.listen(changes.add);
@@ -121,22 +124,41 @@ void main() {
     expect(monitor.isOnline, isFalse);
   });
 
-  test('un 404 y un 500 no cambian el estado de red', () async {
-    await goOffline();
-
-    answerWith((_) async => status(404));
-    await expectLater(
-      dio.get<dynamic>('pokemon/1'),
-      throwsA(isA<DioException>()),
+  test('un sendTimeout marca offline', () async {
+    await expectFailedRequest(
+      DioException.sendTimeout(
+        timeout: const Duration(seconds: 10),
+        requestOptions: RequestOptions(path: 'pokemon/1'),
+      ),
     );
-    answerWith((_) async => status(500));
+
+    expect(monitor.isOnline, isFalse);
+  });
+
+  test('un 404 estando offline pasa a online: el servidor respondió', () async {
+    await goOffline();
+    answerWith((_) async => status(404));
+
     await expectLater(
       dio.get<dynamic>('pokemon/1'),
       throwsA(isA<DioException>()),
     );
     await pumpEventQueue();
 
-    expect(monitor.isOnline, isFalse);
-    expect(changes, [false]);
+    expect(monitor.isOnline, isTrue);
+    expect(changes, [false, true]);
+  });
+
+  test('un 500 estando offline también pasa a online', () async {
+    await goOffline();
+    answerWith((_) async => status(500));
+
+    await expectLater(
+      dio.get<dynamic>('pokemon/1'),
+      throwsA(isA<DioException>()),
+    );
+    await pumpEventQueue();
+
+    expect(monitor.isOnline, isTrue);
   });
 }
