@@ -734,9 +734,52 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 - [ ] T064 Master-detail desde 1200 px (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
 - [ ] T065 "Mostrar variaciones" (D9) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T066 Inglés como segundo idioma, con selector (D10) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill y después la ficha
-- [ ] T067 Hero del listado al detalle, barras animadas e indicador de carga temático propio, sin la Poké Ball (D1, D28) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T068 Tipografía y estilado propios (D15) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
+- [ ] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
+  - **Caso de uso:** ver la app en inglés o en español y que la elección se recuerde.
+  - **Éxito:**
+    - `lib/l10n/app_en.arb` con todas las claves del ARB en español traducidas (textos, tipos y estadísticas), regenerado con `gen-l10n`. `supportedLocales` incluye `es` y `en`.
+    - `LocaleCubit` en `lib/app/locale/`:
+      - Idioma inicial: el guardado; si no hay, el del sistema si es `es` o `en`; si no, `es`.
+      - Guarda la elección en la caja de Hive `settings_v1` (clave `locale`).
+      - Si la caja no abre, funciona en memoria (D35).
+    - `LanguageMenuButton`: ícono de globo en la barra del listado y del detalle, a la izquierda de "Refrescar", con un menú "Español / English" y una marca en el actual.
+    - El formato de altura y peso y las fechas de la antigüedad siguen el idioma ("1.7 m" o "1,7 m"). `initializeDateFormatting` cubre los dos idiomas.
+    - Tests:
+      - `bloc_test` del Cubit: inicial según el sistema, guardado y cambio.
+      - Un widget test que cambia a inglés y ve "Fire" y "Height".
+      - Formatos en inglés.
+    - Los goldens siguen en español, sin cambios.
+  - **Archivos:** el ARB en inglés y sus generados, `lib/app/locale/*`, `app.dart`, `bootstrap.dart`, las dos páginas (solo la acción de la barra), `lib/core/format/*` y los tests.
+  - **Tamaño:** ~350 líneas sin generados. Si pasa de 500, se parte en: inglés y formato por un lado, y selector y persistencia por otro.
+  - **Commit:** `feat(l10n): add English with a language selector`
+
+- [ ] T067 Hero, barras animadas e indicador de tipos (PR-34, D40)
+  - **Caso de uso:** darle continuidad al paso del listado al detalle y un toque "Pokémon" a la carga.
+  - **Éxito:**
+    - **Hero:** el sprite de `pokemon_card.dart` y la imagen de `detail_header.dart` comparten `Hero(tag: 'pokemon-image-$id')`.
+    - **Barras:** `StatBars` anima cada barra de 0 a su valor en 600 ms, con ease-out y 60 ms de desfase entre barras, cuando aparece.
+    - **Indicador:** `TypePillsLoader` (nuevo, en `lib/features/pokedex/presentation/widgets/`) muestra tres píldoras de tipos distintos elegidos al azar, que rebotan en secuencia. Los colores salen de `PokemonTypeColors` y las etiquetas de l10n. El `Random` se inyecta para los tests. Reemplaza el contenido de `LoadingMoreBar`.
+    - **Movimiento reducido** (`MediaQuery.disableAnimations`): sin animación. Las barras aparecen llenas y las píldoras quietas.
+    - **Tests:** tags del Hero, barras en 0 y llenas después de `pump(600ms)`, movimiento reducido, y el indicador con `Random` fijo (tres tipos distintos).
+    - **Goldens:** se regeneran si cambian, con las animaciones terminadas.
+  - **Archivos:** `pokemon_card.dart`, `detail_header.dart`, `stat_bars.dart`, `list_status_views.dart`, `type_pills_loader.dart` y sus tests.
+  - **Tamaño:** ~250 líneas.
+  - **Commit:** `feat(ui): add hero transition, animated stat bars and type pills loader`
+
+- [ ] T068 Rubik en títulos y números (PR-35, D41; después de T067, porque toca los mismos widgets)
+  - **Caso de uso:** darle carácter a la tipografía sin cambiar la lectura de los textos.
+  - **Éxito:**
+    - **Fuente:** `assets/fonts/Rubik-Variable.ttf` y su `OFL.txt`, declarados en `pubspec.yaml` como familia `Rubik`.
+    - **Dónde se aplica:** en el tema, con un estilo de títulos que use `fontFamily: 'Rubik'` y `FontVariation('wght', …)`:
+      - el título de la barra;
+      - el nombre y el número de la tarjeta;
+      - el nombre y el número de la cabecera del detalle;
+      - los valores de las estadísticas.
+      El resto sigue en Roboto.
+    - **Verificación:** el test de CSP y la recarga sin red siguen en verde (la fuente se sirve desde el mismo origen). Los goldens se regeneran si cambian.
+  - **Archivos:** la fuente y su licencia, `pubspec.yaml`, `theme.dart`, los widgets mencionados y sus tests.
+  - **Tamaño:** ~80 líneas, sin contar la fuente.
+  - **Commit:** `feat(theme): use Rubik for titles and numbers`
 
 ---
 
@@ -786,6 +829,10 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-28 | `pr/28-e2e-agent` | T058 | 350 | PR-27 | — |
 | PR-29 | `pr/29-coverage` | T059 | < 400 | todo lo anterior | PR-30 |
 | PR-30 | `pr/30-readme` | T062 | (doc) | T060 | PR-29 |
+| PR-33 | `pr/33-english` | T066 | 350 | — | PR-34 |
+| PR-34 | `pr/34-animations` | T067 | 250 | PR-36 | PR-33 |
+| PR-35 | `pr/35-rubik` | T068 | 80 | PR-34 | — |
+| PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
 
 ## Cobertura de requisitos
 

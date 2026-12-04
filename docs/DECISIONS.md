@@ -364,3 +364,35 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - Para cuidar el contexto, en cada paso manda solo el árbol de accesibilidad actual y un resumen corto de los pasos anteriores.
 - **Descartado:** un proveedor en la nube, por el costo y porque la clave saldría de la máquina.
 - **Origen:** Alejo pasó la configuración del endpoint (4/12).
+
+## D39 · Inglés con selector (T066)
+
+- **Contexto:** baja prioridad (D10). La app está preparada con `gen-l10n` y solo tiene español.
+- **Decisión (Alejo, grill de la ronda 3, V9):**
+  - **Selector:** ícono de globo en la barra, con un menú "Español / English" (V9 A).
+  - **Idioma inicial:** el del sistema si es español o inglés; si no, español.
+  - **Persistencia:** la elección se guarda en una caja chica de Hive, `settings_v1`. Si no abre, el idioma vale solo para esa sesión, como en D35.
+  - **Qué se traduce:** los textos de la app, los tipos y las estadísticas, con números y fechas según el idioma ("1.7 m" o "1,7 m").
+  - **Qué no se traduce:** los nombres de los Pokémon y de las habilidades (D5). La PokéAPI tiene nombres por idioma en `/pokemon-species`, `/ability`, `/type` y `/stat`, pero usarlos suma una consulta por ítem o por habilidad. Además, los nombres oficiales de los Pokémon son iguales en español y en inglés; solo cambian las habilidades. Traducir las habilidades queda como pendiente.
+- **Descartado:** el botón segmentado "ES | EN" (no escala a más idiomas); seguir solo el idioma del sistema (la persona no puede elegir).
+
+## D40 · Animaciones: Hero, barras e indicador de tipos (T067)
+
+- **Contexto:** baja prioridad (D1). Hasta ahora, la única animación eran los skeletons que pulsan.
+- **Decisión (Alejo, grill de la ronda 3, V10):**
+  - **Hero del listado al detalle:** el sprite de la tarjeta viaja y crece hasta el artwork de la cabecera.
+  - **Barras de estadísticas:** se llenan al entrar, en 600 ms con ease-out y escalonadas.
+  - **Indicador de "cargando más":** tres píldoras de tipo que rebotan en secuencia, con **3 tipos al azar distintos cada vez** que aparece (V10 C). Reemplaza la barra fina al pie del listado. Los skeletons y el spinner del gesto de refresco quedan como están.
+  - **Movimiento reducido:** todo lo respeta y, en ese caso, no anima.
+- **Descartado:** el anillo de 18 colores (V10 B); no animar (V10 C de la pregunta 1).
+
+## D41 · Tipografía: Rubik en títulos y números (T068)
+
+- **Contexto:** D15 dejaba la tipografía propia como pendiente. La app usa Roboto embebida (D7, D20).
+- **Decisión (Alejo, grill de la ronda 3, V11 B):**
+  - **Dónde va Rubik:** en títulos y números (nombre y número del Pokémon en la tarjeta y en la cabecera, título de la barra, valores de las estadísticas). Roboto sigue en el resto.
+  - **Cómo se embebe:** el TTF variable de Rubik (licencia OFL) sale de `google/fonts`, sin descargas al iniciar. Los pesos se fijan con `FontVariation('wght', …)`.
+  - **Impacto:** unos 350 KB más en la descarga web.
+  - **CSP y offline:** no cambian, porque la fuente se sirve desde el mismo origen.
+- **Descartado:** quedarse con Roboto (Alejo eligió darle más carácter); Nunito en todo (cambia también la lectura de los textos).
+- **Origen:** grill de la ronda 3 (4/12).
