@@ -247,10 +247,46 @@ void main() {
           tester.widget<Card>(find.byType(Card)).shape!
               as RoundedRectangleBorder;
       final BorderRadius radius = shape.borderRadius as BorderRadius;
-      expect(radius.topLeft.x, 60);
+      expect(radius.topLeft.x, 56);
       expect(radius.topRight.x, 12);
     },
   );
+
+  testWidgets('el círculo es concéntrico con el semicírculo izquierdo', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 358,
+          height: 120,
+          child: PokemonCard(summary: pikachu, onTap: () {}),
+        ),
+        _colorsReturning(null),
+      ),
+    );
+
+    final Rect surface = tester.getRect(
+      find
+          .descendant(of: find.byType(Card), matching: find.byType(Material))
+          .first,
+    );
+    final Finder circleFinder = find.byWidgetPredicate(
+      (Widget w) =>
+          w is Container &&
+          w.decoration is BoxDecoration &&
+          (w.decoration! as BoxDecoration).shape == BoxShape.circle,
+    );
+    final Rect circle = tester.getRect(circleFinder);
+
+    expect(circle.center.dx, closeTo(surface.left + surface.height / 2, 0.5));
+    expect(circle.center.dy, closeTo(surface.center.dy, 0.5));
+
+    final RoundedRectangleBorder shape =
+        tester.widget<Card>(find.byType(Card)).shape! as RoundedRectangleBorder;
+    final BorderRadius radius = shape.borderRadius as BorderRadius;
+    expect(radius.topLeft.x, closeTo(surface.height / 2, 0.5));
+  });
 
   testWidgets('un nombre largo se corta con puntos y no desborda', (
     tester,
