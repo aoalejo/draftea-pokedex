@@ -49,9 +49,12 @@ async function runCase(
     viewport: { width: 1280, height: 800 },
     recordVideo: { dir: videoDir, size: { width: 1280, height: 800 } },
   });
-  await guardNavigation(context);
+  await guardNavigation(context, opts.appUrl);
   const page = await context.newPage();
-  const env = { page, context, shotsDir: join(opts.outDir, 'shots'), caseId: id };
+  const env = { page, context, shotsDir: join(opts.outDir, 'shots'), caseId: id, appUrl: opts.appUrl };
+  const where =
+    `LA APP ESTÁ EN ${opts.appUrl} y ya está abierta. Navegá solo dentro de esa dirección ` +
+    `(por ejemplo ${new URL('#/pokemon/25', opts.appUrl).href}); cualquier otra se rechaza.`;
   const steps: string[] = [];
   const started = Date.now();
   let verdict: Verdict = 'BLOCKED';
@@ -61,7 +64,7 @@ async function runCase(
     await page.goto(opts.appUrl, { waitUntil: 'load', timeout: 20_000 });
     for (let i = 0; i < MAX_STEPS && Date.now() - started < MAX_MS; i++) {
       const user =
-        `CASO ${id}:\n${caseText.slice(0, 4000)}\n\nPASOS PREVIOS (resumen):\n` +
+        `${where}\n\nCASO ${id}:\n${caseText.slice(0, 4000)}\n\nPASOS PREVIOS (resumen):\n` +
         `${steps.slice(-8).join('\n') || '(ninguno)'}\n\nÁRBOL ACTUAL:\n${await readTree(page)}`;
       const call = await nextToolCall(
         cfg,
@@ -173,7 +176,9 @@ export async function runAgent(opts: RunOptions, env = process.env): Promise<Cas
 
 if (process.argv[1]?.endsWith('run.ts')) {
   runAgent({
-    appUrl: process.env.APP_URL ?? 'http://localhost:8080/',
+    // Puerto propio, distinto del 8080 del nivel 2: si corren a la vez, el nivel 2 apaga su
+    // servidor al terminar y el agente se queda sin app (pasó en la primera corrida).
+    appUrl: process.env.APP_URL ?? 'http://localhost:8091/',
     casesDir: resolve('casos'),
     outDir: resolve('out'),
     only: process.argv.slice(2),
