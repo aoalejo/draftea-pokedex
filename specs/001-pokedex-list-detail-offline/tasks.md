@@ -452,7 +452,11 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
       - error;
       - caché dañada;
       - `forceRefresh` sobre algo vigente.
-  - **Archivos:** `cached_resource_loader.dart` y su test.
+    - En la fuente local (T035), según D35:
+      - `deletePage` y `deleteDetail`, para que el loader borre una entrada cuyo payload no parsea.
+      - Cualquier error del almacenamiento (caja cerrada, IndexedDB) se absorbe: leer devuelve `null`, y escribir o borrar no hace nada; en debug se registra con `debugPrint`.
+      - `PokemonLocalDataSource.disabled()`: una fuente sin cajas que no guarda nada, para cuando no se pueden abrir (T037).
+  - **Archivos:** `cached_resource_loader.dart`, `pokemon_local_data_source.dart` y sus tests.
   - **Tamaño:** ~230 líneas · **Refs:** D2, D12, D22, D24 · **Commit:** `feat(data): add cache-then-network loader`
 
 - [ ] T037 [US3] Conectar el loader al repositorio y agregar el ETag en mobile, en `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-16)
@@ -460,9 +464,10 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Éxito:**
     - `watchPage` y `watchDetail` usan T036 y aceptan `forceRefresh`.
     - La fuente remota manda `If-None-Match` si hay ETag y `!kIsWeb`, y devuelve `notModified`.
+    - `bootstrap.dart` llama a `Hive.initFlutter()` y abre las dos cajas. Si falla (por ejemplo, IndexedDB bloqueado), usa `PokemonLocalDataSource.disabled()` y la app sigue sin caché (D35).
     - El Cubit del listado calcula `oldestFetchedAt`.
     - Los tests de T018 y T028 siguen en verde, y se agregan tests de 304.
-  - **Archivos:** `pokemon_repository_impl.dart`, `pokeapi_remote_data_source.dart`, `pokemon_list_cubit.dart` y sus tests.
+  - **Archivos:** `pokemon_repository_impl.dart`, `pokeapi_remote_data_source.dart`, `pokemon_list_cubit.dart`, `lib/app/bootstrap.dart` y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D12, contracts/pokeapi.md › Headers · **Commit:** `feat(data): serve pages and details through the cache`
 
 - [X] T038 [P] [US3] Crear el monitor de conexión en `lib/core/connectivity/` (PR-17)

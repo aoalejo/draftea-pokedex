@@ -157,6 +157,24 @@ Lo que se atajó en la segunda tanda:
 - **Constante duplicada:** PR-02 y PR-04 corrieron en paralelo y los dos definieron el 1025. Lo señaló Sonnet y se unifica en PR-02b.
 - **Integración:** después de los 4 merges, `analyze` sale limpio y pasan los 73 tests en la rama de la feature.
 
+Tercera tanda: PR-02b, PR-14 y PR-17, los tres críticos (D33), revisados por Alejo.
+
+| PR | Implementación (Haiku) | Revisión Sonnet | Revisión Alejo | Lo que se atajó en el camino |
+|---|---|---|---|---|
+| [#6](https://github.com/aoalejo/draftea-pokedex/pull/6) · PR-02b contrato | 3 commits (T007, T009 y la constante 1025), 178 líneas | Aprobado: 0 bloqueantes, 3 puntos de diseño | Aprobado y mergeado (D36) | Se recuperó del PR-02 partido con cherry-pick. |
+| [#7](https://github.com/aoalejo/draftea-pokedex/pull/7) · PR-14 caché local | 2 commits (T034–T035), 485 líneas | Aprobado: 0 bloqueantes, 4 puntos de diseño | Aprobado y mergeado (D35) | Nadie abría las cajas de Hive. |
+| [#8](https://github.com/aoalejo/draftea-pokedex/pull/8) · PR-17 conexión | 2 commits (T038 y una corrección), 386 líneas | Aprobado: 0 bloqueantes, 3 puntos de diseño | Aprobado y mergeado (D34) | Dos fallas contra la spec, corregidas antes del merge. |
+
+Lo que se atajó en la tercera tanda:
+- **Haiku frenó por una ambigüedad en vez de adivinar:** en el PR-17, data-model.md tenía dos transiciones que se pisaban. La respuesta ya estaba en las fichas (`acknowledge()` en T039 y T041). El agente principal se lo indicó y aclaró data-model.md.
+- **Lecturas de Sonnet que el agente principal convirtió en correcciones:** en el PR-17, Sonnet aprobó, pero señaló que el monitor arrancaba "online" sin consultar el plugin y que un 404 no sacaba del estado "sin conexión".
+  - El agente principal vio que lo primero rompía FR-015: con caché vigente no se consulta, así que el aviso nunca aparecería.
+  - Pidió las dos correcciones antes de pasarle el PR a Alejo.
+- **Huecos entre fichas:** el PR-14 mostró que ninguna ficha abría las cajas de Hive y que la fuente local no absorbía los errores de almacenamiento. Alejo eligió seguir sin caché si las cajas no abren, y que la fuente absorba los errores (D35). Se sumó a T036 y T037.
+- **Regla de tamaño:** tres de tres PRs pasaron las 400 líneas. Alejo ajustó la regla a "objetivo 400, máximo 500" (D29), y los Haiku pasaron a partir solos en el límite entre tareas. El PR-14, que se estaba partiendo, volvió a quedar entero (485).
+- **Cambio de proceso:** desde acá, Alejo no revisa PRs. El agente principal mergea con la aprobación de Sonnet y solo le escala lo que pide una decisión suya (D33).
+- **Integración:** después de los 3 merges, `analyze` sale limpio y pasan los 131 tests.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)

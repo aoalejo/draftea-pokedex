@@ -319,3 +319,27 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - **Solo Sonnet:** PR-07, PR-09, PR-11, PR-12, PR-13, PR-18 a PR-21, PR-23, PR-24, PR-26, PR-27 y PR-29.
 - **Descartado:** que Alejo revise todos los PRs (no entra en el tiempo) o ninguno (la arquitectura es suya, ver la regla de CLAUDE.md).
 - **Origen:** pedido de Alejo después de mergear la segunda tanda (4/12).
+- **Ajuste (Alejo, 4/12, después de la tercera tanda):** Alejo deja de revisar PRs. Todos se mergean con la aprobación de Sonnet, y el agente principal solo le escala los hallazgos que piden una decisión suya; mientras espera, avanza con lo que no dependa de ella.
+
+## D34 · Señal del plugin de red: gana la última
+
+- **Contexto:** el monitor de conexión (PR-17) junta lo que dice `connectivity_plus` y el resultado de las consultas. Si el plugin dice "hay red" (por ejemplo, wifi sin internet), el estado pasa de "sin conexión" a "conexión restablecida" sin que haya respondido ninguna consulta. En web el plugin es optimista, así que pasa más.
+- **Decisión:** se deja así, como dice data-model. Si la persona toca "Actualizar" y falla, vuelve a "sin conexión". Además, al iniciar se lee el estado del plugin (FR-015), y cualquier respuesta HTTP, aunque sea 404 o 500, cuenta como red arriba.
+- **Descartado:** hacer una consulta de prueba ante la señal del plugin (más código y otra tarea).
+- **Origen:** revisión del PR-17 (4/12).
+
+## D35 · Caché que no abre o falla: la app sigue sin caché
+
+- **Contexto:** ninguna ficha abría las cajas de Hive, y la fuente local solo atrapaba JSON inválidos. Un IndexedDB bloqueado o una caja cerrada podían romper la app.
+- **Decisión:**
+  - El bootstrap abre las cajas. Si falla, usa una fuente local deshabilitada que no guarda nada; la app funciona online y, sin red, muestra el error con reintentar.
+  - La fuente local absorbe los errores del almacenamiento: leer devuelve "no hay nada", y escribir o borrar no hace nada. Expone `delete` para que el loader borre lo que no parsea.
+- **Descartado:** mostrar un error al arrancar; que los errores los absorba el loader (la fuente es la frontera con el almacenamiento, y local-storage.md ya dice que nunca rompe la app).
+- **Origen:** revisión del PR-14 (4/12).
+
+## D36 · `Resource` queda como está
+
+- **Contexto:** la revisión del PR-02b preguntó si `ResourceFailure.cached` debería llevar la antigüedad, y si `Failure` debería guardar datos para depurar.
+- **Decisión:** `cached` sigue siendo `T?`. El repositorio emite primero `ResourceData(cache, fetchedAt)` y recién después la falla, así que el Cubit ya conoce la antigüedad, e ignora el dato repetido. `Failure` queda sin datos de depuración, como pendiente.
+- **Descartado:** `ResourceData<T>? cached` (duplica información); un `debugMessage` ahora (no lo necesita nada todavía).
+- **Origen:** revisión del PR-02b (4/12).
