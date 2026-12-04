@@ -1,4 +1,5 @@
 import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/features/pokedex/data/cached_resource_loader.dart';
 import 'package:pokedex/features/pokedex/data/remote/pokeapi_remote_data_source.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
@@ -64,8 +65,13 @@ final class PokemonRepositoryImpl implements PokemonRepository {
   Future<Resource<PokemonPage>> _loadPage(int offset) async {
     try {
       final remote = await _remote.fetchPage(offset);
+      // Sin ETag no sale If-None-Match, así que no hay 304 aquí (T037 lo conecta).
+      final page = switch (remote) {
+        RemoteFresh<PokemonPage>(:final value) => value,
+        RemoteNotModified<PokemonPage>() => throw const UnexpectedFailure(),
+      };
       return ResourceData<PokemonPage>(
-        value: remote.page,
+        value: page,
         source: DataSource.network,
         fetchedAt: _now(),
       );
@@ -79,8 +85,12 @@ final class PokemonRepositoryImpl implements PokemonRepository {
   Future<Resource<PokemonDetail>> _loadDetail(int id) async {
     try {
       final remote = await _remote.fetchDetail(id);
+      final detail = switch (remote) {
+        RemoteFresh<PokemonDetail>(:final value) => value,
+        RemoteNotModified<PokemonDetail>() => throw const UnexpectedFailure(),
+      };
       return ResourceData<PokemonDetail>(
-        value: remote.detail,
+        value: detail,
         source: DataSource.network,
         fetchedAt: _now(),
       );
