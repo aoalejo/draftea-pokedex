@@ -89,7 +89,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `l10n.yaml`, `lib/l10n/app_es.arb` (más los generados).
   - **Tamaño:** ~110 líneas · **Refs:** D17, contracts/ui.md, GLOSSARY.md · **Commit:** `feat(l10n): add Spanish ARB and gen-l10n config`
 
-- [ ] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
+- [X] T005 [P] Agregar el hook de pre-commit con gitleaks en `.githooks/pre-commit` (PR-01)
   - **Caso de uso:** evitar commitear secretos, como la clave de `e2e/.env` (D18).
   - **Éxito:**
     - El script es ejecutable y corre `gitleaks git --staged --no-banner .` (bloquea si encuentra algo).
