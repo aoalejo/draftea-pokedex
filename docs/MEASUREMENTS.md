@@ -19,7 +19,7 @@ Respaldo numérico de SC-001 a SC-009 (T060, D4). Este documento tiene la parte 
 | SC-003 | Reabrir lo ya visto, dentro de la vigencia, sin consultas | **0** consultas a `pokeapi.co` al recargar el listado y **0** al recargar el detalle de Pikachu | Sí |
 | SC-004 (web) | Sin red, con datos vistos, listado y detalle en menos de 1 s, recargando | Listado **540 ms** y detalle #25 **530 ms** (mediana de 5; incluyen arrancar Flutter) | Sí |
 | SC-004 (Android) | Igual, en el Redmi Note 13 Pro+ (build release, apertura en frío) | Listado **898 ms** y detalle #25 **680 ms** (mediana de 5; ver abajo) | Sí |
-| SC-004 (iOS) | Igual, en el iPhone 11 | Pendiente: Alejo | Pendiente |
+| SC-004 (iOS) | Igual, en el iPhone 11 (build profile, apertura en frío) | Listado **450 ms** (mediana de 8) y detalle **367 ms** (mediana de 7, abriéndolo desde el listado; ver abajo) | Sí |
 | SC-005 | Catálogo completo: 1025 especies, #001 a #1025, sin repetidos ni faltantes | **1025** únicos, 0 faltantes, 0 fuera de rango, 0 repetidos a la vista; 48 desplazamientos, 6 s | Sí |
 | SC-006 | Ancho de 320 a 1920 px, vertical y horizontal, sin contenido cortado | 8 anchos x 2 orientaciones x (listado y detalle) = **32** casos, sin overflow (ver abajo) | Sí |
 | SC-007 | Links directos válidos abren el Pokémon correcto; atrás vuelve donde corresponde | **20/20** ids al azar (semilla fija) en pestaña nueva; atrás vuelve al listado en **5/5** | Sí |
@@ -67,7 +67,7 @@ La caché se corrompe desde `page.evaluate`, reescribiendo cada valor de las caj
 
 ### SC-004 en mobile
 
-Redmi medido por adb (abajo). iPhone 11: pendiente, Alejo.
+Redmi medido por adb e iPhone 11 medido con una grabación de pantalla de Alejo (abajo).
 
 1. Con la app instalada y con red, abrir el listado y el detalle de Pikachu (#25) para que queden guardados.
 2. Modo avión.
@@ -77,7 +77,21 @@ Redmi medido por adb (abajo). iPhone 11: pendiente, Alejo.
 | Dispositivo | Listado (mediana de 5) | Detalle #25 (mediana de 5) | Pasa |
 |---|---|---|---|
 | Xiaomi Redmi Note 13 Pro+ | 898 ms (831 a 1028) | 680 ms (616 a 814) | Sí |
-| iPhone 11 | pendiente | pendiente | pendiente |
+| iPhone 11 | 450 ms (433 a 583) | 367 ms (350 a 467), #001 desde el listado | Sí |
+
+**Cómo se midió en el iPhone 11** (4/12, 13:10, build profile instalada desde la terminal de Alejo):
+- **Sin red:** modo avión y wifi apagado. Datos guardados de antes.
+- **Grabación de pantalla de iOS** con 9 aperturas: cerrar la app desde el selector, tocar el ícono y después abrir el detalle de Bulbasaur (#001) desde el listado.
+- **Lectura del video:** un script con `ffmpeg` mira cada cuadro: el brillo medio, la franja roja de la barra de la app y el cambio con el cuadro anterior.
+  - **Apertura:** desde el primer cuadro que se mueve después de la pantalla de inicio quieta (empieza la animación del ícono) hasta que el listado queda quieto.
+  - **Detalle:** desde el primer cuadro de la transición hasta que el detalle queda quieto.
+- **Corridas descartadas:**
+  - Una apertura no era en frío: la app volvió desde el selector, sin la pantalla de arranque blanca.
+  - En un detalle, antes de tocar hubo scroll del listado.
+- **Ojo con el número:**
+  - iOS no graba los toques, así que el detalle se mide desde que empieza la transición. Mide sobre todo esa animación: el contenido guardado ya está en el primer cuadro.
+  - Es una build profile, no release. El arranque del motor es igual de rápido o un poco más lento que en release.
+  - El detalle es el de #001, no el de #25 como en el Redmi.
 
 **Cómo se midió en el Redmi** (4/12, 12:17, build release con la tarjeta horizontal):
 - **Sin red:** modo avión y wifi apagado. adb sigue funcionando por USB.
