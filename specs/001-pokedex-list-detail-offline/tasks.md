@@ -619,7 +619,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_card.dart`, sus tests y los PNG.
   - **Tamaño:** ~80 líneas · **Refs:** D28 V8.2, US1 escenario 9 · **Commit:** `feat(list): tint cards with each pokemon's color`
 
-- [ ] T052 [US2] Aplicar el color a la cabecera, las píldoras de tipo y las barras del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-24)
+- [x] T052 [US2] Aplicar el color a la cabecera, las píldoras de tipo y las barras del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-24)
   - **Caso de uso:** el mismo color que la tarjeta, o el del tipo como respaldo (FR-038, FR-039).
   - **Éxito:**
     - La cabecera usa `PokemonColorCache` con el sprite del mismo id.

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:pokedex/app/type_colors.dart';
 import 'package:pokedex/core/color/dominant_color.dart';
 import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_type.dart';
 import 'package:pokedex/features/pokedex/presentation/widgets/pokemon_image.dart';
+import 'package:pokedex/features/pokedex/presentation/widgets/type_pill.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
 const double _artworkSize = 200;
@@ -129,44 +129,11 @@ class DetailHeader extends StatelessWidget {
                 runSpacing: 8,
                 children: <Widget>[
                   for (final PokemonType type in types)
-                    _TypePill(type: type, label: typeLabel(l10n, type)),
+                    TypePill(type: type, label: typeLabel(l10n, type)),
                 ],
               ),
             ],
           ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Píldora de un tipo, del color del tipo y con el texto por contraste.
-class _TypePill extends StatelessWidget {
-  const _TypePill({required this.type, required this.label});
-
-  final PokemonType type;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-    final Color background =
-        theme.extension<PokemonTypeColors>()?.colorFor(type.slug) ??
-        theme.colorScheme.surfaceContainerHighest;
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: onColorFor(background),
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
     );
