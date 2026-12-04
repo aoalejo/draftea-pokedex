@@ -495,8 +495,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
       - tono suave al volver, con el botón "Actualizar", que llama a `refresh()` del Cubit de la pantalla y a `acknowledge()`.
     - La antigüedad sale de `relativeAge` (T011) con `oldestFetchedAt` (listado) o `fetchedAt` (detalle).
     - Se agrega en el listado y en el detalle.
+    - Cableado (ninguna ficha anterior lo hacía): `bootstrap.dart` crea el `ConnectionMonitor`, suma el `ConnectionInterceptor` al `dio`, provee el monitor con `RepositoryProvider` (con `dispose` que llama a `monitor.dispose()`) y `ConnectivityCubit` con `BlocProvider` en la raíz.
     - Widget tests de los dos estados y del botón.
-  - **Archivos:** `connection_banner.dart`, `pokemon_list_page.dart`, `pokemon_detail_page.dart` y sus tests.
+  - **Archivos:** `connection_banner.dart`, `pokemon_list_page.dart`, `pokemon_detail_page.dart`, `lib/app/bootstrap.dart` y sus tests.
   - **Tamaño:** ~190 líneas · **Refs:** D8, D27, `docs/mockups/v5-franja.html` · **Commit:** `feat(app): add connection banner`
 
 - [ ] T041 [US3] Agregar el refresco (deslizar en táctil y botón "Refrescar" en web y escritorio) en `lib/features/pokedex/presentation/list/` y `lib/features/pokedex/presentation/detail/` (PR-19)
