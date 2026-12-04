@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
+import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/presentation/widgets/pokemon_image.dart';
@@ -65,6 +66,10 @@ class _PokemonCardState extends State<PokemonCard> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String name = displayName(widget.summary.name);
     final Color? tint = _tint;
+    // D37: el número de fondo y el borde del círculo usan el mismo color, calculado una vez.
+    final Color numberColor = scheme.brightness == Brightness.dark
+        ? Colors.white.withValues(alpha: 0.5)
+        : Colors.black.withValues(alpha: 0.1);
 
     // Sin `focusable` la tarjeta no es un nodo enfocable en el árbol de semántica:
     // en web el Tab del navegador la salta (V15). `onTap` lo expone como acción,
@@ -102,14 +107,9 @@ class _PokemonCardState extends State<PokemonCard> {
                 top: -6,
                 child: Text(
                   formatNumber(widget.summary.id),
-                  style: TextStyle(
-                    fontSize: 64,
-                    fontWeight: FontWeight.w700,
-                    // D37: blanco en tema oscuro; en claro, gris oscuro suave,
-                    // porque el blanco no se ve sobre el tinte claro.
-                    color: scheme.brightness == Brightness.dark
-                        ? Colors.white.withValues(alpha: 0.5)
-                        : Colors.black.withValues(alpha: 0.1),
+                  style: rubik(
+                    TextStyle(fontSize: 64, color: numberColor),
+                    weight: 700,
                   ),
                 ),
               ),
@@ -127,7 +127,7 @@ class _PokemonCardState extends State<PokemonCard> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
-                        border: Border.all(color: scheme.primary, width: 3),
+                        border: Border.all(color: numberColor, width: 3),
                       ),
                       child: Hero(
                         tag: 'pokemon-image-${widget.summary.id}',
@@ -144,7 +144,11 @@ class _PokemonCardState extends State<PokemonCard> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall,
+                      style: rubik(
+                        Theme.of(context).textTheme.titleSmall ??
+                            const TextStyle(),
+                        weight: 700,
+                      ),
                     ),
                   ],
                 ),
