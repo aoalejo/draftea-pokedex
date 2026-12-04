@@ -197,4 +197,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get typeUnknown => 'Unknown';
+
+  @override
+  String get languageMenuTooltip => 'Language';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageEnglish => 'English';
 }

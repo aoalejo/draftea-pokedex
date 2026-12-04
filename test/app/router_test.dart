@@ -22,6 +22,7 @@ import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.
 import 'package:pokedex/l10n/app_localizations.dart';
 
 import '../helpers/connectivity_fakes.dart';
+import '../helpers/locale_fakes.dart';
 
 class _MockRepository extends Mock implements PokemonRepository {}
 
@@ -71,6 +72,7 @@ void main() {
           child: BlocProvider<ConnectivityCubit>.value(
             value: onlineConnectivityCubit(),
             child: MaterialApp.router(
+              builder: spanishLocaleBuilder(),
               theme: buildLightTheme(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,

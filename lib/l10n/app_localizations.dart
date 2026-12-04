@@ -421,6 +421,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Desconocido'**
   String get typeUnknown;
+
+  /// No description provided for @languageMenuTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get languageMenuTooltip;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 }
 
 class _AppLocalizationsDelegate

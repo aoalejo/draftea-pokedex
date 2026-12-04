@@ -19,6 +19,7 @@ import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_skel
 import 'package:pokedex/l10n/app_localizations.dart';
 
 import '../../../../helpers/connectivity_fakes.dart';
+import '../../../../helpers/locale_fakes.dart';
 
 class _MockRepository extends Mock implements PokemonRepository {}
 
@@ -85,6 +86,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        builder: spanishLocaleBuilder(),
         theme: buildLightTheme(),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,

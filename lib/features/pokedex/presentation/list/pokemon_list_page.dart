@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/app/locale/language_menu_button.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/core/layout/breakpoints.dart';
@@ -301,6 +302,7 @@ class _PokemonListScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: <Widget>[
+          const LanguageMenuButton(),
           if (showsRefreshButton())
             TextButton.icon(
               onPressed: () => _refresh(context),
