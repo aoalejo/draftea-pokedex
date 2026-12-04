@@ -317,7 +317,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** el test indicado.
   - **Tamaño:** ~170 líneas · **Refs:** constitución VI, US1 escenarios 1 a 7 · **Commit:** `test(list): cover list page states`
 
-- [ ] T026 [US1] Agregar los goldens del listado en `test/goldens/list_golden_test.dart` (PR-09)
+- [x] T026 [US1] Agregar los goldens del listado en `test/goldens/list_golden_test.dart` (PR-09)
   - **Caso de uso:** detectar cambios de diseño sin querer (D24).
   - **Éxito:**
     - `matchesGoldenFile` para listado vacío, con datos y con error, en 390 × 844 y 1280 × 800.
