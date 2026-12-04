@@ -233,7 +233,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` y su test.
   - **Tamaño:** ~130 líneas · **Refs:** contracts/pokeapi.md › Endpoints y Respuestas · **Commit:** `feat(data): fetch pokemon pages from PokeAPI`
 
-- [ ] T018 [US1] Implementar `watchPage` solo online en `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-06)
+- [x] T018 [US1] Implementar `watchPage` solo online en `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-06)
   - **Caso de uso:** el Cubit recibe la página como stream, aunque todavía no haya caché.
   - **Éxito:**
     - `watchPage(offset)` emite `ResourceData(source: network)` o `ResourceFailure`, y cierra.
