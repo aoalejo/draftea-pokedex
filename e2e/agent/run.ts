@@ -6,8 +6,9 @@ import { guardNavigation, readTree, runTool } from './browser';
 import { isLocalUrl, loadConfig, redact, type AgentConfig } from './config';
 import { nextToolCall } from './llm';
 
-export const MAX_STEPS = 25;
-export const MAX_MS = 3 * 60_000;
+// Con 25 pasos y 3 minutos, un modelo local de 35B se cortaba antes de decidir en 8 de 10 casos.
+export const MAX_STEPS = 75;
+export const MAX_MS = 10 * 60_000;
 type Verdict = 'PASS' | 'FAIL' | 'BLOCKED';
 
 export interface CaseResult {
@@ -58,7 +59,7 @@ async function runCase(
   const steps: string[] = [];
   const started = Date.now();
   let verdict: Verdict = 'BLOCKED';
-  let reason = `límite de ${MAX_STEPS} pasos o de 3 minutos`;
+  let reason = `límite de ${MAX_STEPS} pasos o de ${MAX_MS / 60_000} minutos`;
 
   try {
     await page.goto(opts.appUrl, { waitUntil: 'load', timeout: 20_000 });
