@@ -772,14 +772,15 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-16b | `pr/16b-cache-wiring-repo` | T037 (repositorio y cajas de Hive) | 355 | PR-16 | PR-17 |
 | PR-17 | `pr/17-connectivity` | T038 | 310 | PR-04 | PR-14 a PR-16 |
 | PR-17b | `pr/17b-connectivity-cubit` | T039 | 230 | PR-17 | PR-14 a PR-16 |
-| PR-18 | `pr/18-banner` | T040 | 190 | PR-17b, PR-13 | — |
+| PR-18 | `pr/18-banner-refresh` | T040 | 477 | PR-17b, PR-13 | — |
 | PR-19 | `pr/19-refresh` | T041–T042 | 190 | PR-18, PR-16 | PR-20 |
-| PR-20 | `pr/20-responsive` | T043–T044 | 280 | PR-13 | PR-19 |
-| PR-21 | `pr/21-desktop-web` | T045–T047 | 190 | PR-20 | — |
+| PR-20 | `pr/20-responsive` | T043, T044 y T047 | 300 | PR-19 | PR-21, PR-24 |
+| PR-21 | `pr/21-desktop-web` | T045–T046 | 190 | PR-13c | PR-19, PR-24 |
 | PR-22 | `pr/22-theme-color` | T048–T049 | 320 | PR-01 | PR-02 a PR-21 |
 | PR-23 | `pr/23-card-tint` | T050–T051 | 210 | PR-22, PR-09 | — |
-| PR-24 | `pr/24-detail-color` | T052 | 170 | PR-23, PR-13 | — |
-| PR-25 | `pr/25-csp` | T053 | 15 | PR-19 | PR-26 |
+| PR-24 | `pr/24-detail-color` | T052 | 170 | PR-23, PR-13 | PR-19, PR-21 |
+| PR-25 | `pr/25-csp` | T053, con un test E2E de violaciones | 80 | PR-22b, PR-26 | PR-19 |
+| PR-22b | `pr/22b-roboto-family` | Roboto fija en el tema (lo encontró el test de CSP) | 6 | PR-22 | — |
 | PR-26 | `pr/26-e2e-harness` | T054–T055 | 270 | PR-08 | PR-25 |
 | PR-27 | `pr/27-e2e-level2` | T056–T057 | 280 | PR-26, PR-19, PR-21 | — |
 | PR-28 | `pr/28-e2e-agent` | T058 | 350 | PR-27 | — |
