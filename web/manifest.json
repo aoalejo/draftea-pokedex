@@ -1,6 +1,6 @@
 {
-    "name": "pokedex",
-    "short_name": "pokedex",
+    "name": "Pokédex",
+    "short_name": "Pokédex",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

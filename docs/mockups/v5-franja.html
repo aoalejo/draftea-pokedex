@@ -1,0 +1,59 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V5 · Franja de conexión</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V5 · ¿Cómo se ve la franja de conexión?</h1>
+<p class="lead">La franja va fija debajo de la barra superior (D6). Según el glosario, un aviso acompaña datos que sí se muestran: no es un error. Al volver la red, la misma franja pasa a «Conexión restablecida» con el botón «Actualizar» (D8).</p>
+
+<section class="q"><h2>¿Qué colores usamos para la franja de conexión?</h2>
+
+<div class="opt"><h3>A) Colores de error y primario</h3><p>Colores de error para «sin conexión» (errorContainer) y el color principal para «restablecida» (primaryContainer). Llama mucho la atención.</p>
+<div class="frames">
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span></div>
+<div class="banner b-error"><span class="ico">⊘</span>Sin conexión, datos descargados hace 3 horas</div>
+<div class="content"><div data-list="rows" data-from="1" data-count="9"></div></div>
+</div></div>
+<div class="cap">Sin conexión</div>
+</div>
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span></div>
+<div class="banner b-restored-primary"><span class="ico">✓</span>Conexión restablecida<span class="action">Actualizar</span></div>
+<div class="content"><div data-list="rows" data-from="1" data-count="9"></div></div>
+</div></div>
+<div class="cap">Conexión restablecida</div>
+</div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Tonos neutros y suaves <span class="rec">Recomendada</span></h3><p>Neutra para «sin conexión» (gris de superficie) y un tono suave para «restablecida». No alarma, porque los datos siguen ahí.</p>
+<div class="frames">
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span></div>
+<div class="banner b-neutral"><span class="ico">⊘</span>Sin conexión, datos descargados hace 3 horas</div>
+<div class="content"><div data-list="rows" data-from="1" data-count="9"></div></div>
+</div></div>
+<div class="cap">Sin conexión</div>
+</div>
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span></div>
+<div class="banner b-restored"><span class="ico">✓</span>Conexión restablecida<span class="action">Actualizar</span></div>
+<div class="content"><div data-list="rows" data-from="1" data-count="9"></div></div>
+</div></div>
+<div class="cap">Conexión restablecida</div>
+</div>
+<div>
+<div class="frame desktop"><div class="screen">
+<div class="appbar">Pokédex<span class="spacer"></span><span class="iconbtn label">↻ Refrescar</span></div>
+<div class="banner b-neutral"><span class="ico">⊘</span>Sin conexión, datos descargados hace 3 horas</div>
+<div class="content"><div class="maxw"><div class="grid" data-list="grid" data-from="1" data-count="18"></div></div></div>
+</div></div>
+<div class="cap">Escritorio: la misma franja, con el botón Refrescar en la barra</div>
+</div>
+</div>
+</div>
+</section>
+</div><script src="mockup.js"></script></body></html>

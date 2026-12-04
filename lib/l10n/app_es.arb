@@ -1,0 +1,117 @@
+{
+  "@@locale": "es",
+
+  "appTitle": "Pokédex",
+  "@appTitle": {
+    "description": "Título de la app y de la barra superior."
+  },
+
+  "retry": "Reintentar",
+  "refresh": "Refrescar",
+  "update": "Actualizar",
+  "goToList": "Ir al listado",
+
+  "endOfList": "Llegaste al final de la Pokédex",
+  "loadingMore": "Cargando más Pokémon",
+  "loadMoreFailed": "No se pudieron cargar más Pokémon",
+  "loadMoreOffline": "Sin conexión: no se pueden cargar más",
+  "emptyTitle": "No hay Pokémon para mostrar",
+
+  "errorNoConnectionTitle": "No hay conexión",
+  "errorNoConnectionBody": "Revisá tu conexión y volvé a intentar.",
+  "errorUnexpectedTitle": "Algo salió mal",
+  "errorUnexpectedBody": "No pudimos cargar la Pokédex.",
+
+  "notFoundTitle": "Pokémon no encontrado",
+  "notFoundBody": "Revisá el número o volvé al listado.",
+
+  "offlineBanner": "Sin conexión, datos descargados {age}",
+  "@offlineBanner": {
+    "description": "Franja fija bajo la barra superior cuando no hay red.",
+    "placeholders": {
+      "age": {
+        "type": "String",
+        "description": "Antigüedad relativa, por ejemplo 'hace 5 minutos'."
+      }
+    }
+  },
+  "connectionRestored": "Conexión restablecida",
+
+  "ageJustNow": "recién",
+  "ageMinutes": "{count, plural, =1{hace 1 minuto} other{hace {count} minutos}}",
+  "@ageMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{count, plural, =1{hace 1 hora} other{hace {count} horas}}",
+  "@ageHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYesterday": "ayer",
+  "ageDays": "{count, plural, other{hace {count} días}}",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "sectionData": "Datos",
+  "sectionStats": "Estadísticas",
+  "sectionAbilities": "Habilidades",
+  "height": "Altura",
+  "weight": "Peso",
+  "hiddenAbility": "Oculta",
+
+  "pokemonSemanticLabel": "{name}, número {number}",
+  "@pokemonSemanticLabel": {
+    "description": "Etiqueta accesible de cada ítem del listado.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+
+  "statHp": "PS",
+  "statAttack": "Ataque",
+  "statDefense": "Defensa",
+  "statSpecialAttack": "Ataque Especial",
+  "statSpecialDefense": "Defensa Especial",
+  "statSpeed": "Velocidad",
+
+  "typeNormal": "Normal",
+  "typeFighting": "Lucha",
+  "typeFlying": "Volador",
+  "typePoison": "Veneno",
+  "typeGround": "Tierra",
+  "typeRock": "Roca",
+  "typeBug": "Bicho",
+  "typeGhost": "Fantasma",
+  "typeSteel": "Acero",
+  "typeFire": "Fuego",
+  "typeWater": "Agua",
+  "typeGrass": "Planta",
+  "typeElectric": "Eléctrico",
+  "typePsychic": "Psíquico",
+  "typeIce": "Hielo",
+  "typeDragon": "Dragón",
+  "typeDark": "Siniestro",
+  "typeFairy": "Hada",
+  "typeUnknown": "Desconocido",
+
+  "languageMenuTooltip": "Idioma",
+  "languageSpanish": "Español",
+  "languageEnglish": "English"
+}

@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V1 · Item del listado</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V1 · ¿Cómo se ve un Pokémon en el listado?</h1>
+<p class="lead">La grilla desde 600 px ya está decidida (D6: cortes en 600, 840 y 1200 px; tarjetas de hasta unos 200 px). Falta decidir cómo se ve cada ítem en el teléfono, donde el listado es de una sola columna.</p>
+
+<section class="q"><h2>Elegí el ítem del listado para el teléfono</h2>
+
+<div class="opt"><h3>A) Fila plana con divisor <span class="rec">Recomendada</span></h3>
+<p>Fila plana con divisor (lista de Material): más densa, entran unos 9 Pokémon por pantalla, y en tablet y escritorio pasa a la grilla de tarjetas.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone"><div class="screen"><div class="appbar">Pokédex<span class="spacer"></span></div><div class="content"><div data-list="rows" data-from="1" data-count="10"></div></div></div></div>
+    <div class="cap">Teléfono (menos de 600 px): filas planas</div>
+  </div>
+  <div>
+    <div class="frame tablet"><div class="screen"><div class="appbar">Pokédex<span class="spacer"></span></div><div class="content"><div class="grid" data-list="grid" data-from="1" data-count="12"></div></div></div></div>
+    <div class="cap">Tablet (600 a 839 px): grilla de tarjetas</div>
+  </div>
+  <div>
+    <div class="frame desktop"><div class="screen"><div class="appbar">Pokédex<span class="spacer"></span><span class="iconbtn label">↻ Refrescar</span></div><div class="content"><div class="maxw"><div class="grid" data-list="grid" data-from="1" data-count="18" data-hover="2"></div></div></div></div></div>
+    <div class="cap">Escritorio: grilla centrada a 1200 px; la tarjeta 2 muestra el hover (borde y cursor de mano)</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Tarjeta elevada por ítem en el teléfono</h3>
+<p>Tarjeta elevada por ítem en el teléfono: más visual, pero entran unos 6 por pantalla.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone"><div class="screen"><div class="appbar">Pokédex<span class="spacer"></span></div><div class="content"><div data-list="cards-row" data-from="1" data-count="8"></div></div></div></div>
+    <div class="cap">Teléfono: filas en tarjeta. En tablet y escritorio, igual que A</div>
+  </div>
+</div>
+</div>
+
+</section>
+</div><script src="mockup.js"></script></body></html>

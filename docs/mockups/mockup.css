@@ -1,0 +1,142 @@
+/* Mockups del grill visual (D26). Colores aproximados de Material 3 con semilla roja:
+   los reales salen de ColorScheme.fromSeed en la app. Solo modo claro. */
+:root {
+  --primary: #b3261e;
+  --on-primary: #ffffff;
+  --primary-container: #ffdad6;
+  --on-primary-container: #410002;
+  --secondary-container: #f7ddda;
+  --on-secondary-container: #2c1513;
+  --surface: #fff8f7;
+  --surface-container-low: #fff0ee;
+  --surface-container: #fbeae8;
+  --surface-container-highest: #efdfdc;
+  --on-surface: #231918;
+  --on-surface-variant: #534341;
+  --outline: #857371;
+  --outline-variant: #d8c2bf;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 24px;
+  background: #e8e5e4;
+  color: #1d1b1b;
+  font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Página de documentación */
+.doc { max-width: 1500px; margin: 0 auto; }
+.doc h1 { font-size: 26px; margin: 0 0 4px; }
+.doc .lead { color: #444; margin: 0 0 24px; max-width: 900px; line-height: 1.5; }
+.q { background: #fff; border-radius: 16px; padding: 24px; margin-bottom: 24px; }
+.q > h2 { margin: 0 0 8px; font-size: 20px; }
+.opt { margin-top: 24px; }
+.opt > h3 { font-size: 17px; margin: 0 0 4px; }
+.opt > p { margin: 0 0 12px; color: #444; max-width: 900px; line-height: 1.45; }
+.rec { background: #1b5e20; color: #fff; border-radius: 6px; padding: 2px 8px; font-size: 12px; margin-left: 8px; vertical-align: middle; }
+.frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.cap { font-size: 13px; color: #555; margin-top: 8px; max-width: 390px; }
+.note { font-size: 14px; color: #555; }
+a { color: #8c1d18; }
+
+/* Marcos de dispositivo */
+.frame {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--on-surface);
+  border: 10px solid #1f1f1f;
+  border-radius: 28px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+}
+.phone { width: 390px; height: 760px; }
+.phone-land { width: 844px; height: 390px; }
+.tablet { width: 700px; height: 560px; border-radius: 18px; }
+.desktop { width: 1280px; height: 760px; border-radius: 12px; zoom: .55; }
+.small { zoom: .72; }
+.screen { height: 100%; display: flex; flex-direction: column; }
+.content { flex: 1; overflow: hidden; position: relative; }
+.maxw { max-width: 1200px; margin: 0 auto; }
+
+/* Barra superior */
+.appbar { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; font-size: 22px; background: var(--surface); }
+.appbar .spacer { flex: 1; }
+.iconbtn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; color: var(--on-surface-variant); }
+.iconbtn.label { width: auto; padding: 0 12px; border-radius: 20px; font-size: 14px; gap: 6px; display: flex; align-items: center; }
+
+/* Ítems del listado */
+.row { display: flex; align-items: center; gap: 16px; height: 72px; padding: 0 16px; border-bottom: 1px solid var(--outline-variant); }
+.row img, .crow img { width: 56px; height: 56px; image-rendering: pixelated; background: var(--surface-container); border-radius: 50%; }
+.name { font-size: 16px; font-weight: 500; }
+.num { font-size: 14px; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.crow { display: flex; align-items: center; gap: 16px; margin: 8px 12px; padding: 12px; border-radius: 16px; background: var(--surface-container-low); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+.crow img { width: 72px; height: 72px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 16px; }
+.card { background: var(--surface-container-low); border-radius: 16px; padding: 12px; text-align: center; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.card img { width: 96px; height: 96px; image-rendering: pixelated; }
+.card.hover { box-shadow: 0 6px 14px rgba(0, 0, 0, .22); outline: 2px solid var(--primary); cursor: pointer; }
+
+/* Franja de aviso */
+.banner { display: flex; align-items: center; gap: 12px; padding: 10px 16px; font-size: 14px; flex: none; }
+.banner .ico { font-size: 18px; }
+.banner .action { margin-left: auto; color: var(--primary); font-weight: 500; }
+.b-neutral { background: var(--surface-container-highest); color: var(--on-surface); }
+.b-error { background: var(--error-container); color: var(--on-error-container); }
+.b-restored { background: var(--secondary-container); color: var(--on-secondary-container); }
+.b-restored-primary { background: var(--primary-container); color: var(--on-primary-container); }
+
+/* Esqueleto con pulso (estático si se pide reducir movimiento) */
+.sk { background: var(--surface-container-highest); border-radius: 8px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* Estados */
+.state { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; text-align: center; }
+.state .icon { font-size: 52px; color: var(--on-surface-variant); line-height: 1; }
+.state .title { font-size: 22px; }
+.state .body { font-size: 14px; color: var(--on-surface-variant); max-width: 280px; }
+.btn { display: inline-block; background: var(--primary); color: var(--on-primary); border-radius: 20px; padding: 10px 24px; font-weight: 500; font-size: 14px; margin-top: 8px; }
+.btn-text { color: var(--primary); font-weight: 500; font-size: 14px; }
+
+/* Pie del listado */
+.footer { display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; color: var(--on-surface-variant); font-size: 14px; }
+.spinner { width: 20px; height: 20px; border: 2.5px solid var(--primary-container); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.linear { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--primary-container); overflow: hidden; }
+.linear::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--primary); animation: slide 1.2s ease-in-out infinite; }
+@keyframes slide { from { left: -40%; } to { left: 100%; } }
+.pull { position: absolute; top: 76px; left: 50%; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: var(--surface-container-low); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); display: grid; place-items: center; z-index: 2; }
+
+/* Detalle */
+.hero { background: var(--primary-container); color: var(--on-primary-container); text-align: center; padding: 0 16px 20px; }
+.hero img { width: 200px; height: 200px; }
+.hero .name, .plain-head .name { font-size: 28px; font-weight: 500; margin: 2px 0 8px; }
+.chip { display: inline-block; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--outline); font-size: 14px; background: var(--surface); color: var(--on-surface); }
+.chip.hidden-ab { border-style: dashed; }
+.section { padding: 14px 16px; }
+.section h4 { font-size: 14px; font-weight: 500; color: var(--on-surface-variant); margin: 0 0 8px; }
+.facts { display: flex; gap: 32px; }
+.fact .v { font-size: 22px; }
+.fact .l { font-size: 12px; color: var(--on-surface-variant); }
+.stat { display: grid; grid-template-columns: 128px 34px 1fr; align-items: center; gap: 8px; font-size: 14px; margin: 7px 0; }
+.stat .val { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-container-highest); overflow: hidden; }
+.bar span { display: block; height: 100%; border-radius: 4px; background: var(--primary); }
+.ocard { border: 1px solid var(--outline-variant); border-radius: 12px; margin: 10px 16px; }
+.plain-head { text-align: center; padding: 8px 16px 12px; }
+.plain-head img { width: 180px; height: 180px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); height: 100%; }
+.two .left { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px; }
+.two .left.tint { background: var(--primary-container); color: var(--on-primary-container); }
+.two .left img { width: 260px; height: 260px; }
+.two .right { overflow: hidden; padding: 8px 8px; }
+.measure { max-width: 70ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sk, .spinner, .linear::after { animation: none; }
+}

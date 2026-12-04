@@ -1,0 +1,168 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V8 · Chips y tarjetas</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V8 · Chips de tipo, tarjetas del listado y barras</h1>
+<p class="lead">Detalles que hacen que la app se vea más «Pokémon». Los colores de tipo salen de una paleta saturada (WikiDex), y el texto va blanco u oscuro según el contraste. No se usan la Poké Ball, el logo ni la tipografía de marca. Colores aproximados.</p>
+
+<section class="q"><h2>¿Cómo se ven los chips de tipo en el detalle?</h2>
+
+<div class="opt"><h3>A) Píldora del color del tipo <span class="rec">Recomendada</span></h3>
+<p>Fondo del tipo, texto blanco u oscuro según el contraste y esquinas totalmente redondeadas. Barato de hacer, y es lo más reconocible de la franquicia.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="section"><h4>Tipos</h4>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Charizard</span>
+          <span class="chip" style="background:#E62829;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Fuego</span>
+          <span class="chip" style="background:#81B9EF;color:#1A1A1A;border:none;border-radius:999px;font-weight:500">Volador</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Bulbasaur</span>
+          <span class="chip" style="background:#3FA129;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Planta</span>
+          <span class="chip" style="background:#9141CB;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Veneno</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Pikachu</span>
+          <span class="chip" style="background:#FAC000;color:#1A1A1A;border:none;border-radius:999px;font-weight:500">Eléctrico</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Gengar</span>
+          <span class="chip" style="background:#704170;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Fantasma</span>
+          <span class="chip" style="background:#9141CB;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Veneno</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Gyarados</span>
+          <span class="chip" style="background:#2980EF;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Agua</span>
+          <span class="chip" style="background:#81B9EF;color:#1A1A1A;border:none;border-radius:999px;font-weight:500">Volador</span>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Píldoras de color</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Chip con borde (ronda 1)</h3>
+<p>Neutro: el tipo se lee solo por el texto.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="section"><h4>Tipos</h4>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Charizard</span>
+          <span class="chip">Fuego</span>
+          <span class="chip">Volador</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Bulbasaur</span>
+          <span class="chip">Planta</span>
+          <span class="chip">Veneno</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Pikachu</span>
+          <span class="chip">Eléctrico</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Gengar</span>
+          <span class="chip">Fantasma</span>
+          <span class="chip">Veneno</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0"><span style="min-width:96px;font-size:14px">Gyarados</span>
+          <span class="chip">Agua</span>
+          <span class="chip">Volador</span>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Chips con borde</div>
+  </div>
+</div>
+</div>
+
+</section>
+
+<section class="q"><h2>¿Las tarjetas del listado llevan color?</h2>
+<p class="note">El listado no trae los tipos (solo el nombre y la URL). Pintar cada tarjeta con el color de su tipo obligaría a pedir el detalle de cada Pokémon, y eso rompe la regla de no hacer consultas por ítem (constitución V). La alternativa sin consultas es sacar el color del sprite, que ya se descargó.</p>
+
+<div class="opt"><h3>A) Tarjeta neutra con número grande de fondo</h3>
+<p>Tarjeta blanca y, de fondo, el número en grande y semitransparente. Le da estilo sin pedir nada ni procesar imágenes.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar">Pokédex<span class="spacer"></span></div>
+        <div class="content">
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#001</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"><div><div class="num">#001</div><div class="name">Bulbasaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#002</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png" alt="Ivysaur"><div><div class="num">#002</div><div class="name">Ivysaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#003</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png" alt="Venusaur"><div><div class="num">#003</div><div class="name">Venusaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#004</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"><div><div class="num">#004</div><div class="name">Charmander</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#005</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"><div><div class="num">#005</div><div class="name">Charmeleon</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#006</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png" alt="Charizard"><div><div class="num">#006</div><div class="name">Charizard</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#FFFFFF"><span style="position:absolute;right:12px;top:-6px;font-size:64px;font-weight:700;color:#1A1A1A;opacity:.07">#007</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"><div><div class="num">#007</div><div class="name">Squirtle</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Neutra con número de fondo</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Teñida con el color del sprite, sutil <span class="rec">Elegida por Alejo</span></h3>
+<p>Color predominante de cada miniatura, con el fondo apagado (10 %). No pide nada extra: la miniatura ya se descargó. El color se calcula una vez por Pokémon y se guarda para el modo offline.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar">Pokédex<span class="spacer"></span></div>
+        <div class="content">
+          <div class="crow" style="background:#6CB89A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"><div><div class="num">#001</div><div class="name">Bulbasaur</div></div></div>
+          <div class="crow" style="background:#5FA88C1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png" alt="Ivysaur"><div><div class="num">#002</div><div class="name">Ivysaur</div></div></div>
+          <div class="crow" style="background:#5F9E781A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png" alt="Venusaur"><div><div class="num">#003</div><div class="name">Venusaur</div></div></div>
+          <div class="crow" style="background:#F28A4A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"><div><div class="num">#004</div><div class="name">Charmander</div></div></div>
+          <div class="crow" style="background:#E06A4A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"><div><div class="num">#005</div><div class="name">Charmeleon</div></div></div>
+          <div class="crow" style="background:#F0884A1A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png" alt="Charizard"><div><div class="num">#006</div><div class="name">Charizard</div></div></div>
+          <div class="crow" style="background:#6FB6D81A"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"><div><div class="num">#007</div><div class="name">Squirtle</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Teñida con el color del sprite</div>
+  </div>
+</div>
+</div>
+
+</section>
+
+<section class="q"><h2>¿De qué color son las barras de estadísticas?</h2>
+<p class="note">Ya se decidió que son de un solo color (V3). Falta decidir cuál.</p>
+
+<div class="opt"><h3>A) Del color de la cabecera (tipo o acento) <span class="rec">Recomendada</span></h3>
+<p>Las barras repiten el color de la cabecera del detalle, y toda la pantalla queda coherente.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding:8px 0;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="section"><h4>Estadísticas base de Pikachu</h4>
+        <div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%;background:#FAC000"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%;background:#FAC000"></span></div></div>
+        <div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%;background:#FAC000"></span></div></div>
+        <div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%;background:#FAC000"></span></div></div>
+        <div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%;background:#FAC000"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%;background:#FAC000"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Color de la cabecera (Eléctrico)</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Rojo del tema</h3>
+<p>Igual en todos los Pokémon.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding:8px 0;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="section"><h4>Estadísticas base de Pikachu</h4>
+        <div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%;background:#E21C25"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%;background:#E21C25"></span></div></div>
+        <div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%;background:#E21C25"></span></div></div>
+        <div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%;background:#E21C25"></span></div></div>
+        <div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%;background:#E21C25"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%;background:#E21C25"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Rojo del tema</div>
+  </div>
+</div>
+</div>
+
+</section>
+</div><script src="mockup.js"></script></body></html>

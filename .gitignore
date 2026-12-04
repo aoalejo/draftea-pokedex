@@ -56,3 +56,12 @@ challenge/
 !.env.example
 e2e/.env
 e2e/out/
+
+# Node / Playwright (e2e)
+node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
+# Worktrees de agentes de Claude Code
+.claude/worktrees/
+e2e/measure/results.json

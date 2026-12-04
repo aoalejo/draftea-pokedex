@@ -1,0 +1,160 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V9 · Selector de idioma</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V9 · Selector de idioma</h1>
+<p class="lead">Hoy la app está solo en español, con <code>gen-l10n</code> listo para sumar idiomas, y se agrega inglés. Los nombres de los Pokémon y de las habilidades no se traducen (D5); sí se traducen los textos de la app, los tipos y las estadísticas. Colores y textos aproximados.</p>
+
+<section class="q"><h2>Pregunta 1: ¿Dónde va el selector de idioma?</h2>
+<p class="note">Cada opción muestra el listado en un teléfono de 390 px. En la barra ya hay, a la derecha, un botón Refrescar (⟳) que solo aparece en web.</p>
+
+<div class="opt"><h3>A) Ícono de globo en la barra, con menú <span class="rec">Recomendada</span></h3>
+<p>Un ícono de globo 🌐 a la izquierda del ⟳. Al tocarlo se abre un menú con los idiomas y el actual marcado. Escala a más idiomas sin cambiar la barra.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar" style="background:#E21C25;color:#FFFFFF;position:relative"><span style="position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#FFFFFF">Pokédex</span><span class="spacer"></span><span class="iconbtn" style="font-size:20px;color:#FFFFFF">🌐</span><span class="iconbtn" style="color:#FFFFFF">⟳</span></div>
+        <div class="content">
+          <div class="crow" style="position:relative;overflow:hidden;background:#6CB89A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#001</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Bulbasaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#F28A4A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#004</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Charmander</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#6FB6D81A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#007</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Squirtle</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Menú cerrado: el globo 🌐 queda a la izquierda del ⟳</div>
+  </div>
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar" style="background:#E21C25;color:#FFFFFF;position:relative"><span style="position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#FFFFFF">Pokédex</span><span class="spacer"></span><span class="iconbtn" style="font-size:20px;color:#FFFFFF;background:rgba(255,255,255,.25)">🌐</span><span class="iconbtn" style="color:#FFFFFF">⟳</span></div>
+        <div class="content">
+          <div class="crow" style="position:relative;overflow:hidden;background:#6CB89A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#001</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Bulbasaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#F28A4A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#004</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Charmander</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#6FB6D81A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#007</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Squirtle</div></div></div>
+          <div style="position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:2"></div>
+          <div style="position:absolute;top:60px;right:56px;width:190px;background:#FFFFFF;color:#1A1A1A;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:8px 0;z-index:3;font-size:15px">
+            <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:var(--primary-container);color:var(--on-primary-container);font-weight:500"><span>Español</span><span>✓</span></div>
+            <div style="padding:12px 16px">English</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Menú abierto: «Español ✓» y «English»</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Botón segmentado «ES | EN» en la barra</h3>
+<p>Un solo toque y se ve el idioma actual. Ocupa más lugar en la barra y, en un teléfono chico, compite con el ⟳.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar" style="background:#E21C25;color:#FFFFFF;position:relative"><span style="position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#FFFFFF">Pokédex</span><span class="spacer"></span><span style="display:inline-flex;border:1px solid rgba(255,255,255,.7);border-radius:20px;overflow:hidden;font-size:13px"><span style="padding:6px 10px;background:#FFFFFF;color:#E21C25;font-weight:500">ES</span><span style="padding:6px 10px;color:#FFFFFF">EN</span></span><span class="iconbtn" style="color:#FFFFFF">⟳</span></div>
+        <div class="content">
+          <div class="crow" style="position:relative;overflow:hidden;background:#6CB89A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#001</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Bulbasaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#F28A4A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#004</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Charmander</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#6FB6D81A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#007</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Squirtle</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Segmentado ES | EN en la barra</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>C) Sin selector: sigue el idioma del sistema</h3>
+<p>Lo más simple: la app toma el idioma del teléfono y no hay nada que mostrar. La persona no puede cambiarlo sin cambiar el sistema.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar" style="background:#E21C25;color:#FFFFFF;position:relative"><span style="position:absolute;left:0;right:0;text-align:center;pointer-events:none;color:#FFFFFF">Pokédex</span><span class="spacer"></span><span class="iconbtn" style="color:#FFFFFF">⟳</span></div>
+        <div class="content">
+          <div class="crow" style="position:relative;overflow:hidden;background:#6CB89A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#001</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Bulbasaur</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#F28A4A1A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#004</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Charmander</div></div></div>
+          <div class="crow" style="position:relative;overflow:hidden;background:#6FB6D81A"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:44px;font-weight:700;color:#000;opacity:.1">#007</span><div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div style="width:72px;height:72px;border-radius:50%;background:#FFFFFF;border:2px solid #E21C25;display:grid;place-items:center"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle" style="width:60px;height:60px;background:none;border-radius:0"></div><div class="name" style="font-size:13px">Squirtle</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="cap">Sin selector en la barra</div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="q"><h2>Pregunta 2: ¿Cómo se ve en inglés?</h2>
+<p class="note">Detalle de Charizard. A la izquierda, en inglés; al lado, el mismo detalle en español para comparar.</p>
+
+<div class="opt"><h3>Detalle en inglés y en español</h3>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar">←<span class="spacer"></span></div>
+        <div class="content">
+          <div class="hero" style="background:#F08030;color:#FFFFFF;padding:0 16px 20px">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard" style="width:200px;height:200px;background:none;border-radius:0;image-rendering:auto">
+            <div class="num" style="color:#FFFFFF;opacity:.9">#006</div>
+            <div class="name" style="color:#FFFFFF">Charizard</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;margin:12px 0">
+            <span class="chip" style="background:#E62829;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Fire</span>
+            <span class="chip" style="background:#81B9EF;color:#1A1A1A;border:none;border-radius:999px;font-weight:500">Flying</span>
+          </div>
+          <div class="section" style="display:flex;gap:24px;font-size:15px;padding-top:0">
+            <span><strong style="font-weight:500">Height</strong> 1.7 m</span>
+            <span><strong style="font-weight:500">Weight</strong> 90.5 kg</span>
+          </div>
+          <div class="section"><h4>Base stats</h4>
+            <div class="stat"><span>HP</span><span class="val">78</span><div class="bar"><span style="width:52%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Attack</span><span class="val">84</span><div class="bar"><span style="width:56%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Defense</span><span class="val">78</span><div class="bar"><span style="width:52%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Sp. Atk</span><span class="val">109</span><div class="bar"><span style="width:73%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Sp. Def</span><span class="val">85</span><div class="bar"><span style="width:57%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Speed</span><span class="val">100</span><div class="bar"><span style="width:67%;background:#F08030"></span></div></div>
+          </div>
+        </div>
+        <div class="banner b-neutral">Offline, data downloaded 2 hours ago</div>
+      </div>
+    </div>
+    <div class="cap">Inglés (EN)</div>
+  </div>
+  <div>
+    <div class="frame phone" style="--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="screen">
+        <div class="appbar">←<span class="spacer"></span></div>
+        <div class="content">
+          <div class="hero" style="background:#F08030;color:#FFFFFF;padding:0 16px 20px">
+            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/6.png" alt="Charizard" style="width:200px;height:200px;background:none;border-radius:0;image-rendering:auto">
+            <div class="num" style="color:#FFFFFF;opacity:.9">#006</div>
+            <div class="name" style="color:#FFFFFF">Charizard</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;margin:12px 0">
+            <span class="chip" style="background:#E62829;color:#FFFFFF;border:none;border-radius:999px;font-weight:500">Fuego</span>
+            <span class="chip" style="background:#81B9EF;color:#1A1A1A;border:none;border-radius:999px;font-weight:500">Volador</span>
+          </div>
+          <div class="section" style="display:flex;gap:24px;font-size:15px;padding-top:0">
+            <span><strong style="font-weight:500">Altura</strong> 1,7 m</span>
+            <span><strong style="font-weight:500">Peso</strong> 90,5 kg</span>
+          </div>
+          <div class="section"><h4>Estadísticas base</h4>
+            <div class="stat"><span>PS</span><span class="val">78</span><div class="bar"><span style="width:52%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Ataque</span><span class="val">84</span><div class="bar"><span style="width:56%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Defensa</span><span class="val">78</span><div class="bar"><span style="width:52%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Ataque Esp.</span><span class="val">109</span><div class="bar"><span style="width:73%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Defensa Esp.</span><span class="val">85</span><div class="bar"><span style="width:57%;background:#F08030"></span></div></div>
+            <div class="stat"><span>Velocidad</span><span class="val">100</span><div class="bar"><span style="width:67%;background:#F08030"></span></div></div>
+          </div>
+        </div>
+        <div class="banner b-neutral">Sin conexión, datos descargados hace 2 horas</div>
+      </div>
+    </div>
+    <div class="cap">Español (ES), para comparar</div>
+  </div>
+</div>
+</div>
+</section>
+
+<p class="note">«Cómo responder: por ejemplo "Idioma A"».</p>
+</div><script src="mockup.js"></script></body></html>

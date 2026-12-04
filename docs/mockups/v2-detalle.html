@@ -1,0 +1,141 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V2 · Detalle</title><link rel="stylesheet" href="mockup.css"></head>
+<body><div class="doc">
+
+<a href="index.html">← Volver al índice</a>
+<h1>V2 · ¿Cómo se organiza el detalle?</h1>
+<p class="lead">El contenido lo fija la spec (FR-010): imagen grande, número, nombre, tipos, altura, peso, las 6 estadísticas base con barra y las habilidades (marcando la oculta). Desde 840 px y con el teléfono en horizontal, la imagen va al costado de los datos (FR-021).</p>
+
+<section class="q">
+<h2>¿Cómo se distribuyen la cabecera y las secciones del detalle?</h2>
+
+<div class="opt">
+<h3>A) Cabecera teñida <span class="rec">Recomendada</span></h3>
+<p>Cabecera teñida con el color del tema, con la imagen, el número, el nombre y los tipos. Abajo, las secciones Datos, Estadísticas base y Habilidades.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="hero"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+<div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div>
+<div class="section"><h4>Habilidades</h4><span class="chip">Static</span> <span class="chip hidden-ab">Lightning Rod · oculta</span></div>
+</div>
+</div></div>
+<div class="cap">Teléfono vertical</div>
+</div>
+
+<div>
+<div class="frame phone-land"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span><span class="spacer"></span></div>
+<div class="content">
+<div class="two">
+<div class="left tint"><img style="width:170px;height:170px" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="right"><div class="measure">
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+<div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div>
+<div class="section"><h4>Habilidades</h4><span class="chip">Static</span> <span class="chip hidden-ab">Lightning Rod · oculta</span></div>
+</div></div>
+</div>
+</div></div>
+</div>
+<div class="cap">Teléfono horizontal: imagen al costado</div>
+</div>
+
+<div>
+<div class="frame desktop"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span>Pikachu<span class="spacer"></span><span class="iconbtn label">↻ Refrescar</span></div>
+<div class="content">
+<div class="two">
+<div class="left tint"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="right"><div class="measure">
+<div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div>
+<div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div>
+<div class="section"><h4>Habilidades</h4><span class="chip">Static</span> <span class="chip hidden-ab">Lightning Rod · oculta</span></div>
+</div></div>
+</div>
+</div></div>
+</div>
+<div class="cap">Escritorio (840 px o más): dos columnas, texto a unos 70 caracteres por línea</div>
+</div>
+
+</div>
+</div>
+
+<div class="opt">
+<h3>B) Sin cabecera teñida</h3>
+<p>Sin cabecera teñida: la imagen va sobre la superficie y cada sección en una tarjeta con borde.</p>
+<div class="frames">
+
+<div>
+<div class="frame phone"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span>Pikachu<span class="spacer"></span></div>
+<div class="content">
+<div class="plain-head"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="ocard"><div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div></div>
+<div class="ocard"><div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div></div>
+<div class="ocard"><div class="section"><h4>Habilidades</h4><span class="chip">Static</span> <span class="chip hidden-ab">Lightning Rod · oculta</span></div></div>
+</div>
+</div></div>
+<div class="cap">Teléfono vertical</div>
+</div>
+
+<div>
+<div class="frame desktop"><div class="screen">
+<div class="appbar"><span class="iconbtn">←</span>Pikachu<span class="spacer"></span><span class="iconbtn label">↻ Refrescar</span></div>
+<div class="content">
+<div class="two">
+<div class="left"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png"><div class="num">#025</div><div class="name">Pikachu</div><span class="chip">Eléctrico</span></div>
+<div class="right">
+<div class="ocard"><div class="section"><h4>Datos</h4><div class="facts"><div class="fact"><div class="v">0,4 m</div><div class="l">Altura</div></div><div class="fact"><div class="v">6,0 kg</div><div class="l">Peso</div></div></div></div></div>
+<div class="ocard"><div class="section"><h4>Estadísticas base</h4>
+<div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:14%"></span></div></div>
+<div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:22%"></span></div></div>
+<div class="stat"><span>Defensa</span><span class="val">40</span><div class="bar"><span style="width:16%"></span></div></div>
+<div class="stat"><span>Ataque Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Defensa Especial</span><span class="val">50</span><div class="bar"><span style="width:20%"></span></div></div>
+<div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:35%"></span></div></div>
+</div></div>
+<div class="ocard"><div class="section"><h4>Habilidades</h4><span class="chip">Static</span> <span class="chip hidden-ab">Lightning Rod · oculta</span></div></div>
+</div>
+</div>
+</div></div>
+</div>
+<div class="cap">Escritorio</div>
+</div>
+
+</div>
+</div>
+
+</section>
+
+</div><script src="mockup.js"></script></body></html>
