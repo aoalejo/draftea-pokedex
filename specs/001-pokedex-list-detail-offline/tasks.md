@@ -254,7 +254,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/presentation/list/pokemon_list_state.dart`, `pokemon_list_cubit.dart` y sus tests.
   - **Tamaño:** ~210 líneas · **Refs:** FR-003 a FR-007, data-model.md › Transiciones (D23) · **Commit:** `feat(list): add paginated list cubit`
 
-- [ ] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
+- [X] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
   - **Caso de uso:** imagen de tamaño fijo, con un reemplazo mientras carga y otro si falla (FR-008, D16).
   - **Éxito:**
     - `PokemonImage(url, size, semanticLabel)` usa `CachedNetworkImage` en mobile e `Image.network` en web (`kIsWeb`).
@@ -263,7 +263,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_image.dart` y su test.
   - **Tamaño:** ~80 líneas · **Refs:** D16, contracts/ui.md · **Commit:** `feat(ui): add sized pokemon image with placeholders`
 
-- [ ] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
+- [X] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
   - **Caso de uso:** cada Pokémon es una tarjeta elevada (V1 B), con el sprite en un círculo blanco de borde rojo y el número grande de fondo (FR-037, todavía sin color de acento).
   - **Éxito:**
     - `PokemonCard(summary, onTap, tint)`, donde `tint` es un `Color?` que por ahora queda en `null`.
