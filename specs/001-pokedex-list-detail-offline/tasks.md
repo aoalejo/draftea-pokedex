@@ -51,7 +51,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dependencias, lints, l10n, fuentes y hook de secretos. Es todo el PR-01.
 
-- [ ] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
+- [X] T001 Agregar las dependencias de la tabla de plan.md en `pubspec.yaml` (PR-01)
   - **Caso de uso:** el resto de las tareas necesita los paquetes fijados para Flutter 3.35.7.
   - **Éxito:**
     - `fvm flutter pub get` sin errores y con las versiones de [plan.md › Primary Dependencies](plan.md#technical-context).
