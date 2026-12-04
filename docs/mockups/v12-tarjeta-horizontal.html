@@ -1,0 +1,213 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V12 · Tarjeta horizontal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Solo para este mockup. Claro por defecto; .dk fija el modo oscuro en el mismo marco. */
+  .frame { --ring: rgba(0, 0, 0, .10); --name: #1C1B1F; }
+  .frame.dk { --surface: #1E1E1E; --on-surface: #E6E1E5; --ring: rgba(255, 255, 255, .50); --name: #E6E1E5; }
+
+  /* Color de tipo tomado del sprite, mezclado al 10 % con la superficie (claro y oscuro). */
+  .t-bulba { --tint: #EFF7EB; }
+  .t-char { --tint: #FBF0E8; }
+  .t-squi { --tint: #EDF1FB; }
+  .t-pika { --tint: #FCF8E8; }
+  .dk .t-bulba { --tint: #272F23; }
+  .dk .t-char { --tint: #332820; }
+  .dk .t-squi { --tint: #252933; }
+  .dk .t-pika { --tint: #343020; }
+
+  .bar-red { height: 56px; flex: none; display: flex; align-items: center; padding: 0 16px; background: #E21C25; color: #FFFFFF; font-family: Rubik, sans-serif; font-weight: 700; font-size: 20px; }
+  .list { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px 16px; }
+  .grid-ab { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px; }
+  .grid-c { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 16px; }
+
+  /* Círculo del sprite: 88 px, borde de 3 px. El fondo queda dentro del borde (padding-box)
+     para que el borde se vea con el mismo color que el número. */
+  .circ { box-sizing: border-box; width: 88px; height: 88px; flex: none; border: 3px solid var(--ring); border-radius: 50%; background: #FFFFFF; background-clip: padding-box; display: grid; place-items: center; }
+  .circ img { width: 76px; height: 76px; display: block; image-rendering: pixelated; }
+
+  /* Tarjeta compartida: tinte, elevación 2 y esquinas. */
+  .hc, .vc { position: relative; overflow: hidden; background: var(--tint); box-shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 1px 3px 1px rgba(0, 0, 0, .15); }
+
+  /* Tarjeta horizontal: mitad izquierda en cápsula (radio = alto / 2), derecha con 12 px. */
+  .hc { --h: 120px; height: var(--h); border-radius: calc(var(--h) / 2) 12px 12px calc(var(--h) / 2); }
+  .h150 .hc { --h: 150px; }
+  .hc .circ { position: absolute; top: 50%; margin-top: -44px; left: calc(var(--h) / 2 - 44px); }
+  .hc .txt { position: absolute; top: 0; bottom: 0; left: calc(var(--h) / 2 + 56px); right: 16px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; text-align: right; }
+  .hc .num { font-family: Rubik, sans-serif; font-size: 64px; font-weight: 700; line-height: .9; color: var(--ring); white-space: nowrap; }
+  .hc .nm { font-family: Rubik, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--name); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Tarjeta vertical actual: 200 x 150 en la grilla, 358 x 150 en el teléfono. */
+  .vc { height: 150px; border-radius: 12px; padding-top: 12px; text-align: center; font-family: Rubik, sans-serif; }
+  .vc .circ { margin: 0 auto; }
+  .vc .nm { margin-top: 8px; padding: 0 12px; font-size: 14px; font-weight: 700; color: var(--name); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vc .num { position: absolute; right: 8px; top: -6px; font-size: 64px; font-weight: 700; line-height: 1; color: var(--ring); }
+
+  .cap-note { max-width: 1044px; }
+</style></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V12 · Tarjeta horizontal</h1>
+<p class="lead">La tarjeta del listado pasa a horizontal: a la izquierda, un círculo con el sprite dentro de una cápsula (la mitad izquierda es un semicírculo del alto de la tarjeta); a la derecha, el número y el nombre alineados a la derecha. Se comparan tres variantes contra la tarjeta actual. Colores aproximados; sin Poké Ball ni logo.</p>
+
+<section class="q"><h2>¿Cómo se ve la tarjeta del listado?</h2>
+<p class="note">Cada opción muestra los tres Pokémon de ejemplo (Bulbasaur #001, Charmander #004 y Squirtle #007) en modo claro y oscuro, lado a lado.</p>
+
+<div class="opt"><h3>Actual (referencia)</h3>
+<p>La tarjeta de hoy: 358 × 150 px en el teléfono, con el sprite en un círculo arriba y el nombre centrado debajo. Se muestra solo para comparar; no es una propuesta.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="vc t-bulba"><span class="num">#001</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="nm">Bulbasaur</div></div>
+        <div class="vc t-char"><span class="num">#004</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="nm">Charmander</div></div>
+        <div class="vc t-squi"><span class="num">#007</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="nm">Squirtle</div></div>
+      </div>
+    </div>
+    <div class="cap">Claro · 358 × 150 px</div>
+  </div>
+  <div>
+    <div class="frame dk" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="vc t-bulba"><span class="num">#001</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="nm">Bulbasaur</div></div>
+        <div class="vc t-char"><span class="num">#004</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="nm">Charmander</div></div>
+        <div class="vc t-squi"><span class="num">#007</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="nm">Squirtle</div></div>
+      </div>
+    </div>
+    <div class="cap">Oscuro · 358 × 150 px</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>A) Horizontal en todos lados, 120 px de alto</h3>
+<p>En el teléfono, tarjetas de 358 × 120 px. En tablet y escritorio, la grilla usa la misma tarjeta horizontal, de hasta 340 px de ancho en vez de 200: entran menos columnas (3 en lugar de 5 a 1024 px) y cada tarjeta se lee como una fila. La sexta tarjeta tiene el nombre largo «Fletchinder» (#662), para probar que un nombre largo entra o se corta con puntos suspensivos.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Claro · teléfono, 358 × 120 px</div>
+  </div>
+  <div>
+    <div class="frame dk" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Oscuro · teléfono, 358 × 120 px</div>
+  </div>
+  <div>
+    <div class="frame" style="width:1044px;zoom:.6">
+      <div class="bar-red">Pokédex</div>
+      <div class="grid-ab">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+        <div class="hc t-pika"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"></div><div class="txt"><span class="num">#025</span><span class="nm">Pikachu</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="txt"><span class="num">#005</span><span class="nm">Charmeleon</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png" alt="Fletchinder"></div><div class="txt"><span class="num">#662</span><span class="nm">Fletchinder</span></div></div>
+      </div>
+    </div>
+    <div class="cap cap-note">Grilla de tablet y escritorio: 1024 px, a 60 %. Tarjetas de hasta 340 px, 3 columnas. La sexta usa el nombre largo «Fletchinder» (#662).</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Horizontal en todos lados, 150 px de alto</h3>
+<p>Igual que A, pero con tarjetas de 150 px de alto, la misma altura que la tarjeta de hoy. Se mantiene la distancia de scroll y el comportamiento al girar el teléfono; a cambio, las tarjetas se ven más pesadas y ocupan más lugar.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list h150">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Claro · teléfono, 358 × 150 px</div>
+  </div>
+  <div>
+    <div class="frame dk" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list h150">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Oscuro · teléfono, 358 × 150 px</div>
+  </div>
+  <div>
+    <div class="frame" style="width:1044px;zoom:.6">
+      <div class="bar-red">Pokédex</div>
+      <div class="grid-ab h150">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+        <div class="hc t-pika"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"></div><div class="txt"><span class="num">#025</span><span class="nm">Pikachu</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="txt"><span class="num">#005</span><span class="nm">Charmeleon</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png" alt="Fletchinder"></div><div class="txt"><span class="num">#662</span><span class="nm">Fletchinder</span></div></div>
+      </div>
+    </div>
+    <div class="cap cap-note">Grilla de tablet y escritorio: 1024 px, a 60 %. Tarjetas de hasta 340 px de ancho y 150 px de alto.</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>C) Horizontal solo en teléfono</h3>
+<p>El teléfono usa la tarjeta horizontal de 358 × 120 px, y la grilla de tablet y escritorio sigue con la tarjeta vertical actual de 200 × 150 px. Es el cambio más chico en la grilla, pero hay dos diseños de tarjeta que mantener.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Claro · teléfono, 358 × 120 px</div>
+  </div>
+  <div>
+    <div class="frame dk" style="width:410px">
+      <div class="bar-red">Pokédex</div>
+      <div class="list">
+        <div class="hc t-bulba"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="txt"><span class="num">#001</span><span class="nm">Bulbasaur</span></div></div>
+        <div class="hc t-char"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="txt"><span class="num">#004</span><span class="nm">Charmander</span></div></div>
+        <div class="hc t-squi"><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="txt"><span class="num">#007</span><span class="nm">Squirtle</span></div></div>
+      </div>
+    </div>
+    <div class="cap">Oscuro · teléfono, 358 × 120 px</div>
+  </div>
+  <div>
+    <div class="frame" style="width:1044px;zoom:.6">
+      <div class="bar-red">Pokédex</div>
+      <div class="grid-c">
+        <div class="vc t-bulba"><span class="num">#001</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"></div><div class="nm">Bulbasaur</div></div>
+        <div class="vc t-char"><span class="num">#004</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png" alt="Charmander"></div><div class="nm">Charmander</div></div>
+        <div class="vc t-squi"><span class="num">#007</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png" alt="Squirtle"></div><div class="nm">Squirtle</div></div>
+        <div class="vc t-pika"><span class="num">#025</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"></div><div class="nm">Pikachu</div></div>
+        <div class="vc t-char"><span class="num">#005</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png" alt="Charmeleon"></div><div class="nm">Charmeleon</div></div>
+        <div class="vc t-char"><span class="num">#662</span><div class="circ"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png" alt="Fletchinder"></div><div class="nm">Fletchinder</div></div>
+      </div>
+    </div>
+    <div class="cap cap-note">Grilla de tablet y escritorio: 1024 px, a 60 %. Tarjeta vertical actual de hasta 200 × 150 px, 5 columnas.</div>
+  </div>
+</div>
+</div>
+
+<p class="note">Cómo responder: por ejemplo «V12 A», «V12 C», o comentando lo que cambiarías.</p>
+</section>
+</div><script src="mockup.js"></script></body></html>

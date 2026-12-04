@@ -1,0 +1,111 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V11 · Tipografía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Solo para este mockup: --fb = texto de cuerpo, --ft = títulos y números. */
+  .fx-a { --fb: Roboto, system-ui, sans-serif; --ft: Roboto, system-ui, sans-serif; }
+  .fx-b { --fb: Roboto, system-ui, sans-serif; --ft: Rubik, sans-serif; }
+  .fx-c { --fb: Nunito, sans-serif; --ft: Nunito, sans-serif; }
+  .frame { font-family: var(--fb); }
+  .tt { font-family: var(--ft); }
+  .appbar.red { background: #E21C25; color: #FFFFFF; justify-content: center; padding: 0 16px; }
+  .card-tile { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 12px; padding: 16px 12px; border-radius: 16px; background: #FDF5D0; box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
+  .card-tile img { width: 72px; height: 72px; flex: none; border-radius: 50%; background: #FFFFFF; border: 2px solid #E21C25; box-sizing: border-box; padding: 4px; image-rendering: pixelated; }
+  .card-tile .big-num { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 56px; font-weight: 700; color: rgba(0, 0, 0, .10); line-height: 1; pointer-events: none; }
+  .card-tile .name { font-size: 18px; font-weight: 500; color: #1A1A1A; }
+  .hdr { background: #F8D030; color: #1A1A1A; padding: 16px 16px 20px; text-align: center; position: relative; }
+  .hdr .big-id { position: absolute; right: 16px; top: 14px; font-size: 16px; font-weight: 500; color: #1A1A1A; opacity: .75; }
+  .hdr img { width: 150px; height: 150px; image-rendering: pixelated; }
+  .hdr .title { font-size: 34px; font-weight: 700; margin: 0 0 8px; line-height: 1.1; }
+  .pill { display: inline-block; background: #FAC000; color: #000000; border-radius: 999px; padding: 4px 14px; font-size: 14px; font-weight: 500; }
+  .hstats { padding: 14px 16px 16px; background: #FCFCFC; }
+  .hstats .stat { grid-template-columns: 96px 36px 1fr; }
+  .hstats .bar { background: #E6E6E6; }
+  .hstats .bar span { background: #FAC000; }
+  .hstats .stat span:first-child { color: #1A1A1A; }
+  .hstats .val { font-weight: 700; }
+</style></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V11 · Tipografía</h1>
+<p class="lead">Hoy la app usa <strong>Roboto embebida</strong>, sin descargas al iniciar, para que funcione sin red y con una CSP estricta. Cualquier fuente nueva también se embebería en la app (archivo TTF con licencia OFL), lo que suma unos 100 a 200 KB por peso a la descarga web. En este mockup las fuentes vienen de Google solo para que puedas ver cómo se verían.</p>
+
+<section class="q"><h2>¿Qué tipografía usamos?</h2>
+<p class="note">Cada opción muestra dos marcos: una tarjeta del listado (Pikachu) y la cabecera del detalle.</p>
+
+<div class="opt fx-a"><h3>A) Roboto (lo de hoy) <span class="rec">Recomendada</span></h3>
+<p>Sin riesgo ni costo: ya está embebida y no suma peso. Queda en Pendientes la posibilidad de cambiarla más adelante.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="appbar red"><span class="tt">Pokédex</span></div>
+      <div class="card-tile"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><div class="name">Pikachu</div><span class="big-num">#025</span></div>
+    </div>
+    <div class="cap">Tarjeta del listado</div>
+  </div>
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="hdr"><span class="big-id">#025</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><h4 class="title">Pikachu</h4><span class="pill">Eléctrico</span></div>
+      <div class="hstats">
+        <div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:22%"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:34%"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:56%"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Cabecera del detalle</div>
+  </div>
+</div>
+</div>
+
+<div class="opt fx-b"><h3>B) Rubik en títulos y números, Roboto en el resto</h3>
+<p>Más carácter en el nombre y los números grandes, con el texto de lectura igual que hoy. Rubik suma su propio peso a la descarga.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="appbar red"><span class="tt">Pokédex</span></div>
+      <div class="card-tile"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><div class="name tt">Pikachu</div><span class="big-num tt">#025</span></div>
+    </div>
+    <div class="cap">Tarjeta del listado</div>
+  </div>
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="hdr"><span class="big-id tt">#025</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><h4 class="title tt">Pikachu</h4><span class="pill">Eléctrico</span></div>
+      <div class="hstats">
+        <div class="stat"><span>PS</span><span class="val tt">35</span><div class="bar"><span style="width:22%"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val tt">55</span><div class="bar"><span style="width:34%"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val tt">90</span><div class="bar"><span style="width:56%"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Cabecera del detalle</div>
+  </div>
+</div>
+</div>
+
+<div class="opt fx-c"><h3>C) Nunito en todo</h3>
+<p>Redondeada y amigable, con un tono más juvenil. Cambia la lectura de todo el texto, no solo los títulos.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="appbar red"><span class="tt">Pokédex</span></div>
+      <div class="card-tile"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><div class="name">Pikachu</div><span class="big-num">#025</span></div>
+    </div>
+    <div class="cap">Tarjeta del listado</div>
+  </div>
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC;--on-surface:#1A1A1A;--on-surface-variant:#4D4D4D">
+      <div class="hdr"><span class="big-id">#025</span><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="Pikachu"><h4 class="title">Pikachu</h4><span class="pill">Eléctrico</span></div>
+      <div class="hstats">
+        <div class="stat"><span>PS</span><span class="val">35</span><div class="bar"><span style="width:22%"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val">55</span><div class="bar"><span style="width:34%"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val">90</span><div class="bar"><span style="width:56%"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Cabecera del detalle</div>
+  </div>
+</div>
+</div>
+
+<p class="note">Cómo responder: por ejemplo «Tipografía A».</p>
+</section>
+</div><script src="mockup.js"></script></body></html>

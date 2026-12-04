@@ -12,6 +12,7 @@
   "goToList": "Ir al listado",
 
   "endOfList": "Llegaste al final de la Pokédex",
+  "loadingMore": "Cargando más Pokémon",
   "loadMoreFailed": "No se pudieron cargar más Pokémon",
   "loadMoreOffline": "Sin conexión: no se pueden cargar más",
   "emptyTitle": "No hay Pokémon para mostrar",
@@ -108,5 +109,9 @@
   "typeDragon": "Dragón",
   "typeDark": "Siniestro",
   "typeFairy": "Hada",
-  "typeUnknown": "Desconocido"
+  "typeUnknown": "Desconocido",
+
+  "languageMenuTooltip": "Idioma",
+  "languageSpanish": "Español",
+  "languageEnglish": "English"
 }

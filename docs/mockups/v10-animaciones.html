@@ -1,0 +1,153 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V10 · Animaciones</title><link rel="stylesheet" href="mockup.css">
+<style>
+/* Animaciones propias de este mockup. Con reducir movimiento, todo queda estático. */
+.m-bar span { transform-origin: left center; animation: m-fill 3s infinite; animation-delay: var(--d, 0ms); }
+@keyframes m-fill {
+  0% { transform: scaleX(0); animation-timing-function: ease-out; }
+  20% { transform: scaleX(1); }
+  100% { transform: scaleX(1); }
+}
+.m-ring { animation: m-spin 1.2s linear infinite; }
+@keyframes m-spin { to { transform: rotate(360deg); } }
+.m-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; color: #FFFFFF; font-size: 13px; font-weight: 500; animation: m-hop 1.2s ease-in-out infinite; }
+@keyframes m-hop {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-10px); }
+}
+.m-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.m-arrow { align-self: center; font-size: 40px; font-weight: 700; color: #E21C25; line-height: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .m-bar span, .m-ring, .m-pill { animation: none; }
+}
+</style></head>
+<body><div class="doc">
+<a href="index.html">← Volver al índice</a>
+<h1>V10 · Animaciones</h1>
+<p class="lead">Hoy no hay animaciones especiales. La carga se muestra con skeletons que pulsan suavemente (D27) y una barra fina al pie mientras se carga más. Todo tiene que respetar «reducir movimiento». Este mockup propone qué animaciones sumar y qué indicador de carga usar. Colores aproximados; no se usan la Poké Ball, el logo ni ninguna marca registrada.</p>
+
+<section class="q"><h2>¿Qué animaciones sumamos?</h2>
+
+<div class="opt"><h3>A) Hero del listado al detalle, más barras animadas <span class="rec">Recomendada</span></h3>
+<p>Al tocar una tarjeta, el sprite chico del listado «viaja» hasta el detalle y crece hasta el artwork grande de la cabecera. Las barras de estadísticas se llenan desde 0 al entrar al detalle, en 600 ms con ease-out y con un pequeño desfase entre barras. En el mockup la animación de las barras se repite cada 3 s para que se vea.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="appbar" style="background:#E21C25;color:#FFFFFF">Pokédex<span class="spacer"></span></div>
+      <div style="padding:8px 0">
+        <div class="crow" style="background:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"><div><div class="num">#001</div><div class="name">Bulbasaur</div></div></div>
+        <div class="crow" style="background:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png" alt="Ivysaur"><div><div class="num">#002</div><div class="name">Ivysaur</div></div></div>
+      </div>
+    </div>
+    <div class="cap">Listado: el sprite chico en el círculo de la tarjeta</div>
+  </div>
+  <div class="m-arrow">→</div>
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="appbar" style="background:#E21C25;color:#FFFFFF">←<span class="spacer"></span></div>
+      <div class="hero" style="background:#78C850;color:#1A1A1A">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur">
+        <div class="name">Bulbasaur</div>
+        <div class="num">#001</div>
+      </div>
+      <div class="section"><h4>Estadísticas base</h4>
+        <div class="stat"><span>PS</span><span class="val">45</span><div class="bar m-bar"><span style="width:18%;background:#3FA129;--d:0ms"></span></div></div>
+        <div class="stat"><span>Ataque</span><span class="val">49</span><div class="bar m-bar"><span style="width:20%;background:#3FA129;--d:80ms"></span></div></div>
+        <div class="stat"><span>Defensa</span><span class="val">49</span><div class="bar m-bar"><span style="width:20%;background:#3FA129;--d:160ms"></span></div></div>
+        <div class="stat"><span>Ataque Especial</span><span class="val">65</span><div class="bar m-bar"><span style="width:26%;background:#3FA129;--d:240ms"></span></div></div>
+        <div class="stat"><span>Defensa Especial</span><span class="val">65</span><div class="bar m-bar"><span style="width:26%;background:#3FA129;--d:320ms"></span></div></div>
+        <div class="stat"><span>Velocidad</span><span class="val">45</span><div class="bar m-bar"><span style="width:18%;background:#3FA129;--d:400ms"></span></div></div>
+      </div>
+    </div>
+    <div class="cap">Detalle: el artwork grande en la cabecera, y las barras se llenan</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Solo el Hero</h3>
+<p>Solo el viaje del sprite al artwork, sin animar las barras. Lo mínimo para dar continuidad entre el listado y el detalle. Las barras aparecen ya llenas.</p>
+<div class="frames">
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="appbar" style="background:#E21C25;color:#FFFFFF">Pokédex<span class="spacer"></span></div>
+      <div style="padding:8px 0">
+        <div class="crow" style="background:#FFFFFF"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur"><div><div class="num">#001</div><div class="name">Bulbasaur</div></div></div>
+      </div>
+    </div>
+    <div class="cap">Listado</div>
+  </div>
+  <div class="m-arrow">→</div>
+  <div>
+    <div class="frame phone" style="height:auto;padding-bottom:16px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="appbar" style="background:#E21C25;color:#FFFFFF">←<span class="spacer"></span></div>
+      <div class="hero" style="background:#78C850;color:#1A1A1A">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbasaur">
+        <div class="name">Bulbasaur</div>
+        <div class="num">#001</div>
+      </div>
+    </div>
+    <div class="cap">Detalle, con el artwork en la cabecera</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>C) Sin animaciones</h3>
+<p>Ninguna animación nueva: el sprite aparece en el detalle sin transición y las barras se muestran llenas. Esta opción va a «Pendientes» del README.</p>
+</div>
+
+</section>
+
+<section class="q"><h2>¿Indicador de carga temático?</h2>
+<p class="note">Reemplaza la barra fina al pie y el spinner del refresco. Cada opción se muestra animada en un marco de 390 × 200.</p>
+
+<div class="opt"><h3>A) Lo de hoy (skeletons y barra fina) <span class="rec">Recomendada</span></h3>
+<p>No cambia nada: skeletons que pulsan y una barra fina al pie mientras se carga más. Es lo que ya está especificado.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:390px;height:200px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div style="position:absolute;top:16px;left:16px;right:16px;display:flex;flex-direction:column;gap:12px">
+        <div class="sk" style="height:56px"></div>
+        <div class="sk" style="height:56px"></div>
+        <div class="sk" style="height:56px"></div>
+      </div>
+      <div class="linear"></div>
+    </div>
+    <div class="cap">Indicador A: skeletons y barra fina</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>B) Anillo con los 18 colores de tipo, girando</h3>
+<p>Un anillo de 40 px con los 18 colores de tipo de WikiDex, en un <code>conic-gradient</code> que gira. Es el mismo lenguaje de color que los chips del detalle.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:390px;height:200px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="m-center" style="flex-direction:column;gap:12px">
+        <div class="m-ring" style="width:40px;height:40px;border-radius:50%;background:conic-gradient(#9FA19F 0deg 20deg,#E62829 20deg 40deg,#2980EF 40deg 60deg,#FAC000 60deg 80deg,#3FA129 80deg 100deg,#3FD8FF 100deg 120deg,#FF8000 120deg 140deg,#9141CB 140deg 160deg,#915121 160deg 180deg,#81B9EF 180deg 200deg,#EF4179 200deg 220deg,#91A119 220deg 240deg,#AFA981 240deg 260deg,#704170 260deg 280deg,#5060E1 280deg 300deg,#50413F 300deg 320deg,#60A1B8 320deg 340deg,#EF70EF 340deg 360deg);-webkit-mask:radial-gradient(circle closest-side, transparent 13px, #000 13px);mask:radial-gradient(circle closest-side, transparent 13px, #000 13px)"></div>
+        <div style="font-size:14px;color:var(--on-surface-variant)">Cargando más Pokémon…</div>
+      </div>
+    </div>
+    <div class="cap">Indicador B: anillo de tipos</div>
+  </div>
+</div>
+</div>
+
+<div class="opt"><h3>C) Tres píldoras de tipo que rebotan en secuencia</h3>
+<p>Tres píldoras de Fuego, Agua y Planta saltan una tras otra, como los tres puntos de «escribiendo…». Muy legible y sin texto extra.</p>
+<div class="frames">
+  <div>
+    <div class="frame" style="width:390px;height:200px;--surface:#FCFCFC; --surface-container-low:#FFFFFF; --on-surface:#1A1A1A; --on-surface-variant:#4D4D4D">
+      <div class="m-center">
+        <span class="m-pill" style="background:#E62829;animation-delay:0s">Fuego</span>
+        <span class="m-pill" style="background:#2980EF;animation-delay:.2s">Agua</span>
+        <span class="m-pill" style="background:#3FA129;animation-delay:.4s">Planta</span>
+      </div>
+    </div>
+    <div class="cap">Indicador C: píldoras que rebotan</div>
+  </div>
+</div>
+</div>
+
+</section>
+
+<p class="note">Cómo responder: por ejemplo «Animaciones A, indicador A».</p>
+</div><script src="mockup.js"></script></body></html>

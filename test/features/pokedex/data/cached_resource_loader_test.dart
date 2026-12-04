@@ -122,6 +122,17 @@ void main() {
     },
   );
 
+  test('304 sin nada guardado: falla inesperada y no escribe nada', () async {
+    final emitted = await watch(
+      loaderWith(
+        fetch: (_, _) async => const RemoteNotModified(maxAgeSeconds: 86400),
+      ),
+    );
+
+    expect(emitted, [_failure(const UnexpectedFailure())]);
+    expect(store, isEmpty);
+  });
+
   test(
     'forceRefresh sobre algo vigente: entrega lo guardado y consulta',
     () async {
@@ -179,6 +190,19 @@ void main() {
       );
     },
   );
+
+  test('error inesperado con caché: sigue mostrando lo guardado', () async {
+    store['k'] = _entry(_expired);
+
+    expect(
+      await watch(loaderWith(fetch: (_, _) async => throw StateError('boom'))),
+      [
+        _cache('pikachu', _expired),
+        _failure(const UnexpectedFailure(), 'pikachu'),
+      ],
+    );
+    expect(store['k']?.fetchedAt, _expired);
+  });
 
   test(
     'caché dañada: se borra, se trata como ausente y se consulta sin ETag',

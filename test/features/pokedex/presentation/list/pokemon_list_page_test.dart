@@ -1,24 +1,30 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dart';
+import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_state.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
 import '../../../../helpers/connectivity_fakes.dart';
+import '../../../../helpers/locale_fakes.dart';
 
 /// Repositorio falso: cada `watchPage` abre un stream que el test controla.
 /// Así el test decide cuándo llega cada página, falla o se cierra.
@@ -95,7 +101,7 @@ Widget _host(PokemonRepository repository, {TextScaler? textScaler}) {
                   data: MediaQuery.of(context).copyWith(textScaler: textScaler),
                   child: child!,
                 ),
-          home: const PokemonListPage(),
+          home: withSpanishLocale(const PokemonListPage()),
         ),
       ),
     ),
@@ -316,7 +322,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   }
 
-  for (final (double width, int columns) in [(400, 1), (700, 4), (1600, 6)]) {
+  for (final (double width, int columns) in [(400, 1), (700, 2), (1600, 3)]) {
     testWidgets('a ${width.toInt()} px muestra $columns columna(s)', (
       tester,
     ) async {
@@ -417,6 +423,143 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(tester.getSize(find.byType(PokemonCard).first).height, 300);
+    expect(tester.getSize(find.byType(PokemonCard).first).height, 240);
   });
+
+  testWidgets(
+    'al rotar, el Pokémon que estaba arriba sigue visible (V14, US4)',
+    (tester) async {
+      useViewSize(tester, const Size(400, 800));
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0, count: 60));
+      await tester.pump();
+      await tester.pump();
+
+      final Finder scrollable = find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      );
+      await tester.scrollUntilVisible(
+        find.text(formatNumber(30)),
+        200,
+        scrollable: scrollable,
+      );
+      await tester.pump();
+
+      useViewSize(tester, const Size(800, 400));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+
+      final Rect card = tester.getRect(find.text(formatNumber(30)));
+      expect(card.top, lessThan(400));
+      expect(card.bottom, greaterThan(0));
+    },
+  );
+
+  testWidgets(
+    'Tab desde el inicio llega a la primera tarjeta, pasando por el globo y Refrescar (V15, FR-025, D39)',
+    (tester) async {
+      // Web y escritorio muestran el botón Refrescar en la barra (D5).
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        usePhoneSize(tester);
+        await tester.pumpWidget(_host(repository));
+
+        repository.page(0).add(_data(0));
+        await tester.pump();
+        await tester.pump();
+
+        // Globo de idioma, después Refrescar, después la primera tarjeta.
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), isNull);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), isNull);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), 1);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    },
+  );
+
+  testWidgets(
+    'Enter sobre una tarjeta enfocada abre su detalle (V15, FR-025)',
+    (tester) async {
+      usePhoneSize(tester);
+      PokemonSummary? opened;
+      await tester.pumpWidget(
+        _listViewHost(
+          items: _items(0, 5),
+          onOpen: (PokemonSummary summary) => opened = summary,
+        ),
+      );
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(_focusedCardId(), 1);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump();
+      expect(opened?.id, 1);
+    },
+  );
+
+  testWidgets('la tarjeta se expone en semántica como botón enfocable', (
+    tester,
+  ) async {
+    usePhoneSize(tester);
+    await tester.pumpWidget(_listViewHost(items: _items(0, 2), onOpen: (_) {}));
+    await tester.pump();
+
+    final SemanticsNode node = tester.getSemantics(
+      find.byType(PokemonCard).first,
+    );
+    expect(node.flagsCollection.isButton, isTrue);
+    expect(node.flagsCollection.isFocusable, isTrue);
+    expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
+  });
+}
+
+/// Número de la tarjeta que tiene el foco, o null si el foco no está en una tarjeta.
+int? _focusedCardId() {
+  final BuildContext? context = FocusManager.instance.primaryFocus?.context;
+  return context?.findAncestorWidgetOfExactType<PokemonCard>()?.summary.id;
+}
+
+/// Solo el listado (sin barra ni Cubit de página), para probar la tarjeta y su foco.
+Widget _listViewHost({
+  required List<PokemonSummary> items,
+  required ValueChanged<PokemonSummary> onOpen,
+}) {
+  return RepositoryProvider<PokemonColorCache>(
+    create: (_) => PokemonColorCache(resolver: (_) async => null),
+    child: MaterialApp(
+      theme: buildLightTheme(),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('es'),
+      home: Scaffold(
+        body: PokemonListView(
+          state: ListLoaded(
+            items: items,
+            hasMore: false,
+            loadMore: LoadMoreStatus.idle,
+            oldestFetchedAt: _fetchedAt,
+          ),
+          onItemVisible: (_) {},
+          onRetry: () {},
+          onRetryLoadMore: () {},
+          onOpen: onOpen,
+        ),
+      ),
+    ),
+  );
 }

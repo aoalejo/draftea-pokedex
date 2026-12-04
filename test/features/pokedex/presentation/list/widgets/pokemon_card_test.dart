@@ -145,7 +145,10 @@ void main() {
 
     final Card card = tester.widget<Card>(find.byType(Card));
     expect(card.elevation, 2);
-    expect(card.shape, isNull);
+    final RoundedRectangleBorder shape = card.shape! as RoundedRectangleBorder;
+    expect(shape.side, BorderSide.none);
+    final BorderRadius radius = shape.borderRadius as BorderRadius;
+    expect(radius.topLeft.x, greaterThan(radius.topRight.x));
     expect(
       tester.widget<InkWell>(find.byType(InkWell)).mouseCursor,
       SystemMouseCursors.click,
@@ -187,7 +190,11 @@ void main() {
       ),
     );
 
-    expect(tester.widget<Card>(find.byType(Card)).shape, isNull);
+    expect(
+      (tester.widget<Card>(find.byType(Card)).shape! as RoundedRectangleBorder)
+          .side,
+      BorderSide.none,
+    );
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
@@ -220,5 +227,98 @@ void main() {
     await tester.pump();
 
     expect(taps, 1);
+  });
+
+  testWidgets(
+    'la forma es un semicírculo a la izquierda y 12 px a la derecha',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          SizedBox(
+            width: 358,
+            height: 120,
+            child: PokemonCard(summary: pikachu, onTap: () {}),
+          ),
+          _colorsReturning(null),
+        ),
+      );
+
+      final RoundedRectangleBorder shape =
+          tester.widget<Card>(find.byType(Card)).shape!
+              as RoundedRectangleBorder;
+      final BorderRadius radius = shape.borderRadius as BorderRadius;
+      expect(radius.topLeft.x, 56);
+      expect(radius.topRight.x, 12);
+    },
+  );
+
+  testWidgets('el círculo es concéntrico con el semicírculo izquierdo', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 358,
+          height: 120,
+          child: PokemonCard(summary: pikachu, onTap: () {}),
+        ),
+        _colorsReturning(null),
+      ),
+    );
+
+    final Rect surface = tester.getRect(
+      find
+          .descendant(of: find.byType(Card), matching: find.byType(Material))
+          .first,
+    );
+    final Finder circleFinder = find.byWidgetPredicate(
+      (Widget w) =>
+          w is Container &&
+          w.decoration is BoxDecoration &&
+          (w.decoration! as BoxDecoration).shape == BoxShape.circle,
+    );
+    final Rect circle = tester.getRect(circleFinder);
+
+    expect(circle.center.dx, closeTo(surface.left + surface.height / 2, 0.5));
+    expect(circle.center.dy, closeTo(surface.center.dy, 0.5));
+
+    final RoundedRectangleBorder shape =
+        tester.widget<Card>(find.byType(Card)).shape! as RoundedRectangleBorder;
+    final BorderRadius radius = shape.borderRadius as BorderRadius;
+    expect(radius.topLeft.x, closeTo(surface.height / 2, 0.5));
+  });
+
+  testWidgets('un nombre largo se corta con puntos y no desborda', (
+    tester,
+  ) async {
+    const PokemonSummary fletchinder = PokemonSummary(
+      id: 662,
+      name: 'fletchinder',
+      spriteUrl:
+          'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png',
+    );
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 300,
+          height: 120,
+          child: PokemonCard(summary: fletchinder, onTap: () {}),
+        ),
+        _colorsReturning(null),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('el sprite lleva el Hero con el tag del Pokémon', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () {}),
+        _colorsReturning(null),
+      ),
+    );
+
+    expect(tester.widget<Hero>(find.byType(Hero)).tag, 'pokemon-image-25');
   });
 }

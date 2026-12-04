@@ -27,6 +27,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get endOfList => 'Llegaste al final de la Pokédex';
 
   @override
+  String get loadingMore => 'Cargando más Pokémon';
+
+  @override
   String get loadMoreFailed => 'No se pudieron cargar más Pokémon';
 
   @override
@@ -196,4 +199,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get typeUnknown => 'Desconocido';
+
+  @override
+  String get languageMenuTooltip => 'Idioma';
+
+  @override
+  String get languageSpanish => 'Español';
+
+  @override
+  String get languageEnglish => 'English';
 }

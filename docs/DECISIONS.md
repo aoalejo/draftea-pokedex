@@ -126,6 +126,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** `cached_network_image` en mobile (guarda en disco lo visto y lo muestra sin red) e `Image.network` en web (caché del navegador). En los dos, un reemplazo del mismo tamaño mientras carga y otro si falla. Queda documentado que en web, pasados 5 minutos sin red, una imagen puede mostrar el reemplazo.
 - **Descartado:** cachear las imágenes con un service worker propio en web (más trabajo y más riesgo).
 - **Origen:** ronda 2 de arquitectura (4/12).
+- **Ajuste (Alejo, 4/12, prueba en Android):** en mobile, el reemplazo de carga es transparente y el fundido dura 150 ms. Antes era un cuadrado gris con un fundido de 1 s, que dejaba un velo sobre la imagen. Se descartó un fundido propio con `Image` y `CachedNetworkImageProvider` (opción C): con este ajuste alcanzó.
 
 ## D17 · Localización con `gen-l10n`
 
@@ -364,3 +365,60 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - Para cuidar el contexto, en cada paso manda solo el árbol de accesibilidad actual y un resumen corto de los pasos anteriores.
 - **Descartado:** un proveedor en la nube, por el costo y porque la clave saldría de la máquina.
 - **Origen:** Alejo pasó la configuración del endpoint (4/12).
+
+## D39 · Inglés con selector (T066)
+
+- **Contexto:** baja prioridad (D10). La app está preparada con `gen-l10n` y solo tiene español.
+- **Decisión (Alejo, grill de la ronda 3, V9):**
+  - **Selector:** ícono de globo en la barra, con un menú "Español / English" (V9 A).
+  - **Idioma inicial:** el del sistema si es español o inglés; si no, español.
+  - **Persistencia:** la elección se guarda en una caja chica de Hive, `settings_v1`. Si no abre, el idioma vale solo para esa sesión, como en D35.
+  - **Qué se traduce:** los textos de la app, los tipos y las estadísticas, con números y fechas según el idioma ("1.7 m" o "1,7 m").
+  - **Qué no se traduce:** los nombres de los Pokémon y de las habilidades (D5). La PokéAPI tiene nombres por idioma en `/pokemon-species`, `/ability`, `/type` y `/stat`, pero usarlos suma una consulta por ítem o por habilidad. Además, los nombres oficiales de los Pokémon son iguales en español y en inglés; solo cambian las habilidades. Traducir las habilidades queda como pendiente.
+- **Descartado:** el botón segmentado "ES | EN" (no escala a más idiomas); seguir solo el idioma del sistema (la persona no puede elegir).
+
+## D40 · Animaciones: Hero, barras e indicador de tipos (T067)
+
+- **Contexto:** baja prioridad (D1). Hasta ahora, la única animación eran los skeletons que pulsan.
+- **Decisión (Alejo, grill de la ronda 3, V10):**
+  - **Hero del listado al detalle:** el sprite de la tarjeta viaja y crece hasta el artwork de la cabecera.
+  - **Barras de estadísticas:** se llenan al entrar, en 600 ms con ease-out y escalonadas.
+  - **Indicador de "cargando más":** tres píldoras de tipo que rebotan en secuencia, con **3 tipos al azar distintos cada vez** que aparece (V10 C). Reemplaza la barra fina al pie del listado. Los skeletons y el spinner del gesto de refresco quedan como están.
+  - **Movimiento reducido:** todo lo respeta y, en ese caso, no anima.
+- **Descartado:** el anillo de 18 colores (V10 B); no animar (V10 C de la pregunta 1).
+
+## D41 · Tipografía: Rubik en títulos y números (T068)
+
+- **Contexto:** D15 dejaba la tipografía propia como pendiente. La app usa Roboto embebida (D7, D20).
+- **Decisión (Alejo, grill de la ronda 3, V11 B):**
+  - **Dónde va Rubik:** en títulos y números (nombre y número del Pokémon en la tarjeta y en la cabecera, título de la barra, valores de las estadísticas). Roboto sigue en el resto.
+  - **Cómo se embebe:** el TTF variable de Rubik (licencia OFL) sale de `google/fonts`, sin descargas al iniciar. Los pesos se fijan con `FontVariation('wght', …)`.
+  - **Impacto:** unos 350 KB más en la descarga web.
+  - **CSP y offline:** no cambian, porque la fuente se sirve desde el mismo origen.
+- **Descartado:** quedarse con Roboto (Alejo eligió darle más carácter); Nunito en todo (cambia también la lectura de los textos).
+- **Origen:** grill de la ronda 3 (4/12).
+
+## D42 · Borde del círculo de la tarjeta, del color del número de fondo
+
+- **Contexto:** el círculo blanco con la miniatura tenía borde rojo (`primary`), y el número grande de fondo va en blanco al 50 % en oscuro y en negro al 10 % en claro (D37).
+- **Decisión (Alejo, prueba en su Android):** el borde usa el mismo color que el número de fondo, calculado en un solo lugar.
+- **Descartado:** mantener el borde rojo (compite con el tinte de cada Pokémon).
+- **Origen:** prueba en dispositivo (4/12).
+
+## D43 · Cabecera del detalle de tamaño fijo
+
+- **Contexto:** al pasar de la vista previa (el sprite chico) al artwork del detalle, la cabecera cambiaba de tamaño y el contenido saltaba.
+- **Decisión (Alejo, prueba en su Android):** la cabecera reserva desde el primer momento el lugar del artwork (200 px). La vista previa muestra el sprite centrado en ese lugar, y el artwork lo reemplaza sin mover nada. Se hace con el Hero de T067, que aterriza en ese mismo lugar.
+- **Origen:** prueba en dispositivo (4/12).
+
+## D44 · Tarjeta del listado horizontal
+
+- **Contexto:** en el teléfono la tarjeta ocupa todo el ancho (358 × 150) y el contenido quedaba amontonado en el centro. Alejo propuso un boceto: el lado izquierdo redondo, con el círculo del sprite adentro, y el número con el nombre abajo, a la derecha.
+- **Decisión (Alejo, grill de la ronda 4, V12 A):**
+  - **Forma:** el borde izquierdo es un semicírculo del alto de la tarjeta, y el derecho mantiene las esquinas de 12 px. El círculo blanco del sprite queda concéntrico con ese semicírculo.
+  - **Texto:** a la derecha, alineados a la derecha, el número grande y tenue de D37 y el nombre debajo (Rubik 700, 18 px, color de texto normal), que se corta con puntos suspensivos si no entra.
+  - **Alto:** 120 px a escala de texto 1, en lugar de 150.
+  - **Grilla:** la misma tarjeta en todos los anchos. Para que el número no pise el círculo, las columnas se cuentan con un ancho mínimo de tarjeta de 300 px, en vez del máximo de 200 de D6. Ejemplos: 1 columna por debajo de 600 px, 2 a 700 px, 3 a 1024 px y 3 a partir de 1200 px.
+- **Descartado:** 150 px de alto (V12 B), porque se ve pesada. Horizontal solo en el teléfono (V12 C), porque deja dos diseños para mantener.
+- **Ajuste del agente (validado por Alejo):** el mockup decía "hasta 340 px". Con un máximo, a 768 px salían 3 columnas de unos 237 px y el número no entraba. Por eso la cuenta usa un mínimo de 300 px.
+- **Origen:** propuesta de Alejo y mockup `docs/mockups/v12-tarjeta-horizontal.html` (4/12).

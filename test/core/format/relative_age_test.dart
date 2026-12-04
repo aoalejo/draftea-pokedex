@@ -9,8 +9,22 @@ void main() {
   final now = DateTime(2026, 12, 4, 12);
 
   setUpAll(() async {
-    await initializeDateFormatting('es_AR');
+    await initializeDateFormatting('es');
+    await initializeDateFormatting('en');
     l10n = lookupAppLocalizations(const Locale('es'));
+  });
+
+  test('English ages use the English words and plurals', () {
+    final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
+    String enAgo(Duration elapsed) =>
+        relativeAge(now.subtract(elapsed), now, en);
+
+    expect(enAgo(Duration.zero), 'just now');
+    expect(enAgo(const Duration(minutes: 1)), '1 minute ago');
+    expect(enAgo(const Duration(hours: 2)), '2 hours ago');
+    expect(enAgo(const Duration(hours: 30)), 'yesterday');
+    expect(enAgo(const Duration(days: 3)), '3 days ago');
+    expect(relativeAge(DateTime(2026, 1, 15, 9), now, en), '1/15/2026');
   });
 
   String ageAgo(Duration elapsed) =>

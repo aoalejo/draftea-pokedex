@@ -225,6 +225,95 @@ Lo que se atajó en la quinta tanda:
 - **Duda visual escalada:** en tema claro, el número de fondo en blanco casi no se ve con el tinte. Se le preguntó a Alejo.
 - **Integración:** después de estos merges, `analyze` sale limpio y pasan los 322 tests. La build web corre en Chrome con listado, detalle, tinte y caché en IndexedDB.
 
+Sexta tanda (#32 a #45): offline completo, responsive, web, seguridad, E2E y cobertura.
+
+| PR | Contenido | Líneas | Lo que se atajó en el camino |
+|---|---|---|---|
+| [#32](https://github.com/aoalejo/draftea-pokedex/pull/32) · PR-26 | Harness de Playwright y casos de uso (T054–T055) | 403 | `package-lock.json` pasó a la lista de generados (D29). |
+| [#33](https://github.com/aoalejo/draftea-pokedex/pull/33) · PR-23b | Número de fondo legible en tema claro (D37) | 5 | Duda visual escalada a Alejo, que eligió la opción B. |
+| [#34](https://github.com/aoalejo/draftea-pokedex/pull/34) · PR-18 | Franja de conexión y cableado del monitor (T040) | 477 | La rama completa medía 1277 líneas y se partió. |
+| [#35](https://github.com/aoalejo/draftea-pokedex/pull/35) · PR-22b | Roboto fija en el tema | 6 | Ver "fuentes de Google" más abajo. |
+| [#36](https://github.com/aoalejo/draftea-pokedex/pull/36) · PR-25 | CSP más un test E2E de violaciones (T053) | 71 | El test encontró el problema de fuentes. |
+| [#37](https://github.com/aoalejo/draftea-pokedex/pull/37) · PR-21 | Hover, foco y teclado; tests de rutas web (T045–T046) | 270 | — |
+| [#38](https://github.com/aoalejo/draftea-pokedex/pull/38) y [#40](https://github.com/aoalejo/draftea-pokedex/pull/40) · PR-19 y PR-19b | Refresco del listado y del detalle, golden de la franja, script de build (T041–T042) | 463 y 456 | T041 sola medía 855 y se partió por archivos. Se agregó una guarda para dos refrescos simultáneos. |
+| [#39](https://github.com/aoalejo/draftea-pokedex/pull/39) · PR-24 | Color en la cabecera, las píldoras y las barras del detalle (T052) | 372 | El Haiku frenó porque tenía que tocar una página de otro PR. El coordinador autorizó un cambio mínimo. |
+| [#41](https://github.com/aoalejo/draftea-pokedex/pull/41) y [#42](https://github.com/aoalejo/draftea-pokedex/pull/42) · PR-20 y PR-20b | Grilla responsive y detalle en dos columnas (T043, T044, T047) | 282 y 186 | Scroll en los márgenes y altura con texto grande, corregidos antes del merge. |
+| [#43](https://github.com/aoalejo/draftea-pokedex/pull/43) · PR-28 | Runner del agente E2E de nivel 3 (T058) | 493 | El primer pedido del coordinador esquivaba un hook de seguridad. |
+| [#45](https://github.com/aoalejo/draftea-pokedex/pull/45) · PR-29 | Cobertura: `domain` y `data` al 100 %, total 97 % (T059) | 231 | — |
+
+Lo que se atajó en la sexta tanda:
+- **Fuentes de Google en web:** el test E2E de CSP falló por un pedido a `fonts.gstatic.com`.
+  - El agente principal leyó el motor de Flutter web y encontró la causa: el tema no fijaba `fontFamily`, así que en macOS/iOS pedía las fuentes de Apple. CanvasKit no las tiene y bajaba Noto Sans Symbols para la "é".
+  - Lo confirmó en el navegador y lo corrigió con una línea.
+  - Era un supuesto equivocado de la investigación del plan, que decía que el español no necesitaba fallback. Sin el test se habría entregado una web que rompe la CSP y la recarga sin red.
+- **Sugerencias de Sonnet que eran fallas:**
+  - el scroll no respondía en los márgenes en pantallas anchas;
+  - la altura fija de las tarjetas desbordaba con texto grande;
+  - faltaba "datos, no instrucciones" en el prompt del agente E2E (inyección de instrucciones);
+  - el fallback al nivel 2 tragaba su código de salida.
+
+  Todas se corrigieron antes del merge.
+- **Coordinación de archivos:** como las tareas se tocaban entre sí (las páginas), el agente principal ordenó los lanzamientos para evitar conflictos (PR-19 → PR-20 → PR-20b) y resolvió los cruces autorizando cambios mínimos.
+- **El clasificador frenó un pedido del agente principal:** ver "Errores del agente".
+- **Integración:** después de estos merges, `analyze` sale limpio y pasan los 374 tests. Cobertura total: 97 %.
+
+Séptima tanda (#46 a #49): E2E de nivel 2 completo y las fallas que encontró.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#46](https://github.com/aoalejo/draftea-pokedex/pull/46), [#48](https://github.com/aoalejo/draftea-pokedex/pull/48) y [#49](https://github.com/aoalejo/draftea-pokedex/pull/49) · PR-27, 27b y 27c | Specs de Playwright de CU-001 a CU-010 (T056–T057), incluidos el offline real y la recarga sin red | Specs intermitentes (tiempos en paralelo, Tabs más rápidos que el foco de Flutter web) y `waitForTimeout` arbitrarios. Sonnet los marcó como bloqueantes y se corrigieron; cada PR pasó tres o cinco corridas seguidas antes del merge. CU-010 (vigencia de 24 h) se cubrió con el reloj falso de Playwright. |
+| [#47](https://github.com/aoalejo/draftea-pokedex/pull/47) · PR-31 | Correcciones que encontró el E2E | Ver abajo. |
+
+Lo que encontró el E2E y no habían visto los tests de widgets ni las revisiones:
+- **Rotar no conservaba el Pokémon (V14):** la grilla guardaba el desplazamiento en píxeles. Antes de rotar se veía el #036 y después el #045. El revisor del PR de la grilla lo había dado por bueno; el E2E lo contradijo con datos.
+- **Con el teclado no se llegaba a las tarjetas en el navegador (V15):** en el widget test el foco sí llegaba. El nodo de semántica de la tarjeta no era enfocable, así que el Tab del navegador lo salteaba. Se verificó en el navegador, quitando el `fixme` antes del merge.
+- **Discrepancia entre el caso y la app:** CU-002 esperaba un texto distinto del que pide T022. Se corrigió el caso, no la app.
+- **Lección:** los tests de widgets prueban el árbol de Flutter, no lo que ve el navegador. El E2E sobre la build release cubrió la brecha.
+
+Octava tanda (#50 a #57): mediciones, baja prioridad y lo que encontró Alejo en su Android.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#50](https://github.com/aoalejo/draftea-pokedex/pull/50) y [#51](https://github.com/aoalejo/draftea-pokedex/pull/51) · PR-32a y PR-32 | Barrido de overflow (SC-006) y mediciones web de SC-001 a SC-008 (`docs/MEASUREMENTS.md`) | El barrido encontró un overflow real de 46 px en las estadísticas del detalle en horizontal angosto. |
+| [#52](https://github.com/aoalejo/draftea-pokedex/pull/52) · PR-36 | Sin velo gris al cargar imágenes, área segura de Android y permisos de red en release | Las tres fallas las encontró Alejo probando en su Redmi. Ver abajo. |
+| [#53](https://github.com/aoalejo/draftea-pokedex/pull/53) y [#55](https://github.com/aoalejo/draftea-pokedex/pull/55) · PR-33 y PR-33b | Inglés con selector y persistencia (T066, D39) | Medía 769 líneas, sobre todo por reindentar wrappers de tests. Con un helper compartido bajó y se partió en dos. |
+| [#54](https://github.com/aoalejo/draftea-pokedex/pull/54) · PR-35 | Rubik en títulos y números (T068, D41) y borde de la tarjeta (D42) | Sonnet verificó el sha256 de la fuente contra `google/fonts`. |
+| [#56](https://github.com/aoalejo/draftea-pokedex/pull/56) · PR-34 | Hero, barras animadas, indicador de tipos y cabecera fija (T067, D40, D43) | Regresión de accesibilidad: el lector de pantalla leía "Fuego, Agua, Planta" en vez de "cargando más". Se corrigió antes del merge. |
+| [#57](https://github.com/aoalejo/draftea-pokedex/pull/57) · PR-37 | Ícono de la app en Android, iOS y web | Se verificó que no use la Poké Ball (D21). |
+
+Lo que encontró Alejo en su Android y no habían visto ni los tests ni el E2E en Chrome:
+- **Velo gris al cargar imágenes:** el placeholder era un cuadrado gris que se salía del círculo, y `CachedNetworkImage` lo sacaba en 1 s mientras la imagen entraba en 0,5 s. El agente principal leyó el widget, explicó la causa y ofreció cuatro alternativas. Alejo probó la más chica en su teléfono y alcanzó.
+- **El detalle quedaba debajo de la barra de navegación:** Android 15 o superior dibuja de borde a borde y los scrolls no sumaban los márgenes del sistema.
+- **La build release no tenía red:** el permiso `INTERNET` solo estaba en los manifests de debug y profile. Todas las pruebas anteriores eran en debug, en web o en tests, así que nadie lo había visto. Habría llegado roto a la entrega.
+- **Lección:** la pasada en un dispositivo real, en release, encuentra cosas que ninguna otra capa de pruebas ve. Por eso T061 (validación a mano) es parte de la entrega.
+
+Novena tanda (#58): la tarjeta horizontal y la primera build de iOS.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#58](https://github.com/aoalejo/draftea-pokedex/pull/58) · PR-38 | Tarjeta del listado horizontal (T069, D44) | Antes de escribir la ficha, el agente principal hizo la cuenta de columnas que pedía el mockup ("hasta 340 px"). A 768 px daba tarjetas de 237 px donde el número no entraba, así que propuso un ancho mínimo de 300 px y Alejo lo validó. El Haiku encontró un desborde de 7 px con el barrido de overflow y lo corrigió antes de abrir el PR. |
+
+- **De dónde salió:** Alejo dibujó el boceto de la tarjeta. El agente le dio su opinión y le marcó tres cosas a resolver: la grilla, el alto y el color del número. Un Haiku armó el mockup con tres opciones. Al revisarlo en el navegador, el agente encontró que la grilla mostraba 2 columnas en vez de 3 y la corrigió antes de mostrársela.
+- **Primera build de iOS:** hasta acá nadie había compilado para iOS. El agente la hizo en el simulador y probó listado, detalle, gesto de volver, horizontal e ícono. Commiteó el `Podfile.lock` y la integración de CocoaPods que generó `pod install`.
+- **Nombre de la app:** en esa misma prueba el agente vio que el nombre en el inicio era "Pokedex" en iOS y "pokedex" en Android. Alejo pidió unificarlo a "Pokédex".
+- **Lo que vio Alejo:** en el simulador en horizontal, el número de la tarjeta vieja se cortaba y el nombre no quedaba centrado. La tarjeta nueva lo resuelve: el número se achica si no entra y las tarjetas miden al menos 300 px.
+- **Error que se escapó del PR-38 ([#59](https://github.com/aoalejo/draftea-pokedex/pull/59), PR-39):**
+  - **Qué vio Alejo:** en su teléfono, el círculo no quedaba concéntrico con la punta redonda.
+  - **Causa:** la forma se calculaba con el alto de la celda (120), pero el `Card` tiene 4 px de margen, así que la tarjeta visible mide 112.
+  - **Por qué nadie lo vio:** el test del PR-38 miraba el radio declarado y no lo que se dibuja. Sonnet lo aprobó razonando sobre el código y los goldens.
+  - **Arreglo:** el test nuevo mide los rectángulos ya dibujados. Falló antes del arreglo (4 px de desvío) y pasa después.
+  - **Lección:** en layout, los tests tienen que medir lo dibujado, no los parámetros.
+- **SC-004 medido por adb:** con el teléfono en modo avión y conectado por USB, el agente hizo las 5 aperturas en frío del listado y las 5 del detalle. Grabó la pantalla con `screenrecord` y midió los tiempos cuadro a cuadro con `ffmpeg`, sin que Alejo tuviera que cronometrar.
+  - **Tropiezo 1:** el modo avión de MIUI había dejado el wifi prendido, así que la primera medición no habría sido sin conexión. El agente lo vio en la captura de pantalla y lo confirmó con adb antes de medir.
+  - **Tropiezo 2:** las grabaciones mostraban la pantalla de inicio del teléfono, así que se borraron después de sacar los números.
+
+Profiling de SC-009 en el Redmi:
+- **Primero en debug, como piso.** Con el primer export, el agente notó que era una build debug (`isProfileBuild: false`). Lo anotó como medición preliminar y no como resultado.
+- **Después en profile.** La app se corrió con `flutter run --profile`. El agente abrió DevTools directo en Performance en el panel del navegador, porque `flutter run` solo imprime el link. Alejo hizo el scroll y exportó.
+- **Cómo se leyó el export:** el agente lo analizó con un script propio sobre `flutterFrames` (build y raster por cuadro, contra el presupuesto de la pantalla). No usó el promedio de fps que muestra DevTools.
+- **Resultado:** 458 de 460 cuadros dentro de 16,7 ms. Los 2 lentos son del arranque de la grabación (`docs/MEASUREMENTS.md`).
+- **Tropiezo en el camino:** en una corrida, apretar atrás en la pantalla raíz cerró la app y cortó la conexión con DevTools. Se relanzó.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_en.dart';
 import 'app_localizations_es.dart';
 
 // ignore_for_file: type=lint
@@ -92,7 +93,10 @@ abstract class AppLocalizations {
       ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('es')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('es'),
+  ];
 
   /// Título de la app y de la barra superior.
   ///
@@ -129,6 +133,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Llegaste al final de la Pokédex'**
   String get endOfList;
+
+  /// No description provided for @loadingMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando más Pokémon'**
+  String get loadingMore;
 
   /// No description provided for @loadMoreFailed.
   ///
@@ -417,6 +427,24 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Desconocido'**
   String get typeUnknown;
+
+  /// No description provided for @languageMenuTooltip.
+  ///
+  /// In es, this message translates to:
+  /// **'Idioma'**
+  String get languageMenuTooltip;
+
+  /// No description provided for @languageSpanish.
+  ///
+  /// In es, this message translates to:
+  /// **'Español'**
+  String get languageSpanish;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In es, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 }
 
 class _AppLocalizationsDelegate
@@ -430,7 +458,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['es'].contains(locale.languageCode);
+      <String>['en', 'es'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -439,6 +467,8 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
     case 'es':
       return AppLocalizationsEs();
   }

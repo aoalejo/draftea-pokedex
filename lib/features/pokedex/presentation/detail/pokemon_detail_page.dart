@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/app/locale/language_menu_button.dart';
 import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/core/layout/breakpoints.dart';
 import 'package:pokedex/core/platform/refresh_button_policy.dart';
@@ -32,10 +33,14 @@ class PokemonDetailView extends StatelessWidget {
     this.age,
     required this.onUpdate,
     this.onRefresh,
+    this.languageAction,
     super.key,
   });
 
   final PokemonDetailState state;
+
+  /// Globo de idioma, a la izquierda de "Refrescar" (D39). Lo pone el contenedor.
+  final Widget? languageAction;
   final VoidCallback onRetry;
   final VoidCallback onGoToList;
 
@@ -59,6 +64,7 @@ class PokemonDetailView extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: <Widget>[
+          ?languageAction,
           if (onRefresh != null && showsRefreshButton())
             TextButton.icon(
               onPressed: () => refresh(),
@@ -196,6 +202,7 @@ class PokemonDetailPage extends StatelessWidget {
               onRefresh: () => _refresh(context),
               onRetry: cubit.retry,
               onGoToList: () => context.go('/'),
+              languageAction: const LanguageMenuButton(),
             );
           },
         );
@@ -228,10 +235,14 @@ class _DetailScroll extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Android 15+ dibuja de borde a borde: sin este margen, lo último del
+    // detalle queda debajo de la barra de navegación del sistema.
+    final EdgeInsets insets = MediaQuery.paddingOf(context);
     return SingleChildScrollView(
       // Siempre scrollable: el gesto de refresco tiene que funcionar aunque
       // el contenido no llene la pantalla.
       physics: const AlwaysScrollableScrollPhysics(),
+      padding: EdgeInsets.fromLTRB(insets.left, 0, insets.right, insets.bottom),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,

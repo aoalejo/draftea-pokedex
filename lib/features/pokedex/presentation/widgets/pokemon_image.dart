@@ -21,7 +21,9 @@ class PokemonImage extends StatelessWidget {
   final double size;
   final String semanticLabel;
 
-  /// Reemplazo mientras carga. Por defecto, un cuadrado neutro.
+  /// Reemplazo mientras carga. Por defecto, nada: el fondo del contenedor
+  /// (el círculo blanco de la tarjeta o el color de la cabecera) ya indica el
+  /// lugar de la imagen, y un cuadrado gris se veía como un velo al cargar.
   final WidgetBuilder? placeholderBuilder;
 
   /// Reemplazo si la carga falla. Por defecto, un ícono neutro.
@@ -51,6 +53,12 @@ class PokemonImage extends StatelessWidget {
             : CachedNetworkImage(
                 imageUrl: url,
                 fit: BoxFit.contain,
+                // Por defecto el reemplazo tarda 1 s en irse y la imagen
+                // 0,5 s en entrar: durante ese tramo se veía el Pokémon con
+                // un velo encima. Ahora el reemplazo se va al instante y la
+                // imagen entra rápido.
+                fadeOutDuration: Duration.zero,
+                fadeInDuration: const Duration(milliseconds: 150),
                 placeholder: (context, _) => placeholder(context),
                 errorWidget: (context, _, _) => errorWidget(context),
               ),
@@ -59,18 +67,11 @@ class PokemonImage extends StatelessWidget {
   }
 }
 
-Widget _defaultPlaceholder(BuildContext context) =>
-    ColoredBox(color: Theme.of(context).colorScheme.surfaceContainerHighest);
+Widget _defaultPlaceholder(BuildContext context) => const SizedBox.expand();
 
-Widget _defaultError(BuildContext context) {
-  final ColorScheme scheme = Theme.of(context).colorScheme;
-  return ColoredBox(
-    color: scheme.surfaceContainerHighest,
-    child: Center(
-      child: Icon(
-        Icons.image_not_supported_outlined,
-        color: scheme.onSurfaceVariant,
-      ),
-    ),
-  );
-}
+Widget _defaultError(BuildContext context) => Center(
+  child: Icon(
+    Icons.image_not_supported_outlined,
+    color: Theme.of(context).colorScheme.onSurfaceVariant,
+  ),
+);

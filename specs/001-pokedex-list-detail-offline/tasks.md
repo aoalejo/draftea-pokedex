@@ -667,19 +667,19 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `e2e/casos/*.md`.
   - **Tamaño:** ~150 líneas · **Refs:** docs/PLAN.md §6, quickstart.md · **Commit:** `docs(e2e): add use cases CU-001 to CU-010`
 
-- [ ] T056 Escribir las specs de nivel 2 de CU-001 a CU-005 en `e2e/level2/` (PR-27)
+- [x] T056 Escribir las specs de nivel 2 de CU-001 a CU-005 en `e2e/level2/` (PR-27)
   - **Caso de uso:** verificar listado, paginación, detalle y vuelta, link directo e id inválido.
   - **Éxito:** una spec por caso, que busca los elementos por rol y etiqueta (FR-028). Pasa contra la build E2E.
   - **Archivos:** `e2e/level2/cu-001.spec.ts` a `cu-005.spec.ts`.
   - **Tamaño:** ~140 líneas · **Refs:** D19 · **Commit:** `test(e2e): add level 2 specs for CU-001 to CU-005`
 
-- [ ] T057 Escribir las specs de nivel 2 de CU-006 a CU-010 en `e2e/level2/` (PR-27)
+- [x] T057 Escribir las specs de nivel 2 de CU-006 a CU-010 en `e2e/level2/` (PR-27)
   - **Caso de uso:** verificar offline con datos y sin datos, recarga sin red, responsive y revalidación sin bytes nuevos.
   - **Éxito:** usan `context.setOffline`, `page.setViewportSize` y el log de red de Playwright. Pasan contra la build E2E.
   - **Archivos:** `e2e/level2/cu-006.spec.ts` a `cu-010.spec.ts`.
   - **Tamaño:** ~140 líneas · **Refs:** D3, D19 · **Commit:** `test(e2e): add level 2 specs for CU-006 to CU-010`
 
-- [ ] T058 Escribir el runner del agente (nivel 3) en `e2e/agent/`; solo si a las 13:00 el resto está listo (PR-28)
+- [x] T058 Escribir el runner del agente (nivel 3) en `e2e/agent/`; solo si a las 13:00 el resto está listo (PR-28)
   - **Caso de uso:** que un LLM recorra los casos como un usuario y deje un veredicto con video (D19).
   - **Éxito:**
     - LLM compatible con OpenAI configurado con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL`, leídos solo de las variables de entorno del proceso (D38): el runner no carga archivos. Si no están, avisa y corre solo el nivel 2.
@@ -696,7 +696,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 ## Phase 10: Entrega (Polish & Cross-Cutting Concerns)
 
-- [ ] T059 Llevar la cobertura de `domain` y `data` a 80 % o más y reportarla en `docs/COVERAGE.md` (PR-29)
+- [x] T059 Llevar la cobertura de `domain` y `data` a 80 % o más y reportarla en `docs/COVERAGE.md` (PR-29)
   - **Caso de uso:** la meta de D24.
   - **Éxito:** `fvm flutter test --coverage` más un resumen por carpeta (con `lcov --summary` o un script) en `docs/COVERAGE.md`. Tests extra donde falte.
   - **Archivos:** tests y `docs/COVERAGE.md`.
@@ -734,9 +734,65 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 - [ ] T064 Master-detail desde 1200 px (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
 - [ ] T065 "Mostrar variaciones" (D9) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T066 Inglés como segundo idioma, con selector (D10) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill y después la ficha
-- [ ] T067 Hero del listado al detalle, barras animadas e indicador de carga temático propio, sin la Poké Ball (D1, D28) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T068 Tipografía y estilado propios (D15) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
+- [x] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
+  - **Caso de uso:** ver la app en inglés o en español y que la elección se recuerde.
+  - **Éxito:**
+    - `lib/l10n/app_en.arb` con todas las claves del ARB en español traducidas (textos, tipos y estadísticas), regenerado con `gen-l10n`. `supportedLocales` incluye `es` y `en`.
+    - `LocaleCubit` en `lib/app/locale/`:
+      - Idioma inicial: el guardado; si no hay, el del sistema si es `es` o `en`; si no, `es`.
+      - Guarda la elección en la caja de Hive `settings_v1` (clave `locale`).
+      - Si la caja no abre, funciona en memoria (D35).
+    - `LanguageMenuButton`: ícono de globo en la barra del listado y del detalle, a la izquierda de "Refrescar", con un menú "Español / English" y una marca en el actual.
+    - El formato de altura y peso y las fechas de la antigüedad siguen el idioma ("1.7 m" o "1,7 m"). `initializeDateFormatting` cubre los dos idiomas.
+    - Tests:
+      - `bloc_test` del Cubit: inicial según el sistema, guardado y cambio.
+      - Un widget test que cambia a inglés y ve "Fire" y "Height".
+      - Formatos en inglés.
+    - Los goldens siguen en español, sin cambios.
+  - **Archivos:** el ARB en inglés y sus generados, `lib/app/locale/*`, `app.dart`, `bootstrap.dart`, las dos páginas (solo la acción de la barra), `lib/core/format/*` y los tests.
+  - **Tamaño:** ~350 líneas sin generados. Si pasa de 500, se parte en: inglés y formato por un lado, y selector y persistencia por otro.
+  - **Commit:** `feat(l10n): add English with a language selector`
+
+- [x] T067 Hero, barras animadas e indicador de tipos (PR-34, D40)
+  - **Caso de uso:** darle continuidad al paso del listado al detalle y un toque "Pokémon" a la carga.
+  - **Éxito:**
+    - **Hero:** el sprite de `pokemon_card.dart` y la imagen de `detail_header.dart` comparten `Hero(tag: 'pokemon-image-$id')`.
+    - **Cabecera de tamaño fijo (D43):** `DetailHeader` reserva siempre el lugar del artwork (200 px), también en la vista previa, con el sprite centrado en ese lugar. Al llegar el artwork no cambia ningún tamaño. Test: la altura de la cabecera es igual con vista previa y con datos.
+    - **Barras:** `StatBars` anima cada barra de 0 a su valor en 600 ms, con ease-out y 60 ms de desfase entre barras, cuando aparece.
+    - **Indicador:** `TypePillsLoader` (nuevo, en `lib/features/pokedex/presentation/widgets/`) muestra tres píldoras de tipos distintos elegidos al azar, que rebotan en secuencia. Los colores salen de `PokemonTypeColors` y las etiquetas de l10n. El `Random` se inyecta para los tests. Reemplaza el contenido de `LoadingMoreBar`.
+    - **Movimiento reducido** (`MediaQuery.disableAnimations`): sin animación. Las barras aparecen llenas y las píldoras quietas.
+    - **Tests:** tags del Hero, barras en 0 y llenas después de `pump(600ms)`, movimiento reducido, y el indicador con `Random` fijo (tres tipos distintos).
+    - **Goldens:** se regeneran si cambian, con las animaciones terminadas.
+  - **Archivos:** `pokemon_card.dart`, `detail_header.dart`, `stat_bars.dart`, `list_status_views.dart`, `type_pills_loader.dart` y sus tests.
+  - **Tamaño:** ~250 líneas.
+  - **Commit:** `feat(ui): add hero transition, animated stat bars and type pills loader`
+
+- [x] T068 Rubik en títulos y números (PR-35, D41; va antes que T067, que se rebasea sobre esta porque toca los mismos widgets)
+  - **Caso de uso:** darle carácter a la tipografía sin cambiar la lectura de los textos.
+  - **Éxito:**
+    - **Fuente:** `assets/fonts/Rubik-Variable.ttf` y su `OFL.txt`, declarados en `pubspec.yaml` como familia `Rubik`.
+    - **Dónde se aplica:** en el tema, con un estilo de títulos que use `fontFamily: 'Rubik'` y `FontVariation('wght', …)`:
+      - el título de la barra;
+      - el nombre y el número de la tarjeta;
+      - el nombre y el número de la cabecera del detalle;
+      - los valores de las estadísticas.
+      El resto sigue en Roboto.
+    - **Verificación:** el test de CSP y la recarga sin red siguen en verde (la fuente se sirve desde el mismo origen). Los goldens se regeneran si cambian.
+  - **Archivos:** la fuente y su licencia, `pubspec.yaml`, `theme.dart`, los widgets mencionados y sus tests.
+  - **Tamaño:** ~80 líneas, sin contar la fuente.
+  - **Commit:** `feat(theme): use Rubik for titles and numbers`
+
+- [x] T069 Tarjeta del listado horizontal (PR-38, D44)
+  - **Caso de uso:** que la tarjeta aproveche el ancho y se lea como una ficha: el sprite a la izquierda, el número y el nombre a la derecha.
+  - **Éxito:**
+    - **Forma:** `Card` con `RoundedRectangleBorder` cuyo radio izquierdo es la mitad del alto real de la tarjeta (con `LayoutBuilder`) y el derecho 12 px. Con foco, la misma forma con borde `primary` de 2 px.
+    - **Círculo:** el de hoy (88 px, borde del color del número, Hero y `PokemonImage` de 76 px), centrado en x = alto / 2 y en el medio en vertical.
+    - **Texto:** a la derecha, con 16 px de margen, alineado a la derecha y centrado en vertical: el número (mismo estilo de hoy, dentro de un `FittedBox` que solo achica) y debajo el nombre (Rubik 700, 18 px, color de texto normal, una línea con puntos suspensivos). El bloque de texto nunca se superpone con el círculo.
+    - **Grilla:** `_cardHeight = 120`; columnas = `max(1, floor((ancho + 12) / (300 + 12)))` desde 600 px, 1 por debajo.
+    - **Tests:** el test de la tarjeta (forma en reposo y con foco) y el de columnas del listado (400 → 1, 700 → 2, 1600 → 3) actualizados; `overflow_sweep_test` en verde; goldens del listado regenerados.
+  - **Archivos:** `pokemon_card.dart`, `pokemon_list_page.dart`, sus tests y los goldens del listado.
+  - **Tamaño:** ~150 líneas.
+  - **Commit:** `feat(list): lay out the card horizontally`
 
 ---
 
@@ -786,6 +842,11 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-28 | `pr/28-e2e-agent` | T058 | 350 | PR-27 | — |
 | PR-29 | `pr/29-coverage` | T059 | < 400 | todo lo anterior | PR-30 |
 | PR-30 | `pr/30-readme` | T062 | (doc) | T060 | PR-29 |
+| PR-33 | `pr/33-english` | T066 | 350 | — | PR-34 |
+| PR-34 | `pr/34-animations` | T067 | 250 | PR-35, PR-36 | PR-33 |
+| PR-35 | `pr/35-rubik` | T068 | 80 | — | PR-33, PR-36 |
+| PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
+| PR-38 | `pr/38-horizontal-card` | T069 ([#58](https://github.com/aoalejo/draftea-pokedex/pull/58)) | 280 | — | — |
 
 ## Cobertura de requisitos
 

@@ -22,5 +22,5 @@ String relativeAge(DateTime fetchedAt, DateTime now, AppLocalizations l10n) {
   if (elapsed < const Duration(days: 8)) {
     return l10n.ageDays(elapsed.inDays);
   }
-  return DateFormat('d/M/yyyy', 'es_AR').format(fetchedAt);
+  return DateFormat.yMd(l10n.localeName).format(fetchedAt);
 }
