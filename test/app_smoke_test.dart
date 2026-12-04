@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/app.dart';
@@ -7,7 +9,10 @@ import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 
-/// Repositorio falso que no emite nada: el listado queda en carga.
+/// Repositorio falso que no emite ni cierra: el listado queda en carga.
+///
+/// Un stream que cierra sin emitir cuenta como error (PR-06c), así que el
+/// stream tiene que quedar abierto.
 class _SilentRepository implements PokemonRepository {
   const _SilentRepository();
 
@@ -15,13 +20,13 @@ class _SilentRepository implements PokemonRepository {
   Stream<Resource<PokemonPage>> watchPage(
     int offset, {
     bool forceRefresh = false,
-  }) => const Stream<Resource<PokemonPage>>.empty();
+  }) => Stream.fromFuture(Completer<Resource<PokemonPage>>().future);
 
   @override
   Stream<Resource<PokemonDetail>> watchDetail(
     int id, {
     bool forceRefresh = false,
-  }) => const Stream<Resource<PokemonDetail>>.empty();
+  }) => Stream.fromFuture(Completer<Resource<PokemonDetail>>().future);
 }
 
 void main() {
