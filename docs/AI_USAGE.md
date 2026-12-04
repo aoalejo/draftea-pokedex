@@ -138,6 +138,25 @@ Lo que se atajó en el PR-01:
 - **Worktrees sin ignorar:** los worktrees de los agentes no estaban en `.gitignore`. Se agregaron.
 - **El hook de Bash bloqueó al agente principal:** un comando nombraba el archivo de secretos. Lo reescribió sin nombrarlo.
 
+Segunda tanda: PR-02, PR-03, PR-04 y PR-22, implementados en paralelo por cuatro Haiku, cada uno en su worktree.
+
+| PR | Implementación (Haiku) | Revisión Sonnet | Revisión Alejo | Lo que se atajó en el camino |
+|---|---|---|---|---|
+| [#2](https://github.com/aoalejo/draftea-pokedex/pull/2) · PR-03 formato | 2 commits (T010–T011), 158 líneas | Aprobado: 0 bloqueantes | Aprobado y mergeado | Faltaba inicializar las fechas es_AR al arrancar. |
+| [#3](https://github.com/aoalejo/draftea-pokedex/pull/3) · PR-04 red e ids | 4 commits (T012–T015), 357 líneas | Aprobado: 0 bloqueantes | Aprobado y mergeado | La constante 1025 quedó duplicada con el dominio. |
+| [#4](https://github.com/aoalejo/draftea-pokedex/pull/4) · PR-02 entidades | 1 commit (T008), 397 líneas | Aprobado: 0 bloqueantes | Aprobado y mergeado | Se partió por tamaño; a la ficha le faltaban 2 campos. |
+| [#5](https://github.com/aoalejo/draftea-pokedex/pull/5) · PR-22 tema y color | 2 commits (T048–T049), 399 líneas | Aprobado: 0 bloqueantes, un bug menor | Aprobado y mergeado (D31, D32) | Recorte de 409 a 399; grises en la cubeta roja. |
+
+Lo que se atajó en la segunda tanda:
+- **Tamaños mal estimados:** las fichas estimaban 240 líneas para PR-02 y 320 para PR-22, que midieron 500 y 409. Los dos Haiku frenaron sin pushear, como pide la regla.
+  - PR-02 se partió: T008 quedó sola, y T007 y T009 pasan a un PR-02b.
+  - PR-22 recortó el test del helper de color sin sacar casos.
+- **Ficha incompleta:** T008 no listaba `spriteUrl` ni `artworkUrl`, que data-model.md sí define. Lo preguntó el Haiku del PR-02. Se agregaron y se completaron las fichas T016 y T027, que los llenan.
+- **Hueco entre fichas:** `relative_age` formatea fechas en es_AR, lo que exige `initializeDateFormatting` al arrancar, y ninguna ficha lo hacía. Lo señaló el Haiku del PR-03 y se sumó a T024.
+- **Bug de color:** Sonnet detectó que los píxeles grises caen en la cubeta de los rojos. Alejo decidió dejarlo (D32).
+- **Constante duplicada:** PR-02 y PR-04 corrieron en paralelo y los dos definieron el 1025. Lo señaló Sonnet y se unifica en PR-02b.
+- **Integración:** después de los 4 merges, `analyze` sale limpio y pasan los 73 tests en la rama de la feature.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
@@ -150,6 +169,9 @@ Lo que se atajó en el PR-01:
 - **Spec inicial contradictoria:** incluía las formas alternativas en el listado y, a la vez, ponía "formas" fuera de alcance. El agente lo notó al explicar la pregunta de las variaciones (D9).
 - **Reconstrucción del borrador:** el parche invertido sin contexto dejó una línea de la spec fuera de lugar. El agente lo detectó porque verificó línea por línea contra el diff revisado, no solo el contenido, y lo corrigió antes del commit.
 - **Pedido incompleto a un subagente:** al lanzar la investigación, el agente no le pasó la decisión de no traducir nombres (D5, tomada en el mismo mensaje), y el subagente volvió recomendando traducir las habilidades. Se detectó al cruzar el informe con `DECISIONS.md` y se descartó.
+- **Estimaciones de tamaño bajas en las fichas:** PR-02 y PR-22 superaron las 400 líneas, sobre todo por los tests. Lo detectó el conteo que hace cada Haiku antes de pushear (etapa 10).
+- **Ficha T008 incompleta:** omitía dos campos de data-model.md. Lo detectó el Haiku que la implementaba, que preguntó en vez de adivinar.
+- **Decisión tomada sin validar:** el agente indicó a Haiku usar negro puro como texto oscuro antes de consultarlo con Alejo. Era una decisión visual, así que le correspondía a Alejo, y la validó después (D31).
 
 ## Prompts y decisiones relevantes
 

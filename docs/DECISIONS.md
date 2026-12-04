@@ -286,3 +286,17 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - El `FutureBuilder` sin memoria, porque parpadea y recalcula.
   - `ColorScheme.fromImageProvider`, porque cuantiza a 128 colores y es más pesado de lo necesario.
 - **Origen:** ronda de orden y recortes, O4 (4/12).
+
+## D31 · Texto oscuro sobre los colores de tipo: negro puro
+
+- **Contexto:** FR-039 exige contraste AA (4,5). Con `#1A1A1A` como texto oscuro, Fuego (#E62829) da 3,90 y Agua (#2980EF) queda justo en el límite.
+- **Decisión:** `onColorFor` elige entre blanco y negro puro (`#000000`), el que dé más contraste. Así los 18 tipos cumplen AA, y Alejo lo valida porque "va bien con el rojo fuerte de la marca".
+- **Descartado:** mantener `#1A1A1A`, porque Fuego no llega a AA; tocar la paleta de WikiDex, porque se pierde la fidelidad con los colores conocidos.
+- **Origen:** revisión del PR-22 (4/12). El agente lo había indicado en el pedido a Haiku antes de consultarlo; Alejo lo validó después.
+
+## D32 · Píxeles grises en el color predominante: se aceptan como están
+
+- **Contexto:** en la revisión del PR-22, Sonnet detectó que los píxeles sin saturación caen en la cubeta de tono 0, la de los rojos. En un Pokémon gris con detalles rojos, el tinte puede salir rojo apagado en vez de gris.
+- **Decisión:** se deja así. Con el tinte al 10 % de D30 se nota poco, y no justifica una tarea el día de la entrega. Va a "Pendientes" del README.
+- **Descartado:** poner los píxeles con saturación < 0,15 en una cubeta aparte (recomendación del agente); descartarlos, porque un gris con detalles rojos quedaría rojo.
+- **Origen:** revisión del PR-22 (4/12).

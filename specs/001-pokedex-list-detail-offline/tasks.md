@@ -576,7 +576,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** sacar el color predominante de una miniatura y elegir el texto por contraste (FR-036, FR-039, D30).
   - **Éxito:**
     - `Color? colorPredominante(Uint8List rgba)` es pura: histograma por tono que ignora los píxeles con alfa menor a 200, los casi blancos (luminancia mayor a 0,9) y los casi negros (menor a 0,05); devuelve `null` si no queda nada.
-    - `Color onColorFor(Color background)` devuelve `Colors.white` o `Color(0xFF1A1A1A)`, el que dé mayor contraste según WCAG.
+    - `Color onColorFor(Color background)` devuelve `Colors.white` o negro puro `Color(0xFF000000)`, el que dé mayor contraste según WCAG (D31).
     - Tests con buffers sintéticos: todo transparente, un color dominante, todo blanco y la elección de texto en Fuego, Eléctrico y Siniestro.
   - **Archivos:** `dominant_color.dart` y su test.
   - **Tamaño:** ~150 líneas · **Refs:** D30, contracts/ui.md › Identidad visual · **Commit:** `feat(color): add dominant color and contrast helpers`
