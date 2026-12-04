@@ -673,7 +673,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `e2e/level2/cu-001.spec.ts` a `cu-005.spec.ts`.
   - **Tamaño:** ~140 líneas · **Refs:** D19 · **Commit:** `test(e2e): add level 2 specs for CU-001 to CU-005`
 
-- [ ] T057 Escribir las specs de nivel 2 de CU-006 a CU-010 en `e2e/level2/` (PR-27)
+- [x] T057 Escribir las specs de nivel 2 de CU-006 a CU-010 en `e2e/level2/` (PR-27)
   - **Caso de uso:** verificar offline con datos y sin datos, recarga sin red, responsive y revalidación sin bytes nuevos.
   - **Éxito:** usan `context.setOffline`, `page.setViewportSize` y el log de red de Playwright. Pasan contra la build E2E.
   - **Archivos:** `e2e/level2/cu-006.spec.ts` a `cu-010.spec.ts`.
