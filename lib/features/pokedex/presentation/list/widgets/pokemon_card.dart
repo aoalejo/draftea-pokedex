@@ -25,6 +25,8 @@ class PokemonCard extends StatefulWidget {
 class _PokemonCardState extends State<PokemonCard> {
   late final PokemonColorCache _colors;
   Color? _tint;
+  bool _hovered = false;
+  bool _focused = false;
 
   @override
   void initState() {
@@ -69,14 +71,24 @@ class _PokemonCardState extends State<PokemonCard> {
       label: l10n.pokemonSemanticLabel(name, widget.summary.id.toString()),
       excludeSemantics: true,
       child: Card(
-        elevation: 2,
+        // En reposo igual que antes (elevación 2, sin borde); el hover y el foco
+        // solo suman elevación y un borde visible.
+        elevation: _hovered ? 6 : 2,
         color: tint == null
             ? null
             : Color.alphaBlend(tint.withValues(alpha: 0.1), scheme.surface),
+        shape: _focused
+            ? RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: BorderSide(color: scheme.primary, width: 2),
+              )
+            : null,
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           mouseCursor: SystemMouseCursors.click,
           onTap: widget.onTap,
+          onHover: (bool hovered) => setState(() => _hovered = hovered),
+          onFocusChange: (bool focused) => setState(() => _focused = focused),
           child: Stack(
             children: <Widget>[
               Positioned(

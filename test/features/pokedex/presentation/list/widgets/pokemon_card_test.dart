@@ -1,4 +1,6 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
@@ -129,5 +131,94 @@ void main() {
 
     expect(calls, 1);
     expect(tester.widget<Card>(find.byType(Card)).color, isNotNull);
+  });
+
+  testWidgets('en reposo: elevación 2, sin borde de foco y cursor de mano', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () {}),
+        _colorsReturning(null),
+      ),
+    );
+
+    final Card card = tester.widget<Card>(find.byType(Card));
+    expect(card.elevation, 2);
+    expect(card.shape, isNull);
+    expect(
+      tester.widget<InkWell>(find.byType(InkWell)).mouseCursor,
+      SystemMouseCursors.click,
+    );
+  });
+
+  testWidgets('el hover con mouse sube la elevación y la baja al salir', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () {}),
+        _colorsReturning(null),
+      ),
+    );
+
+    final TestGesture mouse = await tester.createGesture(
+      kind: PointerDeviceKind.mouse,
+    );
+    addTearDown(mouse.removePointer);
+    await mouse.addPointer(location: Offset.zero);
+    await mouse.moveTo(tester.getCenter(find.byType(Card)));
+    await tester.pump();
+    expect(tester.widget<Card>(find.byType(Card)).elevation, 6);
+
+    await mouse.moveTo(const Offset(1000, 1000));
+    await tester.pump();
+    expect(tester.widget<Card>(find.byType(Card)).elevation, 2);
+  });
+
+  testWidgets('Tab da foco con borde visible y Enter abre el detalle', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () => taps++),
+        _colorsReturning(null),
+      ),
+    );
+
+    expect(tester.widget<Card>(find.byType(Card)).shape, isNull);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+
+    final ShapeBorder? focusedShape = tester
+        .widget<Card>(find.byType(Card))
+        .shape;
+    expect(focusedShape, isA<RoundedRectangleBorder>());
+    expect((focusedShape! as RoundedRectangleBorder).side.width, 2);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(taps, 1);
+  });
+
+  testWidgets('la barra espaciadora también abre la tarjeta con foco', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () => taps++),
+        _colorsReturning(null),
+      ),
+    );
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.space);
+    await tester.pump();
+
+    expect(taps, 1);
   });
 }
