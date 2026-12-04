@@ -206,7 +206,14 @@ class _PokemonListViewState extends State<PokemonListView> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: <Widget>[
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(side, 8, side, 16),
+                    // Más los márgenes del sistema (barra de navegación de
+                    // Android de borde a borde, recortes en horizontal).
+                    padding: EdgeInsets.fromLTRB(
+                      side + MediaQuery.paddingOf(context).left,
+                      8,
+                      side + MediaQuery.paddingOf(context).right,
+                      16 + MediaQuery.paddingOf(context).bottom,
+                    ),
                     sliver: SliverMainAxisGroup(
                       slivers: <Widget>[
                         _itemsSliver(state, columns, cellHeight),
