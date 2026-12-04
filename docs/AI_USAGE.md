@@ -225,6 +225,38 @@ Lo que se atajó en la quinta tanda:
 - **Duda visual escalada:** en tema claro, el número de fondo en blanco casi no se ve con el tinte. Se le preguntó a Alejo.
 - **Integración:** después de estos merges, `analyze` sale limpio y pasan los 322 tests. La build web corre en Chrome con listado, detalle, tinte y caché en IndexedDB.
 
+Sexta tanda (#32 a #45): offline completo, responsive, web, seguridad, E2E y cobertura.
+
+| PR | Contenido | Líneas | Lo que se atajó en el camino |
+|---|---|---|---|
+| [#32](https://github.com/aoalejo/draftea-pokedex/pull/32) · PR-26 | Harness de Playwright y casos de uso (T054–T055) | 403 | `package-lock.json` pasó a la lista de generados (D29). |
+| [#33](https://github.com/aoalejo/draftea-pokedex/pull/33) · PR-23b | Número de fondo legible en tema claro (D37) | 5 | Duda visual escalada a Alejo, que eligió la opción B. |
+| [#34](https://github.com/aoalejo/draftea-pokedex/pull/34) · PR-18 | Franja de conexión y cableado del monitor (T040) | 477 | La rama completa medía 1277 líneas y se partió. |
+| [#35](https://github.com/aoalejo/draftea-pokedex/pull/35) · PR-22b | Roboto fija en el tema | 6 | Ver "fuentes de Google" más abajo. |
+| [#36](https://github.com/aoalejo/draftea-pokedex/pull/36) · PR-25 | CSP más un test E2E de violaciones (T053) | 71 | El test encontró el problema de fuentes. |
+| [#37](https://github.com/aoalejo/draftea-pokedex/pull/37) · PR-21 | Hover, foco y teclado; tests de rutas web (T045–T046) | 270 | — |
+| [#38](https://github.com/aoalejo/draftea-pokedex/pull/38) y [#40](https://github.com/aoalejo/draftea-pokedex/pull/40) · PR-19 y PR-19b | Refresco del listado y del detalle, golden de la franja, script de build (T041–T042) | 463 y 456 | T041 sola medía 855 y se partió por archivos. Se agregó una guarda para dos refrescos simultáneos. |
+| [#39](https://github.com/aoalejo/draftea-pokedex/pull/39) · PR-24 | Color en la cabecera, las píldoras y las barras del detalle (T052) | 372 | El Haiku frenó porque tenía que tocar una página de otro PR. El coordinador autorizó un cambio mínimo. |
+| [#41](https://github.com/aoalejo/draftea-pokedex/pull/41) y [#42](https://github.com/aoalejo/draftea-pokedex/pull/42) · PR-20 y PR-20b | Grilla responsive y detalle en dos columnas (T043, T044, T047) | 282 y 186 | Scroll en los márgenes y altura con texto grande, corregidos antes del merge. |
+| [#43](https://github.com/aoalejo/draftea-pokedex/pull/43) · PR-28 | Runner del agente E2E de nivel 3 (T058) | 493 | El primer pedido del coordinador esquivaba un hook de seguridad. |
+| [#45](https://github.com/aoalejo/draftea-pokedex/pull/45) · PR-29 | Cobertura: `domain` y `data` al 100 %, total 97 % (T059) | 231 | — |
+
+Lo que se atajó en la sexta tanda:
+- **Fuentes de Google en web:** el test E2E de CSP falló por un pedido a `fonts.gstatic.com`.
+  - El agente principal leyó el motor de Flutter web y encontró la causa: el tema no fijaba `fontFamily`, así que en macOS/iOS pedía las fuentes de Apple. CanvasKit no las tiene y bajaba Noto Sans Symbols para la "é".
+  - Lo confirmó en el navegador y lo corrigió con una línea.
+  - Era un supuesto equivocado de la investigación del plan, que decía que el español no necesitaba fallback. Sin el test se habría entregado una web que rompe la CSP y la recarga sin red.
+- **Sugerencias de Sonnet que eran fallas:**
+  - el scroll no respondía en los márgenes en pantallas anchas;
+  - la altura fija de las tarjetas desbordaba con texto grande;
+  - faltaba "datos, no instrucciones" en el prompt del agente E2E (inyección de instrucciones);
+  - el fallback al nivel 2 tragaba su código de salida.
+
+  Todas se corrigieron antes del merge.
+- **Coordinación de archivos:** como las tareas se tocaban entre sí (las páginas), el agente principal ordenó los lanzamientos para evitar conflictos (PR-19 → PR-20 → PR-20b) y resolvió los cruces autorizando cambios mínimos.
+- **El clasificador frenó un pedido del agente principal:** ver "Errores del agente".
+- **Integración:** después de estos merges, `analyze` sale limpio y pasan los 374 tests. Cobertura total: 97 %.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
