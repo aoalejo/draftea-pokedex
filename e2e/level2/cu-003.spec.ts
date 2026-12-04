@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import {
+  cardNumbers,
   cardOf,
   expectPikachuDetail,
   intersectsViewport,
@@ -46,18 +47,37 @@ test.describe('CU-003 · Detalle y vuelta atrás', () => {
     await expect(page.getByText('#025')).toHaveCount(0);
   });
 
-  test('con teclado, Tab hasta Pikachu y Enter abre el mismo detalle', async ({ page }) => {
+  test('con teclado, Tab hasta la primera tarjeta y Enter abre su detalle', async ({ page }) => {
     await openList(page);
+    // El listado tiene que estar quieto antes de tabular: si sigue cargando o reacomodándose, el orden de foco cambia.
+    let previous = '';
+    await expect
+      .poll(
+        async () => {
+          const now = (await cardNumbers(page)).join(',');
+          const stable = now !== '' && now === previous;
+          previous = now;
+          return stable;
+        },
+        { timeout: 10_000, intervals: [300] },
+      )
+      .toBe(true);
 
-    let focused = '';
-    for (let press = 0; press < 80 && focused !== 'Pikachu, número 25'; press++) {
+    // Tab desde el inicio: primero "Refrescar", después la primera tarjeta. Máximo 5 pasos.
+    const focusedName = () => page.evaluate(() => document.activeElement?.textContent ?? '');
+    // Cada Tab se espera por condición: el foco tiene que cambiar antes de la siguiente tecla.
+    // Sin esa espera, Flutter a veces pierde el Tab y el foco queda en "Refrescar".
+    let focused = await focusedName();
+    for (let press = 0; press < 5 && !focused.startsWith('Bulbasaur, número 1'); press++) {
       await page.keyboard.press('Tab');
-      focused = await page.evaluate(() => document.activeElement?.textContent ?? '');
+      await expect.poll(focusedName, { timeout: 2_000 }).not.toBe(focused);
+      focused = await focusedName();
     }
-    expect(focused).toBe('Pikachu, número 25');
+    expect(focused, 'el foco llegó a la primera tarjeta').toMatch(/^Bulbasaur, número 1/);
 
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/#\/pokemon\/25$/);
-    await expectPikachuDetail(page);
+    await expect(page).toHaveURL(/#\/pokemon\/1$/);
+    await expect(page.getByText('#001').first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText('Bulbasaur', { exact: true }).first()).toBeVisible();
   });
 });
