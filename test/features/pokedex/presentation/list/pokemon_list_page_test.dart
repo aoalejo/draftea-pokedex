@@ -322,7 +322,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
   }
 
-  for (final (double width, int columns) in [(400, 1), (700, 4), (1600, 6)]) {
+  for (final (double width, int columns) in [(400, 1), (700, 2), (1600, 3)]) {
     testWidgets('a ${width.toInt()} px muestra $columns columna(s)', (
       tester,
     ) async {
@@ -423,7 +423,7 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    expect(tester.getSize(find.byType(PokemonCard).first).height, 300);
+    expect(tester.getSize(find.byType(PokemonCard).first).height, 240);
   });
 
   testWidgets(

@@ -782,7 +782,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~80 líneas, sin contar la fuente.
   - **Commit:** `feat(theme): use Rubik for titles and numbers`
 
-- [ ] T069 Tarjeta del listado horizontal (PR-38, D44)
+- [x] T069 Tarjeta del listado horizontal (PR-38, D44)
   - **Caso de uso:** que la tarjeta aproveche el ancho y se lea como una ficha: el sprite a la izquierda, el número y el nombre a la derecha.
   - **Éxito:**
     - **Forma:** `Card` con `RoundedRectangleBorder` cuyo radio izquierdo es la mitad del alto real de la tarjeta (con `LayoutBuilder`) y el derecho 12 px. Con foco, la misma forma con borde `primary` de 2 px.
