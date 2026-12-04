@@ -16,8 +16,17 @@ export default defineConfig({
     video: 'on',
   },
   projects: [
+    // Mediciones de tiempo: primero, en serie y sin otros workers (ver level2/timing.spec.ts).
+    {
+      name: 'perf',
+      testMatch: /timing\.spec\.ts/,
+      fullyParallel: false,
+      use: { ...devices['Desktop Chrome'] },
+    },
     {
       name: 'chromium',
+      testIgnore: /timing\.spec\.ts/,
+      dependencies: ['perf'],
       use: { ...devices['Desktop Chrome'] },
     },
   ],
