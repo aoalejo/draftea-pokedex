@@ -107,5 +107,6 @@
   "typeIce": "Hielo",
   "typeDragon": "Dragón",
   "typeDark": "Siniestro",
-  "typeFairy": "Hada"
+  "typeFairy": "Hada",
+  "typeUnknown": "Desconocido"
 }

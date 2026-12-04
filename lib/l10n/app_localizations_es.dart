@@ -193,4 +193,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get typeFairy => 'Hada';
+
+  @override
+  String get typeUnknown => 'Desconocido';
 }
