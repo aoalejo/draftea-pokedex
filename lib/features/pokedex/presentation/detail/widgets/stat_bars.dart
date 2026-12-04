@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
@@ -39,30 +41,41 @@ class StatBars extends StatelessWidget {
           for (final BaseStat stat in stats)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: <Widget>[
-                  SizedBox(width: 130, child: Text(statLabel(l10n, stat.kind))),
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(4),
-                      child: LinearProgressIndicator(
-                        minHeight: 8,
-                        value: stat.value / maxBaseStat,
-                        color: color,
-                        backgroundColor:
-                            theme.colorScheme.surfaceContainerHighest,
+              child: LayoutBuilder(
+                builder: (BuildContext context, BoxConstraints box) => Row(
+                  children: <Widget>[
+                    // En columnas angostas (horizontal en teléfonos chicos) la etiqueta
+                    // se encoge para que el valor y la barra no desborden la fila (SC-006).
+                    SizedBox(
+                      width: math.min(130, box.maxWidth * 0.4),
+                      child: Text(
+                        statLabel(l10n, stat.kind),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                  ),
-                  SizedBox(
-                    width: 44,
-                    child: Text(
-                      '${stat.value}',
-                      textAlign: TextAlign.end,
-                      style: theme.textTheme.titleSmall,
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          minHeight: 8,
+                          value: stat.value / maxBaseStat,
+                          color: color,
+                          backgroundColor:
+                              theme.colorScheme.surfaceContainerHighest,
+                        ),
+                      ),
                     ),
-                  ),
-                ],
+                    SizedBox(
+                      width: math.min(44, box.maxWidth * 0.25),
+                      child: Text(
+                        '${stat.value}',
+                        textAlign: TextAlign.end,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
         ],
