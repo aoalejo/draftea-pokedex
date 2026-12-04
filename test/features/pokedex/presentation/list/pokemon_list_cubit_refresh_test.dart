@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -108,6 +110,31 @@ void main() {
       _loaded(_page('vieja'), fetchedAt: _oldFetch),
     ],
   );
+
+  test('un refresh con otro en curso devuelve el mismo future', () async {
+    final Completer<Resource<PokemonPage>> network =
+        Completer<Resource<PokemonPage>>();
+    when(() => repository.watchPage(0, forceRefresh: true)).thenAnswer(
+      (_) => Stream<Resource<PokemonPage>>.fromFuture(network.future),
+    );
+    final PokemonListCubit cubit = PokemonListCubit(repository: repository);
+    addTearDown(cubit.close);
+    await cubit.load();
+
+    final Future<bool> first = cubit.refresh();
+    final Future<bool> second = cubit.refresh();
+
+    expect(identical(first, second), isTrue);
+    network.complete(
+      ResourceData(
+        value: _page('nueva'),
+        source: DataSource.network,
+        fetchedAt: _newFetch,
+      ),
+    );
+    expect(await first, isTrue);
+    verify(() => repository.watchPage(0, forceRefresh: true)).called(1);
+  });
 
   test('refresh devuelve true si la red respondió y false si no', () async {
     final PokemonListCubit cubit = PokemonListCubit(repository: repository);

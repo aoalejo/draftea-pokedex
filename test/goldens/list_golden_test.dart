@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/connectivity/connection_banner.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
@@ -109,11 +111,20 @@ void _mockTemporaryDirectory() {
   });
 }
 
+PokemonListView _view(PokemonListState state) => PokemonListView(
+  state: state,
+  onItemVisible: (_) {},
+  onRetry: () {},
+  onRetryLoadMore: () {},
+  onOpen: (_) {},
+);
+
 Future<void> _pumpList(
   WidgetTester tester,
   PokemonListState state,
-  Size size,
-) async {
+  Size size, {
+  Widget? banner,
+}) async {
   _mockTemporaryDirectory();
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -132,13 +143,14 @@ Future<void> _pumpList(
         locale: const Locale('es'),
         home: Scaffold(
           appBar: AppBar(title: Text(l10n.appTitle)),
-          body: PokemonListView(
-            state: state,
-            onItemVisible: (_) {},
-            onRetry: () {},
-            onRetryLoadMore: () {},
-            onOpen: (_) {},
-          ),
+          body: banner == null
+              ? _view(state)
+              : Column(
+                  children: <Widget>[
+                    banner,
+                    Expanded(child: _view(state)),
+                  ],
+                ),
         ),
       ),
     ),
@@ -187,4 +199,24 @@ void main() {
       );
     });
   }
+
+  testWidgets('listado con datos y franja sin conexión 390x844', (
+    tester,
+  ) async {
+    await _pumpList(
+      tester,
+      _withData,
+      const Size(390, 844),
+      banner: ConnectionBanner(
+        state: const ConnectivityOffline(),
+        age: 'hace 3 horas',
+        onUpdate: () {},
+      ),
+    );
+
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/list_offline_390x844.png'),
+    );
+  });
 }

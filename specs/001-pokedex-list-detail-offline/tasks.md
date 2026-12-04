@@ -501,7 +501,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `connection_banner.dart`, `pokemon_list_page.dart`, `pokemon_detail_page.dart`, `lib/app/bootstrap.dart` y sus tests.
   - **Tamaño:** ~190 líneas · **Refs:** D8, D27, `docs/mockups/v5-franja.html` · **Commit:** `feat(app): add connection banner`
 
-- [ ] T041 [US3] Agregar el refresco (deslizar en táctil y botón "Refrescar" en web y escritorio) en `lib/features/pokedex/presentation/list/` y `lib/features/pokedex/presentation/detail/` (PR-19)
+- [x] T041 [US3] Agregar el refresco (deslizar en táctil y botón "Refrescar" en web y escritorio) en `lib/features/pokedex/presentation/list/` y `lib/features/pokedex/presentation/detail/` (PR-19)
   - **Caso de uso:** forzar datos frescos aunque estén vigentes (FR-030).
   - **Éxito:**
     - `refresh()` en los dos Cubits. En el listado trae de nuevo la página 1 y arma la lista desde ahí.
@@ -512,7 +512,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** los dos Cubits, las dos páginas y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D5, US3 escenarios 9 y 10 · **Commit:** `feat(app): add pull-to-refresh and refresh button`
 
-- [ ] T042 [US3] Agregar el golden de la franja y un script de build web en `tool/build_web.sh` (PR-19)
+- [x] T042 [US3] Agregar el golden de la franja y un script de build web en `tool/build_web.sh` (PR-19)
   - **Caso de uso:** fijar el diseño de la franja y poder probar la recarga sin red en web (D3).
   - **Éxito:**
     - Golden "listado con datos y franja sin conexión" en 390.

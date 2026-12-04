@@ -25,15 +25,52 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
   final PokemonSummary? _preview;
   StreamSubscription<Resource<PokemonDetail>>? _subscription;
   Completer<void>? _pending;
+  bool _refreshing = false;
+  bool _refreshedFromNetwork = false;
+
+  /// Refresco en curso: un `refresh()` que llega antes de que termine devuelve este mismo future.
+  Future<bool>? _inFlightRefresh;
 
   /// Escucha el repositorio. El future se completa cuando el stream termina,
   /// da error o la suscripción se cancela (por [retry] o [close]).
-  Future<void> load() async {
+  Future<void> load() => _listen();
+
+  /// Consulta de nuevo aunque los datos estén vigentes (FR-030). Con datos en
+  /// pantalla se queda lo mostrado; sin red no hay error. Devuelve true si la
+  /// red respondió: la pantalla lo usa para `acknowledge()` (FR-031).
+  Future<bool> refresh() => _inFlightRefresh ??= _runRefresh().whenComplete(
+    () => _inFlightRefresh = null,
+  );
+
+  Future<bool> _runRefresh() async {
+    _refreshing = true;
+    _refreshedFromNetwork = false;
+    final PokemonDetailState current = state;
+    emit(
+      current is DetailLoaded
+          ? DetailLoaded(
+              detail: current.detail,
+              fetchedAt: current.fetchedAt,
+              isRefreshing: true,
+            )
+          : DetailLoading(preview: _preview),
+    );
+    await _listen(forceRefresh: true);
+    if (isClosed) return false;
+    _refreshing = false;
+    final PokemonDetailState after = state;
+    if (after is DetailLoaded && after.isRefreshing) {
+      emit(DetailLoaded(detail: after.detail, fetchedAt: after.fetchedAt));
+    }
+    return _refreshedFromNetwork;
+  }
+
+  Future<void> _listen({bool forceRefresh = false}) async {
     await _cancelSubscription();
     final done = Completer<void>();
     _pending = done;
     _subscription = _repository
-        .watchDetail(id)
+        .watchDetail(id, forceRefresh: forceRefresh)
         .listen(
           _onResource,
           onError: (Object error, StackTrace stackTrace) {
@@ -47,8 +84,11 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
 
   Future<void> _cancelSubscription() async {
     _completePending();
-    await _subscription?.cancel();
+    final StreamSubscription<Resource<PokemonDetail>>? subscription =
+        _subscription;
     _subscription = null;
+    // Sin esperar: al cancelar, el stream deja de entregar eventos.
+    unawaited(subscription?.cancel());
   }
 
   void _completePending() {
@@ -65,8 +105,21 @@ class PokemonDetailCubit extends Cubit<PokemonDetailState> {
 
   void _onResource(Resource<PokemonDetail> resource) {
     switch (resource) {
-      case ResourceData<PokemonDetail>(:final value, :final fetchedAt):
-        emit(DetailLoaded(detail: value, fetchedAt: fetchedAt));
+      case ResourceData<PokemonDetail>(
+        :final value,
+        :final fetchedAt,
+        :final source,
+      ):
+        if (_refreshing && source == DataSource.network) {
+          _refreshedFromNetwork = true;
+        }
+        emit(
+          DetailLoaded(
+            detail: value,
+            fetchedAt: fetchedAt,
+            isRefreshing: _refreshing,
+          ),
+        );
       case ResourceFailure<PokemonDetail>(:final failure):
         _onFailure(failure);
     }

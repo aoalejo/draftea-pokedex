@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_type.dart';
@@ -27,7 +28,8 @@ class PokemonDetailView extends StatelessWidget {
     required this.onGoToList,
     this.connectivity = const ConnectivityOnline(),
     this.age,
-    this.onUpdate,
+    required this.onUpdate,
+    this.onRefresh,
     super.key,
   });
 
@@ -41,22 +43,34 @@ class PokemonDetailView extends StatelessWidget {
   /// Antigüedad de lo mostrado, si hay datos.
   final String? age;
 
-  /// Toca "Actualizar" en la franja.
-  final VoidCallback? onUpdate;
+  /// Toca "Actualizar" en la franja: refresca y, si la red responde, `acknowledge()`.
+  final VoidCallback onUpdate;
+
+  /// Deslizar hacia abajo y botón "Refrescar" (web y escritorio). Null no hace nada.
+  final Future<void> Function()? onRefresh;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final Future<void> Function() refresh = onRefresh ?? () async {};
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
+      appBar: AppBar(
+        title: Text(l10n.appTitle),
+        actions: <Widget>[
+          if (onRefresh != null && showsRefreshButton())
+            TextButton.icon(
+              onPressed: () => refresh(),
+              icon: const Icon(Icons.refresh),
+              label: Text(l10n.refresh),
+            ),
+        ],
+      ),
       body: Column(
         children: <Widget>[
-          ConnectionBanner(
-            state: connectivity,
-            age: age,
-            onUpdate: onUpdate ?? () {},
+          ConnectionBanner(state: connectivity, age: age, onUpdate: onUpdate),
+          Expanded(
+            child: RefreshIndicator(onRefresh: refresh, child: _body(l10n)),
           ),
-          Expanded(child: _body(l10n)),
         ],
       ),
     );
@@ -137,7 +151,8 @@ class PokemonDetailPage extends StatelessWidget {
               state: state,
               connectivity: connectivity,
               age: _ageOf(context, state),
-              onUpdate: () => context.read<ConnectivityCubit>().acknowledge(),
+              onUpdate: () => _refresh(context),
+              onRefresh: () => _refresh(context),
               onRetry: cubit.retry,
               onGoToList: () => context.go('/'),
             );
@@ -155,6 +170,14 @@ class PokemonDetailPage extends StatelessWidget {
       AppLocalizations.of(context),
     );
   }
+
+  /// Refresca el detalle. Si la red respondió, la franja pasa a "Online" (FR-031).
+  Future<void> _refresh(BuildContext context) async {
+    final bool responded = await context.read<PokemonDetailCubit>().refresh();
+    if (responded && context.mounted) {
+      context.read<ConnectivityCubit>().acknowledge();
+    }
+  }
 }
 
 class _DetailScroll extends StatelessWidget {
@@ -165,6 +188,9 @@ class _DetailScroll extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      // Siempre scrollable: el gesto de refresco tiene que funcionar aunque
+      // el contenido no llene la pantalla.
+      physics: const AlwaysScrollableScrollPhysics(),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: children,

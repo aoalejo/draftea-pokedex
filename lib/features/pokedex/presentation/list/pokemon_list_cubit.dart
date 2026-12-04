@@ -36,6 +36,9 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   bool _refreshing = false;
   bool _refreshedFromNetwork = false;
 
+  /// Refresco en curso: un `refresh()` que llega antes de que termine devuelve este mismo future.
+  Future<bool>? _inFlightRefresh;
+
   /// Su future se completa cuando el pedido termina, falla o se cancela.
   Future<void> load() {
     _cancelRequests();
@@ -51,7 +54,11 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   /// Trae de nuevo la primera página aunque esté vigente (FR-030). Cuando llega
   /// de la red, la lista se arma desde esa página. Sin red, lo mostrado queda.
   /// Devuelve true si la red respondió: la pantalla lo usa para `acknowledge()`.
-  Future<bool> refresh() async {
+  Future<bool> refresh() => _inFlightRefresh ??= _runRefresh().whenComplete(
+    () => _inFlightRefresh = null,
+  );
+
+  Future<bool> _runRefresh() async {
     _cancelRequests();
     _loadMore = LoadMoreStatus.idle;
     _loadMoreFailure = null;
