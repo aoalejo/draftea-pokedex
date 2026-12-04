@@ -734,7 +734,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 - [ ] T064 Master-detail desde 1200 px (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
 - [ ] T065 "Mostrar variaciones" (D9) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
+- [x] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
   - **Caso de uso:** ver la app en inglés o en español y que la elección se recuerde.
   - **Éxito:**
     - `lib/l10n/app_en.arb` con todas las claves del ARB en español traducidas (textos, tipos y estadísticas), regenerado con `gen-l10n`. `supportedLocales` incluye `es` y `en`.

@@ -108,5 +108,9 @@
   "typeDragon": "Dragón",
   "typeDark": "Siniestro",
   "typeFairy": "Hada",
-  "typeUnknown": "Desconocido"
+  "typeUnknown": "Desconocido",
+
+  "languageMenuTooltip": "Idioma",
+  "languageSpanish": "Español",
+  "languageEnglish": "English"
 }

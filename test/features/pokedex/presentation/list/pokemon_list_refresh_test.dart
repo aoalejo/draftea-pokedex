@@ -19,6 +19,7 @@ import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.
 import 'package:pokedex/l10n/app_localizations.dart';
 
 import '../../../../helpers/connectivity_fakes.dart';
+import '../../../../helpers/locale_fakes.dart';
 
 class _MockRepository extends Mock implements PokemonRepository {}
 
@@ -55,7 +56,7 @@ Widget _host(PokemonRepository repository, FakeConnectivity connectivity) {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('es'),
-          home: const PokemonListPage(),
+          home: withSpanishLocale(const PokemonListPage()),
         ),
       ),
     ),
