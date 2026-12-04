@@ -667,7 +667,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `e2e/casos/*.md`.
   - **Tamaño:** ~150 líneas · **Refs:** docs/PLAN.md §6, quickstart.md · **Commit:** `docs(e2e): add use cases CU-001 to CU-010`
 
-- [ ] T056 Escribir las specs de nivel 2 de CU-001 a CU-005 en `e2e/level2/` (PR-27)
+- [x] T056 Escribir las specs de nivel 2 de CU-001 a CU-005 en `e2e/level2/` (PR-27)
   - **Caso de uso:** verificar listado, paginación, detalle y vuelta, link directo e id inválido.
   - **Éxito:** una spec por caso, que busca los elementos por rol y etiqueta (FR-028). Pasa contra la build E2E.
   - **Archivos:** `e2e/level2/cu-001.spec.ts` a `cu-005.spec.ts`.
