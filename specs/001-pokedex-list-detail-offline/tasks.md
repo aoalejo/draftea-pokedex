@@ -465,7 +465,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_repository_impl.dart`, `pokeapi_remote_data_source.dart`, `pokemon_list_cubit.dart` y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D12, contracts/pokeapi.md › Headers · **Commit:** `feat(data): serve pages and details through the cache`
 
-- [ ] T038 [P] [US3] Crear el monitor de conexión en `lib/core/connectivity/` (PR-17)
+- [X] T038 [P] [US3] Crear el monitor de conexión en `lib/core/connectivity/` (PR-17)
   - **Caso de uso:** saber cuándo se pierde y vuelve la red, sumando el plugin y las fallas (D14).
   - **Éxito:**
     - `ConnectionMonitor` combina el stream de `connectivity_plus` (que se inyecta) con lo que reporta `ConnectionInterceptor`: una falla de red da `offline` y una respuesta correcta da `online`.
