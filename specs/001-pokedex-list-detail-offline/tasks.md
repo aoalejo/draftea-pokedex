@@ -392,7 +392,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `detail_header.dart`, `detail_facts.dart`, `stat_bars.dart`, `abilities_section.dart`, `detail_skeleton.dart` y sus tests.
   - **Tamaño:** ~220 líneas · **Refs:** contracts/ui.md, `docs/mockups/v2-detalle.html` · **Commit:** `feat(detail): add detail sections`
 
-- [ ] T032 [US2] Armar la página del detalle en `lib/features/pokedex/presentation/detail/pokemon_detail_page.dart` (PR-13)
+- [x] T032 [US2] Armar la página del detalle en `lib/features/pokedex/presentation/detail/pokemon_detail_page.dart` (PR-13)
   - **Caso de uso:** ver el detalle y volver al listado en la misma posición (FR-011, FR-012).
   - **Éxito:**
     - `PokemonDetailView` es pura y `PokemonDetailPage` es el contenedor.
