@@ -766,7 +766,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~250 líneas.
   - **Commit:** `feat(ui): add hero transition, animated stat bars and type pills loader`
 
-- [ ] T068 Rubik en títulos y números (PR-35, D41; después de T067, porque toca los mismos widgets)
+- [ ] T068 Rubik en títulos y números (PR-35, D41; va antes que T067, que se rebasea sobre esta porque toca los mismos widgets)
   - **Caso de uso:** darle carácter a la tipografía sin cambiar la lectura de los textos.
   - **Éxito:**
     - **Fuente:** `assets/fonts/Rubik-Variable.ttf` y su `OFL.txt`, declarados en `pubspec.yaml` como familia `Rubik`.
@@ -830,8 +830,8 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-29 | `pr/29-coverage` | T059 | < 400 | todo lo anterior | PR-30 |
 | PR-30 | `pr/30-readme` | T062 | (doc) | T060 | PR-29 |
 | PR-33 | `pr/33-english` | T066 | 350 | — | PR-34 |
-| PR-34 | `pr/34-animations` | T067 | 250 | PR-36 | PR-33 |
-| PR-35 | `pr/35-rubik` | T068 | 80 | PR-34 | — |
+| PR-34 | `pr/34-animations` | T067 | 250 | PR-35, PR-36 | PR-33 |
+| PR-35 | `pr/35-rubik` | T068 | 80 | — | PR-33, PR-36 |
 | PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
 
 ## Cobertura de requisitos
