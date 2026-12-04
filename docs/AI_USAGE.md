@@ -196,6 +196,35 @@ Lo que se atajó en la cuarta tanda:
 - **Duda visual sin escalar:** la ficha pide el número de fondo de la tarjeta en blanco semitransparente, y en tema claro casi no se ve hasta que entre el tinte de T050. Se mantuvo lo que pidió Alejo, y se vuelve a mirar con el tinte.
 - **Integración:** después de los 7 merges, `analyze` sale limpio y pasan los 203 tests.
 
+Quinta tanda (#16 a #31): MVP visible, detalle y caché conectada. Alejo pidió priorizar el MVP visible (PR-06 y PR-08) para ir probándolo.
+
+| PR | Contenido | Líneas | Revisión Sonnet | Lo que se atajó en el camino |
+|---|---|---|---|---|
+| [#16](https://github.com/aoalejo/draftea-pokedex/pull/16) y [#17](https://github.com/aoalejo/draftea-pokedex/pull/17) · PR-12 y PR-12b | Secciones del detalle (T031, partida en dos) | 349 y 392 | Aprobados | T031 sola medía 741 (estimado: 220). |
+| [#18](https://github.com/aoalejo/draftea-pokedex/pull/18) · PR-10 | DTO del detalle (T027) | 341 | Aprobado | Adelantado: solo necesitaba el dominio. |
+| [#19](https://github.com/aoalejo/draftea-pokedex/pull/19) · PR-11 | `PokemonDetailCubit` (T029) | 368 | Aprobado, con una corrección | El future de `load()` no se completaba al cancelarse. |
+| [#20](https://github.com/aoalejo/draftea-pokedex/pull/20), [#21](https://github.com/aoalejo/draftea-pokedex/pull/21) y [#22](https://github.com/aoalejo/draftea-pokedex/pull/22) · PR-06, PR-06b y PR-06c | Repositorio online, `PokemonListCubit` y sus casos borde (T018–T019) | 177, 416 y 288 | Aprobados | El test del Cubit medía 423 líneas y se repartió en dos PRs. |
+| [#23](https://github.com/aoalejo/draftea-pokedex/pull/23) · PR-08 | MVP visible: página, dependencias y router (T023–T024) | 324 | Aprobado | Rotura de integración con el PR-06c. |
+| [#24](https://github.com/aoalejo/draftea-pokedex/pull/24) · PR-10b | Detalle remoto (T028) | 288 | Aprobado | — |
+| [#25](https://github.com/aoalejo/draftea-pokedex/pull/25) · PR-09 | Tests de estados y goldens del listado (T025–T026) | 465 | Aprobado | — |
+| [#26](https://github.com/aoalejo/draftea-pokedex/pull/26), [#29](https://github.com/aoalejo/draftea-pokedex/pull/29) y [#31](https://github.com/aoalejo/draftea-pokedex/pull/31) · PR-13, PR-13c y PR-13b | Página y ruta del detalle, corrección de URL y goldens (T030, T032, T033) | 496, 49 y 106 | Aprobados | El agente principal encontró en Chrome que la URL no cambiaba. |
+| [#27](https://github.com/aoalejo/draftea-pokedex/pull/27) y [#28](https://github.com/aoalejo/draftea-pokedex/pull/28) · PR-16 y PR-16b | Caché en el repositorio, ETag y cajas de Hive (T037) | 210 y 357 | Aprobados | PRs apilados: hubo que cambiarle la base al #28. |
+| [#30](https://github.com/aoalejo/draftea-pokedex/pull/30) · PR-23 | Tinte de las tarjetas (T050–T051) | 458 | Aprobado, con una corrección | Se usaba la imagen después de soltarla. |
+
+Lo que se atajó en la quinta tanda:
+- **Rotura de integración:** el PR-06c (un stream que cierra sin datos pasa a ser un error) y el PR-08 (un smoke test con un repositorio que cerraba sin emitir) estaban bien cada uno por su lado, pero juntos rompían un test. Sonnet revisó cada PR contra la base que tenía. La rotura se detectó porque el agente principal corre `analyze` y los tests en la rama integrada después de cada merge, y la corrigió él mismo.
+- **Prueba en Chrome, que los tests no cubren:** al abrir el detalle desde el listado, la URL no cambiaba. Desde go_router 9, `push` no actualiza la URL salvo con una opción. Rompía FR-023 (link compartible y botón atrás del navegador). Lo encontró el agente principal probando la build en el navegador del app; ni el Haiku ni Sonnet lo habían visto.
+- **Fallas que Sonnet anotó como "sugerencias":**
+  - un future que no se completa colgaría el spinner de "deslizar para refrescar" (T041);
+  - leer los píxeles de una imagen ya liberada puede fallar en web.
+
+  El agente principal las pasó a correcciones antes del merge.
+- **Reordenar para no esperar:** el DTO y el Cubit del detalle solo dependían del dominio, así que se adelantaron mientras se hacía el PR-06. La ruta del detalle se juntó con la página, porque sin la página no tenía qué mostrar.
+- **Desvío del proceso:** el Haiku del PR-23 lanzó su propio revisor Sonnet en vez de esperar el del agente principal. La revisión fue completa y se aceptó, pero el agente principal revisó él mismo el punto delicado (la imagen liberada) antes de mergear.
+- **Marcas de tareas:** Alejo vio 0 de 41 tareas tachadas porque su visor no cuenta `[X]` en mayúscula. Se pasó todo a `[x]` y se agregó la regla a las convenciones.
+- **Duda visual escalada:** en tema claro, el número de fondo en blanco casi no se ve con el tinte. Se le preguntó a Alejo.
+- **Integración:** después de estos merges, `analyze` sale limpio y pasan los 322 tests. La build web corre en Chrome con listado, detalle, tinte y caché en IndexedDB.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
