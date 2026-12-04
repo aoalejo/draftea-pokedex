@@ -610,7 +610,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_color_cache.dart`, `bootstrap.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** D30 · **Commit:** `feat(color): add per-session pokemon color cache`
 
-- [ ] T051 [US1] Teñir las tarjetas con el color de cada Pokémon en `pokemon_card.dart` (PR-23)
+- [x] T051 [US1] Teñir las tarjetas con el color de cada Pokémon en `pokemon_card.dart` (PR-23)
   - **Caso de uso:** fondo al 10 % del color de la miniatura y tarjeta neutra si no hay color (FR-037).
   - **Éxito:**
     - La tarjeta pide el color a `PokemonColorCache` cuando se construye y lo aplica con 10 % de opacidad, sin saltos de layout.

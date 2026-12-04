@@ -1,4 +1,8 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/presentation/widgets/pokemon_image.dart';
@@ -6,45 +10,80 @@ import 'package:pokedex/l10n/app_localizations.dart';
 
 /// Tarjeta de un Pokémon en el listado: sprite en un círculo, nombre y número de fondo.
 ///
-/// [tint] tiñe el fondo con un 10 % del color; por ahora queda en `null` (neutra).
-class PokemonCard extends StatelessWidget {
-  const PokemonCard({
-    required this.summary,
-    required this.onTap,
-    this.tint,
-    super.key,
-  });
+/// Pide a [PokemonColorCache] el color de su miniatura al construirse y tiñe el
+/// fondo con un 10 % de ese color (FR-037). Sin color, queda neutra.
+class PokemonCard extends StatefulWidget {
+  const PokemonCard({required this.summary, required this.onTap, super.key});
 
   final PokemonSummary summary;
   final VoidCallback onTap;
-  final Color? tint;
+
+  @override
+  State<PokemonCard> createState() => _PokemonCardState();
+}
+
+class _PokemonCardState extends State<PokemonCard> {
+  late final PokemonColorCache _colors;
+  Color? _tint;
+
+  @override
+  void initState() {
+    super.initState();
+    _colors = context.read<PokemonColorCache>();
+    _requestTint();
+  }
+
+  @override
+  void didUpdateWidget(PokemonCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.summary.id != widget.summary.id ||
+        oldWidget.summary.spriteUrl != widget.summary.spriteUrl) {
+      _requestTint();
+    }
+  }
+
+  void _requestTint() {
+    final int id = widget.summary.id;
+    _tint = _colors.peek(id);
+    _colors.colorFor(id, _spriteProvider(widget.summary.spriteUrl)).then((
+      Color? color,
+    ) {
+      if (!mounted || id != widget.summary.id || color == _tint) return;
+      setState(() => _tint = color);
+    });
+  }
+
+  /// La misma fuente que muestra [PokemonImage], para leer la imagen ya cargada.
+  static ImageProvider _spriteProvider(String url) =>
+      kIsWeb ? NetworkImage(url) : CachedNetworkImageProvider(url);
 
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String name = displayName(summary.name);
+    final String name = displayName(widget.summary.name);
+    final Color? tint = _tint;
 
     return Semantics(
       button: true,
-      label: l10n.pokemonSemanticLabel(name, summary.id.toString()),
+      label: l10n.pokemonSemanticLabel(name, widget.summary.id.toString()),
       excludeSemantics: true,
       child: Card(
         elevation: 2,
         color: tint == null
             ? null
-            : Color.alphaBlend(tint!.withValues(alpha: 0.1), scheme.surface),
+            : Color.alphaBlend(tint.withValues(alpha: 0.1), scheme.surface),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           mouseCursor: SystemMouseCursors.click,
-          onTap: onTap,
+          onTap: widget.onTap,
           child: Stack(
             children: <Widget>[
               Positioned(
                 right: 8,
                 top: -6,
                 child: Text(
-                  formatNumber(summary.id),
+                  formatNumber(widget.summary.id),
                   style: TextStyle(
                     fontSize: 64,
                     fontWeight: FontWeight.w700,
@@ -67,7 +106,7 @@ class PokemonCard extends StatelessWidget {
                         border: Border.all(color: scheme.primary, width: 3),
                       ),
                       child: PokemonImage(
-                        url: summary.spriteUrl,
+                        url: widget.summary.spriteUrl,
                         size: 76,
                         semanticLabel: name,
                       ),
