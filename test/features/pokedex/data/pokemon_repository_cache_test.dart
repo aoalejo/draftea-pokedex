@@ -185,6 +185,26 @@ void main() {
       expect(failure.failure, const NetworkFailure());
       expect(failure.cached, isNotNull);
     });
+    test(
+      'página dañada con schema válido: se borra y se consulta sin ETag',
+      () async {
+        await _local.writePage(0, _corruptEntry());
+        final repo = _build(
+          (_) => jsonResponse(fixture('pokemon_page_offset0_limit30.json')),
+        );
+
+        final emitted = await repo.watchPage(0).toList();
+
+        expect(emitted.single, isA<ResourceData>());
+        expect((emitted.single as ResourceData).source, DataSource.network);
+        expect(
+          _adapter.requests.single.headers.containsKey('If-None-Match'),
+          isFalse,
+        );
+        final stored = await _local.readPage(0);
+        expect(stored!.payload, isNot(equals({'bad': 1})));
+      },
+    );
   });
 
   group('PokemonRepositoryImpl.watchDetail con caché', () {
@@ -216,5 +236,32 @@ void main() {
       final stored = await _local.readDetail(25);
       expect(stored!.fetchedAt, _now);
     });
+
+    test(
+      'detalle dañado con schema válido: se borra y se consulta sin ETag',
+      () async {
+        await _local.writeDetail(25, _corruptEntry());
+        final repo = _build((_) => jsonResponse(fixture('pokemon_25.json')));
+
+        final emitted = await repo.watchDetail(25).toList();
+
+        expect(emitted.single, isA<ResourceData>());
+        expect((emitted.single as ResourceData).source, DataSource.network);
+        expect(
+          _adapter.requests.single.headers.containsKey('If-None-Match'),
+          isFalse,
+        );
+        final stored = await _local.readDetail(25);
+        expect(stored!.payload, isNot(equals({'bad': 1})));
+      },
+    );
   });
 }
+
+CacheEntry _corruptEntry() => CacheEntry(
+  schemaVersion: cacheSchemaVersion,
+  fetchedAt: _now,
+  maxAgeSeconds: 86400,
+  etag: _etag,
+  payload: const {'bad': 1},
+);
