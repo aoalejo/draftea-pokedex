@@ -212,7 +212,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: con red, abrir la app, ver 30 tarjetas y bajar hasta que carguen 2 páginas más. Con el servicio caído, ver el error y el reintento (quickstart V1 a V4).
 
-- [ ] T016 [US1] Parsear la página del listado en `lib/features/pokedex/data/dto/pokemon_page_dto.dart` (PR-05)
+- [X] T016 [US1] Parsear la página del listado en `lib/features/pokedex/data/dto/pokemon_page_dto.dart` (PR-05)
   - **Caso de uso:** convertir `results[]` en `PokemonSummary` y guardar solo lo que se muestra (FR-013).
   - **Éxito:**
     - `PokemonPageDto.fromApi(json, offset)` descarta los resultados sin id válido (T014) y arma `PokemonPage` con `PokemonPage.hasMore = offset + items.length < 1025` (data-model.md `PokemonPage.hasMore`, `PokemonPage.items`).
