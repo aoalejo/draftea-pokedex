@@ -44,6 +44,8 @@ async function runCase(
 ): Promise<CaseResult> {
   const videoDir = join(opts.outDir, 'videos', id);
   const context = await browser.newContext({
+    // Los casos están en español; la app arranca en el idioma del sistema (D39).
+    locale: 'es-AR',
     viewport: { width: 1280, height: 800 },
     recordVideo: { dir: videoDir, size: { width: 1280, height: 800 } },
   });

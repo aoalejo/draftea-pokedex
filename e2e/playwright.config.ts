@@ -14,6 +14,9 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     video: 'on',
+    // Los casos están escritos en español. Desde D39 la app arranca en el idioma
+    // del sistema, y Chromium de Playwright viene en inglés.
+    locale: 'es-AR',
   },
   projects: [
     // Mediciones de tiempo: primero, en serie y sin otros workers (ver level2/timing.spec.ts).
