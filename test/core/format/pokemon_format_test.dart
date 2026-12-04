@@ -30,19 +30,27 @@ void main() {
 
   group('formatHeight', () {
     test('converts decimeters to meters with one decimal and comma', () {
-      expect(formatHeight(4), '0,4 m');
-      expect(formatHeight(17), '1,7 m');
+      expect(formatHeight(4, 'es'), '0,4 m');
+      expect(formatHeight(17, 'es'), '1,7 m');
     });
 
     test('shows a decimal even for whole meters', () {
-      expect(formatHeight(20), '2,0 m');
+      expect(formatHeight(20, 'es'), '2,0 m');
+    });
+
+    test('uses a point as decimal separator in English', () {
+      expect(formatHeight(17, 'en'), '1.7 m');
     });
   });
 
   group('formatWeight', () {
     test('converts hectograms to kilograms with one decimal and comma', () {
-      expect(formatWeight(60), '6,0 kg');
-      expect(formatWeight(69), '6,9 kg');
+      expect(formatWeight(60, 'es'), '6,0 kg');
+      expect(formatWeight(69, 'es'), '6,9 kg');
+    });
+
+    test('uses a point as decimal separator in English', () {
+      expect(formatWeight(69, 'en'), '6.9 kg');
     });
   });
 }

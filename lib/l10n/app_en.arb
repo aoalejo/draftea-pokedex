@@ -1,0 +1,106 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Pokédex",
+
+  "retry": "Retry",
+  "refresh": "Refresh",
+  "update": "Update",
+  "goToList": "Go to the list",
+
+  "endOfList": "You've reached the end of the Pokédex",
+  "loadMoreFailed": "Couldn't load more Pokémon",
+  "loadMoreOffline": "Offline: can't load more",
+  "emptyTitle": "There are no Pokémon to show",
+
+  "errorNoConnectionTitle": "No connection",
+  "errorNoConnectionBody": "Check your connection and try again.",
+  "errorUnexpectedTitle": "Something went wrong",
+  "errorUnexpectedBody": "We couldn't load the Pokédex.",
+
+  "notFoundTitle": "Pokémon not found",
+  "notFoundBody": "Check the number or go back to the list.",
+
+  "offlineBanner": "Offline, data downloaded {age}",
+  "@offlineBanner": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "connectionRestored": "Connection restored",
+
+  "ageJustNow": "just now",
+  "ageMinutes": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@ageMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageHours": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@ageHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYesterday": "yesterday",
+  "ageDays": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@ageDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+
+  "sectionData": "Data",
+  "sectionStats": "Stats",
+  "sectionAbilities": "Abilities",
+  "height": "Height",
+  "weight": "Weight",
+  "hiddenAbility": "Hidden",
+
+  "pokemonSemanticLabel": "{name}, number {number}",
+  "@pokemonSemanticLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+
+  "statHp": "HP",
+  "statAttack": "Attack",
+  "statDefense": "Defense",
+  "statSpecialAttack": "Sp. Atk",
+  "statSpecialDefense": "Sp. Def",
+  "statSpeed": "Speed",
+
+  "typeNormal": "Normal",
+  "typeFighting": "Fighting",
+  "typeFlying": "Flying",
+  "typePoison": "Poison",
+  "typeGround": "Ground",
+  "typeRock": "Rock",
+  "typeBug": "Bug",
+  "typeGhost": "Ghost",
+  "typeSteel": "Steel",
+  "typeFire": "Fire",
+  "typeWater": "Water",
+  "typeGrass": "Grass",
+  "typeElectric": "Electric",
+  "typePsychic": "Psychic",
+  "typeIce": "Ice",
+  "typeDragon": "Dragon",
+  "typeDark": "Dark",
+  "typeFairy": "Fairy",
+  "typeUnknown": "Unknown"
+}

@@ -32,13 +32,13 @@ class DetailFacts extends StatelessWidget {
               Expanded(
                 child: _Fact(
                   label: l10n.height,
-                  value: formatHeight(heightDecimeters),
+                  value: formatHeight(heightDecimeters, l10n.localeName),
                 ),
               ),
               Expanded(
                 child: _Fact(
                   label: l10n.weight,
-                  value: formatWeight(weightHectograms),
+                  value: formatWeight(weightHectograms, l10n.localeName),
                 ),
               ),
             ],

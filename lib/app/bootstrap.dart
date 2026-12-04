@@ -18,7 +18,10 @@ import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 /// Raíz de composición (D25): arma las dependencias a mano y arranca la app.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('es_AR');
+  await Future.wait(<Future<void>>[
+    initializeDateFormatting('es'),
+    initializeDateFormatting('en'),
+  ]);
 
   final monitor = ConnectionMonitor(
     connectivity: Connectivity().onConnectivityChanged,
