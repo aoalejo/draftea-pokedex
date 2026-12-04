@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/core/layout/breakpoints.dart';
 import 'package:pokedex/core/platform/refresh_button_policy.dart';
 import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
@@ -20,13 +21,6 @@ import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_skel
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/stat_bars.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
-
-/// Desde este ancho (D6, Material 3) el detalle usa dos columnas.
-/// Local hasta que `lib/core/layout/breakpoints.dart` (otro PR) lo unifique.
-const double _twoColumnMinWidth = 840;
-
-/// Ancho máximo del contenido en dos columnas (D6).
-const double _maxContentWidth = 1200;
 
 /// Vista pura del detalle (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.
 class PokemonDetailView extends StatelessWidget {
@@ -147,7 +141,9 @@ class PokemonDetailView extends StatelessWidget {
     }
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxContentWidth),
+        constraints: const BoxConstraints(
+          maxWidth: Breakpoints.maxContentWidth,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
@@ -165,7 +161,7 @@ class PokemonDetailView extends StatelessWidget {
   }
 
   static bool _isTwoColumn(BuildContext context) {
-    final bool wide = MediaQuery.sizeOf(context).width >= _twoColumnMinWidth;
+    final bool wide = MediaQuery.sizeOf(context).width >= Breakpoints.medium;
     final bool landscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     return wide || landscape;
