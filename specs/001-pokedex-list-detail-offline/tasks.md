@@ -98,7 +98,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `.githooks/pre-commit`.
   - **Tamaño:** ~25 líneas · **Refs:** D18 · **Commit:** `chore(security): add gitleaks pre-commit hook`
 
-- [ ] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
+- [X] T006 Reemplazar la app de ejemplo por una base con l10n en `lib/main.dart` (PR-01)
   - **Caso de uso:** arrancar sin el contador de ejemplo y con español como único idioma.
   - **Éxito:**
     - `main.dart` corre una app mínima con `AppLocalizations.delegate` y los delegados de Material, locale `es`, que muestra `appTitle`.
