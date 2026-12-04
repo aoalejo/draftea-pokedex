@@ -6,6 +6,8 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:pokedex/app/app.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/app/locale/locale_cubit.dart';
+import 'package:pokedex/app/locale/locale_store.dart';
 import 'package:pokedex/core/connectivity/connection_interceptor.dart';
 import 'package:pokedex/core/connectivity/connection_monitor.dart';
 import 'package:pokedex/core/network/dio_factory.dart';
@@ -18,7 +20,10 @@ import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 /// Raíz de composición (D25): arma las dependencias a mano y arranca la app.
 Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('es_AR');
+  await Future.wait(<Future<void>>[
+    initializeDateFormatting('es'),
+    initializeDateFormatting('en'),
+  ]);
 
   final monitor = ConnectionMonitor(
     connectivity: Connectivity().onConnectivityChanged,
@@ -29,27 +34,45 @@ Future<void> bootstrap() async {
       if (kDebugMode) NetworkLogInterceptor(),
     ],
   );
+  // Después de la caché: abrirla inicializa Hive.
   final local = await _openLocalCache();
   final PokemonRepository repository = PokemonRepositoryImpl(
     remote: PokeApiRemoteDataSource(dio),
     now: DateTime.now,
     local: local,
   );
+  final LocaleCubit localeCubit = LocaleCubit(
+    store: await _openLocaleStore(),
+    systemLocale: WidgetsBinding.instance.platformDispatcher.locale,
+  );
 
   runApp(
     RepositoryProvider<ConnectionMonitor>(
       create: (_) => monitor,
       dispose: (ConnectionMonitor monitor) => monitor.dispose(),
-      child: BlocProvider<ConnectivityCubit>(
-        create: (BuildContext context) =>
-            ConnectivityCubit(monitor: context.read<ConnectionMonitor>()),
-        child: RepositoryProvider<PokemonRepository>.value(
-          value: repository,
-          child: const PokedexApp(),
+      child: BlocProvider<LocaleCubit>(
+        create: (_) => localeCubit,
+        child: BlocProvider<ConnectivityCubit>(
+          create: (BuildContext context) =>
+              ConnectivityCubit(monitor: context.read<ConnectionMonitor>()),
+          child: RepositoryProvider<PokemonRepository>.value(
+            value: repository,
+            child: const PokedexApp(),
+          ),
         ),
       ),
     ),
   );
+}
+
+/// Abre la caja del idioma. Si no abre, el idioma vale solo esta sesión (D35, D39).
+Future<LocaleStore> _openLocaleStore() async {
+  try {
+    final Box<String> box = await Hive.openBox<String>(HiveLocaleStore.boxName);
+    return HiveLocaleStore(box);
+  } catch (_) {
+    return MemoryLocaleStore();
+  }
 }
 
 /// Abre las cajas de la caché. Si no abren (IndexedDB bloqueado, por ejemplo),

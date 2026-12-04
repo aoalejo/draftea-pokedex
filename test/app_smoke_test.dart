@@ -11,6 +11,7 @@ import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 
 import 'helpers/connectivity_fakes.dart';
+import 'helpers/locale_fakes.dart';
 
 /// Repositorio falso que no emite ni cierra: el listado queda en carga.
 ///
@@ -41,7 +42,7 @@ void main() {
         value: const _SilentRepository(),
         child: BlocProvider<ConnectivityCubit>.value(
           value: onlineConnectivityCubit(),
-          child: const PokedexApp(),
+          child: withSpanishLocale(const PokedexApp()),
         ),
       ),
     );

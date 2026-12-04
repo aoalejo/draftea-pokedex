@@ -88,5 +88,17 @@ Pendiente: Alejo. Resultado: _sin datos_.
 
 | Dispositivo | fps | Cuadros lentos (UI / raster) | Pasa |
 |---|---|---|---|
-| Xiaomi Redmi Note 13 Pro+ | pendiente | pendiente | pendiente |
+| Xiaomi Redmi Note 13 Pro+ | pendiente (profile) | pendiente (profile) | pendiente |
 | iPhone 11 | pendiente | pendiente | pendiente |
+
+**Medición preliminar en el Redmi Note 13 Pro+, en build debug** (4/12, 10:54).
+
+Datos:
+- Export de DevTools de Alejo.
+- 608 cuadros, pantalla a 60 Hz (presupuesto de 16,7 ms por cuadro).
+- Scroll del listado con red.
+
+Resultado (debug es más lento que profile; esto es un piso):
+- **UI (build):** mediana de 1,4 ms; p90 de 5,1 ms; p99 de 14,2 ms; máximo de 29,8 ms.
+- **Raster:** mediana de 2,3 ms; p90 de 4,9 ms; p99 de 7,0 ms; máximo de 8,7 ms.
+- **Cuadros que pasan el presupuesto:** 6 de 608 (1,0 %). Todos por build, ninguno por raster. Es compatible con que en profile se sostengan los 60 fps, pero el número que vale es el de la build profile.

@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/app/locale/language_menu_button.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/core/layout/breakpoints.dart';
@@ -206,7 +207,14 @@ class _PokemonListViewState extends State<PokemonListView> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: <Widget>[
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(side, 8, side, 16),
+                    // Más los márgenes del sistema (barra de navegación de
+                    // Android de borde a borde, recortes en horizontal).
+                    padding: EdgeInsets.fromLTRB(
+                      side + MediaQuery.paddingOf(context).left,
+                      8,
+                      side + MediaQuery.paddingOf(context).right,
+                      16 + MediaQuery.paddingOf(context).bottom,
+                    ),
                     sliver: SliverMainAxisGroup(
                       slivers: <Widget>[
                         _itemsSliver(state, columns, cellHeight),
@@ -294,6 +302,7 @@ class _PokemonListScaffold extends StatelessWidget {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: <Widget>[
+          const LanguageMenuButton(),
           if (showsRefreshButton())
             TextButton.icon(
               onPressed: () => _refresh(context),

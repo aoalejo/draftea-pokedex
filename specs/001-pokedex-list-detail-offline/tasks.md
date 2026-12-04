@@ -734,7 +734,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 - [ ] T064 Master-detail desde 1200 px (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
 - [ ] T065 "Mostrar variaciones" (D9) (grill en `docs/DECISIONS.md`, mockup en `docs/mockups/`): grill, mockup y después la ficha
-- [ ] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
+- [x] T066 Inglés como segundo idioma, con selector, en `lib/l10n/` y `lib/app/locale/` (PR-33, D39)
   - **Caso de uso:** ver la app en inglés o en español y que la elección se recuerde.
   - **Éxito:**
     - `lib/l10n/app_en.arb` con todas las claves del ARB en español traducidas (textos, tipos y estadísticas), regenerado con `gen-l10n`. `supportedLocales` incluye `es` y `en`.
@@ -757,6 +757,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** darle continuidad al paso del listado al detalle y un toque "Pokémon" a la carga.
   - **Éxito:**
     - **Hero:** el sprite de `pokemon_card.dart` y la imagen de `detail_header.dart` comparten `Hero(tag: 'pokemon-image-$id')`.
+    - **Cabecera de tamaño fijo (D43):** `DetailHeader` reserva siempre el lugar del artwork (200 px), también en la vista previa, con el sprite centrado en ese lugar. Al llegar el artwork no cambia ningún tamaño. Test: la altura de la cabecera es igual con vista previa y con datos.
     - **Barras:** `StatBars` anima cada barra de 0 a su valor en 600 ms, con ease-out y 60 ms de desfase entre barras, cuando aparece.
     - **Indicador:** `TypePillsLoader` (nuevo, en `lib/features/pokedex/presentation/widgets/`) muestra tres píldoras de tipos distintos elegidos al azar, que rebotan en secuencia. Los colores salen de `PokemonTypeColors` y las etiquetas de l10n. El `Random` se inyecta para los tests. Reemplaza el contenido de `LoadingMoreBar`.
     - **Movimiento reducido** (`MediaQuery.disableAnimations`): sin animación. Las barras aparecen llenas y las píldoras quietas.
@@ -766,7 +767,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~250 líneas.
   - **Commit:** `feat(ui): add hero transition, animated stat bars and type pills loader`
 
-- [x] T068 Rubik en títulos y números (PR-35, D41; después de T067, porque toca los mismos widgets)
+- [x] T068 Rubik en títulos y números (PR-35, D41; va antes que T067, que se rebasea sobre esta porque toca los mismos widgets)
   - **Caso de uso:** darle carácter a la tipografía sin cambiar la lectura de los textos.
   - **Éxito:**
     - **Fuente:** `assets/fonts/Rubik-Variable.ttf` y su `OFL.txt`, declarados en `pubspec.yaml` como familia `Rubik`.
@@ -830,8 +831,8 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-29 | `pr/29-coverage` | T059 | < 400 | todo lo anterior | PR-30 |
 | PR-30 | `pr/30-readme` | T062 | (doc) | T060 | PR-29 |
 | PR-33 | `pr/33-english` | T066 | 350 | — | PR-34 |
-| PR-34 | `pr/34-animations` | T067 | 250 | PR-36 | PR-33 |
-| PR-35 | `pr/35-rubik` | T068 | 80 | PR-34 | — |
+| PR-34 | `pr/34-animations` | T067 | 250 | PR-35, PR-36 | PR-33 |
+| PR-35 | `pr/35-rubik` | T068 | 80 | — | PR-33, PR-36 |
 | PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
 
 ## Cobertura de requisitos

@@ -24,6 +24,7 @@ import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.
 import 'package:pokedex/l10n/app_localizations.dart';
 
 import '../../../../helpers/connectivity_fakes.dart';
+import '../../../../helpers/locale_fakes.dart';
 
 /// Repositorio falso: cada `watchPage` abre un stream que el test controla.
 /// Así el test decide cuándo llega cada página, falla o se cierra.
@@ -100,7 +101,7 @@ Widget _host(PokemonRepository repository, {TextScaler? textScaler}) {
                   data: MediaQuery.of(context).copyWith(textScaler: textScaler),
                   child: child!,
                 ),
-          home: const PokemonListPage(),
+          home: withSpanishLocale(const PokemonListPage()),
         ),
       ),
     ),
@@ -458,7 +459,7 @@ void main() {
   );
 
   testWidgets(
-    'Tab desde el inicio llega a la primera tarjeta, pasando por Refrescar (V15, FR-025)',
+    'Tab desde el inicio llega a la primera tarjeta, pasando por el globo y Refrescar (V15, FR-025, D39)',
     (tester) async {
       // Web y escritorio muestran el botón Refrescar en la barra (D5).
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
@@ -469,6 +470,11 @@ void main() {
         repository.page(0).add(_data(0));
         await tester.pump();
         await tester.pump();
+
+        // Globo de idioma, después Refrescar, después la primera tarjeta.
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        expect(_focusedCardId(), isNull);
 
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pump();

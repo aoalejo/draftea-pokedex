@@ -122,6 +122,8 @@ class _PokemonCardState extends State<PokemonCard> {
                       width: 88,
                       height: 88,
                       padding: const EdgeInsets.all(6),
+                      // Que nada de adentro se salga del círculo.
+                      clipBehavior: Clip.antiAlias,
                       decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,

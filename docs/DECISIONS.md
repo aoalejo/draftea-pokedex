@@ -126,6 +126,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** `cached_network_image` en mobile (guarda en disco lo visto y lo muestra sin red) e `Image.network` en web (caché del navegador). En los dos, un reemplazo del mismo tamaño mientras carga y otro si falla. Queda documentado que en web, pasados 5 minutos sin red, una imagen puede mostrar el reemplazo.
 - **Descartado:** cachear las imágenes con un service worker propio en web (más trabajo y más riesgo).
 - **Origen:** ronda 2 de arquitectura (4/12).
+- **Ajuste (Alejo, 4/12, prueba en Android):** en mobile, el reemplazo de carga es transparente y el fundido dura 150 ms. Antes era un cuadrado gris con un fundido de 1 s, que dejaba un velo sobre la imagen. Se descartó un fundido propio con `Image` y `CachedNetworkImageProvider` (opción C): con este ajuste alcanzó.
 
 ## D17 · Localización con `gen-l10n`
 
@@ -396,3 +397,16 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
   - **CSP y offline:** no cambian, porque la fuente se sirve desde el mismo origen.
 - **Descartado:** quedarse con Roboto (Alejo eligió darle más carácter); Nunito en todo (cambia también la lectura de los textos).
 - **Origen:** grill de la ronda 3 (4/12).
+
+## D42 · Borde del círculo de la tarjeta, del color del número de fondo
+
+- **Contexto:** el círculo blanco con la miniatura tenía borde rojo (`primary`), y el número grande de fondo va en blanco al 50 % en oscuro y en negro al 10 % en claro (D37).
+- **Decisión (Alejo, prueba en su Android):** el borde usa el mismo color que el número de fondo, calculado en un solo lugar.
+- **Descartado:** mantener el borde rojo (compite con el tinte de cada Pokémon).
+- **Origen:** prueba en dispositivo (4/12).
+
+## D43 · Cabecera del detalle de tamaño fijo
+
+- **Contexto:** al pasar de la vista previa (el sprite chico) al artwork del detalle, la cabecera cambiaba de tamaño y el contenido saltaba.
+- **Decisión (Alejo, prueba en su Android):** la cabecera reserva desde el primer momento el lugar del artwork (200 px). La vista previa muestra el sprite centrado en ese lugar, y el artwork lo reemplaza sin mover nada. Se hace con el Hero de T067, que aterriza en ese mismo lugar.
+- **Origen:** prueba en dispositivo (4/12).
