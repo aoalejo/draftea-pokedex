@@ -259,7 +259,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Contexto:** Alejo quiere que cada tarea la implemente un agente Haiku y que un agente Sonnet revise cada PR, con iteraciones chicas.
 - **Decisión:**
   - **O1 · PRs en GitHub:** repo privado [aoalejo/draftea-pokedex](https://github.com/aoalejo/draftea-pokedex), que se hace público al entregar. Cada iteración es un PR contra la rama de la feature. Sonnet revisa con `gh pr diff` y deja su revisión como comentario. Se mergea con merge commit, para que el historial muestre las tareas y los PRs.
-  - **O2 · Menos de 400 líneas por PR:** se cuentan las líneas agregadas más las borradas de código y tests. No cuentan los archivos generados (l10n, `*.g.dart`), `pubspec.lock`, las imágenes de los goldens ni los fixtures JSON.
+  - **O2 · Menos de 400 líneas por PR:** se cuentan las líneas agregadas más las borradas de código y tests. No cuentan los archivos generados (l10n, `*.g.dart`, `ios/Podfile`), `pubspec.lock`, las imágenes de los goldens, los fixtures JSON ni los textos de licencia de terceros (`**/LICENSE*`). Las licencias se sumaron en el PR-01, donde la de Roboto (204 líneas) llevaba el PR a 561; Alejo decidió excluirlas porque no es código para revisar, y la licencia Apache 2.0 pide incluir el texto completo.
   - **O3 · Ciclo de cada PR:**
     - Una tarea es un commit, y un PR junta de 1 a 3 tareas del mismo tema.
     - Haiku trabaja con la ficha de la tarea: caso de uso, definición de éxito, archivos y tamaño.
