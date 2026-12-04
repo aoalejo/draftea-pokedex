@@ -114,7 +114,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dominio, errores, formato, red e ids. Bloquea las historias.
 
-- [ ] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
+- [X] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
   - **Caso de uso:** la UI tiene que distinguir "sin conexión", "no encontrado" y "algo salió mal" (FR-026).
   - **Éxito:** `sealed class Failure` con `NetworkFailure`, `NotFoundFailure` y `UnexpectedFailure` (comparables con Equatable), y un test de igualdad.
   - **Archivos:** `lib/core/errors/failures.dart`, `test/core/errors/failures_test.dart`.
