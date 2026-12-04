@@ -25,7 +25,7 @@ Respaldo numérico de SC-001 a SC-009 (T060, D4). Este documento tiene la parte 
 | SC-007 | Links directos válidos abren el Pokémon correcto; atrás vuelve donde corresponde | **20/20** ids al azar (semilla fija) en pestaña nueva; atrás vuelve al listado en **5/5** | Sí |
 | SC-008 | Cada fallo da un mensaje y una salida, nunca pantalla en blanco | **7/7** casos (ver abajo) | Sí |
 | SC-009 (Android) | 60 fps en el Redmi Note 13 Pro+ | Build profile: **458 de 460** cuadros dentro de 16,7 ms; los 2 lentos son los primeros 0,22 s de la grabación, ninguno durante el scroll (ver abajo) | Sí |
-| SC-009 (iOS) | 60 fps en el iPhone 11 | Pendiente: Alejo | Pendiente |
+| SC-009 (iOS) | 60 fps en el iPhone 11 | Build profile: **328 de 329** cuadros dentro de 16,7 ms; el lento es de los primeros 0,13 s de la grabación (ver abajo) | Sí |
 
 ### Notas por criterio
 
@@ -92,7 +92,7 @@ Redmi medido por adb (abajo). iPhone 11: pendiente, Alejo.
 
 ### SC-009 (60 fps)
 
-Redmi medido en build profile (abajo). iPhone 11: pendiente, Alejo.
+Redmi y iPhone 11 medidos en build profile (abajo).
 
 1. `fvm flutter run --profile -d <dispositivo>` (nunca en debug).
 2. DevTools › Performance.
@@ -102,7 +102,15 @@ Redmi medido en build profile (abajo). iPhone 11: pendiente, Alejo.
 | Dispositivo | fps | Cuadros lentos (UI / raster) | Pasa |
 |---|---|---|---|
 | Xiaomi Redmi Note 13 Pro+ | 60 (todos los cuadros del scroll dentro del presupuesto) | 0 / 2, ambos al empezar la grabación | Sí |
-| iPhone 11 | pendiente | pendiente | pendiente |
+| iPhone 11 | 60 (todos los cuadros del scroll dentro del presupuesto) | 0 / 1, al empezar la grabación | Sí |
+
+**Medición en el iPhone 11, build profile** (4/12, 13:07).
+
+- Export de DevTools de Alejo, con `isProfileBuild: true`, iOS 26.5, Flutter 3.35.7. Pantalla a 60 Hz.
+- Scroll del listado con red: 329 cuadros en 2 tandas (200 y 129 cuadros seguidos).
+- **UI (build):** mediana de 0,8 ms; p90 de 2,1 ms; p99 de 7,7 ms; máximo de 14,6 ms. Ningún cuadro pasa el presupuesto.
+- **Raster:** mediana de 2,1 ms; p90 de 3,6 ms; p99 de 6,5 ms. Un solo cuadro lo pasa (77,1 ms), a los 0,13 s de empezar la grabación; ninguno durante el scroll.
+- La sesión es más corta que los 30 s del procedimiento (7,6 s con cuadros), pero cubre dos tandas de scroll con carga de imágenes.
 
 **Medición en el Redmi Note 13 Pro+, build profile** (4/12, 11:47). Es la que vale para SC-009.
 
