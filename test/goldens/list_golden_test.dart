@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
@@ -57,6 +59,9 @@ final List<PokemonSummary> _sample = [
 ];
 
 final DateTime _fetchedAt = DateTime.utc(2026, 12, 4, 12);
+
+/// Color fijo para todas las tarjetas: el resolver real necesita píxeles, y acá no hay imagen.
+Future<Color?> _fixedTint(ImageProvider image) async => const Color(0xFF78C850);
 
 final ListLoaded _withData = ListLoaded(
   items: _sample,
@@ -117,24 +122,28 @@ Future<void> _pumpList(
 
   final AppLocalizations l10n = lookupAppLocalizations(const Locale('es'));
   await tester.pumpWidget(
-    MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: buildLightTheme(),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('es'),
-      home: Scaffold(
-        appBar: AppBar(title: Text(l10n.appTitle)),
-        body: PokemonListView(
-          state: state,
-          onItemVisible: (_) {},
-          onRetry: () {},
-          onRetryLoadMore: () {},
-          onOpen: (_) {},
+    RepositoryProvider<PokemonColorCache>(
+      create: (_) => PokemonColorCache(resolver: _fixedTint),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: buildLightTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+        home: Scaffold(
+          appBar: AppBar(title: Text(l10n.appTitle)),
+          body: PokemonListView(
+            state: state,
+            onItemVisible: (_) {},
+            onRetry: () {},
+            onRetryLoadMore: () {},
+            onOpen: (_) {},
+          ),
         ),
       ),
     ),
   );
+  await tester.pump();
   await tester.pump();
 }
 

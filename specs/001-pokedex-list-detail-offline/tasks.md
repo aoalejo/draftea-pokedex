@@ -599,18 +599,18 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Depende de:** T048 (el test de contraste usa `onColorFor`).
   - **Tamaño:** ~170 líneas · **Refs:** D28, contracts/ui.md · **Commit:** `feat(theme): add fidelity theme and type colors`
 
-- [ ] T050 [US1] Crear la memoria de colores y la lectura de píxeles en `lib/app/pokemon_color_cache.dart` (PR-23)
+- [x] T050 [US1] Crear la memoria de colores y la lectura de píxeles en `lib/app/pokemon_color_cache.dart` (PR-23)
   - **Caso de uso:** calcular el color una vez por Pokémon por sesión, sin repetirlo al volver a mostrar la tarjeta (D30).
   - **Éxito:**
     - `PokemonColorCache` mantiene un `Map<int, Color?>` y expone `Future<Color?> colorFor(int id, ImageProvider image)`, que resuelve los bytes RGBA de la imagen ya cargada y llama a T048.
     - El cálculo se inyecta (`ColorResolver`), así los goldens usan un color fijo.
     - En debug, registra cuánto tarda cada cálculo.
-    - Se provee con `RepositoryProvider` en `bootstrap.dart`.
+    - Se provee con `RepositoryProvider` en `app.dart`.
     - Tests con un resolver falso: memoriza y calcula una sola vez por id.
-  - **Archivos:** `pokemon_color_cache.dart`, `bootstrap.dart` y sus tests.
+  - **Archivos:** `pokemon_color_cache.dart`, `app.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** D30 · **Commit:** `feat(color): add per-session pokemon color cache`
 
-- [ ] T051 [US1] Teñir las tarjetas con el color de cada Pokémon en `pokemon_card.dart` (PR-23)
+- [x] T051 [US1] Teñir las tarjetas con el color de cada Pokémon en `pokemon_card.dart` (PR-23)
   - **Caso de uso:** fondo al 10 % del color de la miniatura y tarjeta neutra si no hay color (FR-037).
   - **Éxito:**
     - La tarjeta pide el color a `PokemonColorCache` cuando se construye y lo aplica con 10 % de opacidad, sin saltos de layout.

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
@@ -73,14 +74,17 @@ const ResourceFailure<PokemonPage> _offline = ResourceFailure(
 );
 
 Widget _host(PokemonRepository repository) {
-  return RepositoryProvider<PokemonRepository>.value(
-    value: repository,
-    child: MaterialApp(
-      theme: buildLightTheme(),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('es'),
-      home: const PokemonListPage(),
+  return RepositoryProvider<PokemonColorCache>(
+    create: (_) => PokemonColorCache(resolver: (_) async => null),
+    child: RepositoryProvider<PokemonRepository>.value(
+      value: repository,
+      child: MaterialApp(
+        theme: buildLightTheme(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+        home: const PokemonListPage(),
+      ),
     ),
   );
 }

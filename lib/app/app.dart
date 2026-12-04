@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/router.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
@@ -23,16 +25,19 @@ class _PokedexAppState extends State<PokedexApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      onGenerateTitle: (BuildContext context) =>
-          AppLocalizations.of(context).appTitle,
-      routerConfig: _router,
-      theme: buildLightTheme(),
-      darkTheme: buildDarkTheme(),
-      themeMode: ThemeMode.system,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('es'),
+    return RepositoryProvider<PokemonColorCache>(
+      create: (_) => PokemonColorCache(),
+      child: MaterialApp.router(
+        onGenerateTitle: (BuildContext context) =>
+            AppLocalizations.of(context).appTitle,
+        routerConfig: _router,
+        theme: buildLightTheme(),
+        darkTheme: buildDarkTheme(),
+        themeMode: ThemeMode.system,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('es'),
+      ),
     );
   }
 }
