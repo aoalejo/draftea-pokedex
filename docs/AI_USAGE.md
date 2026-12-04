@@ -287,6 +287,13 @@ Lo que encontró Alejo en su Android y no habían visto ni los tests ni el E2E e
 - **La build release no tenía red:** el permiso `INTERNET` solo estaba en los manifests de debug y profile. Todas las pruebas anteriores eran en debug, en web o en tests, así que nadie lo había visto. Habría llegado roto a la entrega.
 - **Lección:** la pasada en un dispositivo real, en release, encuentra cosas que ninguna otra capa de pruebas ve. Por eso T061 (validación a mano) es parte de la entrega.
 
+Profiling de SC-009 en el Redmi:
+- **Primero en debug, como piso.** Con el primer export, el agente notó que era una build debug (`isProfileBuild: false`). Lo anotó como medición preliminar y no como resultado.
+- **Después en profile.** La app se corrió con `flutter run --profile`. El agente abrió DevTools directo en Performance en el panel del navegador, porque `flutter run` solo imprime el link. Alejo hizo el scroll y exportó.
+- **Cómo se leyó el export:** el agente lo analizó con un script propio sobre `flutterFrames` (build y raster por cuadro, contra el presupuesto de la pantalla). No usó el promedio de fps que muestra DevTools.
+- **Resultado:** 458 de 460 cuadros dentro de 16,7 ms. Los 2 lentos son del arranque de la grabación (`docs/MEASUREMENTS.md`).
+- **Tropiezo en el camino:** en una corrida, apretar atrás en la pantalla raíz cerró la app y cortó la conexión con DevTools. Se relanzó.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
