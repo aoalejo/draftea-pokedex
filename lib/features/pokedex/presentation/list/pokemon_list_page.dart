@@ -18,11 +18,12 @@ import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_v
 import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
-/// Ancho máximo de una tarjeta en la grilla (D6: unos 200 px).
-const double _cardMaxWidth = 200;
+/// Ancho mínimo de una tarjeta en la grilla (D44: 300 px, para que el número entre
+/// a la derecha del círculo sin pisarlo).
+const double _cardMinWidth = 300;
 
-/// Alto de una tarjeta en la grilla a escala de texto 1; el contenido mide unos 140 px.
-const double _cardHeight = 150;
+/// Alto de una tarjeta en la grilla a escala de texto 1 (D44: 120 px).
+const double _cardHeight = 120;
 
 /// Separación entre tarjetas, en horizontal y en vertical.
 const double _cardSpacing = 12;
@@ -40,10 +41,13 @@ double _sideGutter(double width) =>
 
 /// Columnas para un ancho de [maxWidth] con [crossExtent] disponible.
 /// Por debajo de 600 px es una columna; desde ahí, las que entren con tarjetas
-/// de hasta [_cardMaxWidth] (la misma cuenta que SliverGridDelegateWithMaxCrossAxisExtent).
+/// de al menos [_cardMinWidth] (D44: se cuenta con mínimo, no con máximo, y nunca menos de una).
 int _columnsFor(double maxWidth, double crossExtent) {
   if (maxWidth < Breakpoints.compact) return 1;
-  return ((crossExtent + _cardSpacing) / (_cardMaxWidth + _cardSpacing)).ceil();
+  return math.max(
+    1,
+    ((crossExtent + _cardSpacing) / (_cardMinWidth + _cardSpacing)).floor(),
+  );
 }
 
 /// Vista pura del listado (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.

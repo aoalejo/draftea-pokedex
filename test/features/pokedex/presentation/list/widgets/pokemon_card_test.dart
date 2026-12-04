@@ -145,7 +145,10 @@ void main() {
 
     final Card card = tester.widget<Card>(find.byType(Card));
     expect(card.elevation, 2);
-    expect(card.shape, isNull);
+    final RoundedRectangleBorder shape = card.shape! as RoundedRectangleBorder;
+    expect(shape.side, BorderSide.none);
+    final BorderRadius radius = shape.borderRadius as BorderRadius;
+    expect(radius.topLeft.x, greaterThan(radius.topRight.x));
     expect(
       tester.widget<InkWell>(find.byType(InkWell)).mouseCursor,
       SystemMouseCursors.click,
@@ -187,7 +190,11 @@ void main() {
       ),
     );
 
-    expect(tester.widget<Card>(find.byType(Card)).shape, isNull);
+    expect(
+      (tester.widget<Card>(find.byType(Card)).shape! as RoundedRectangleBorder)
+          .side,
+      BorderSide.none,
+    );
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
@@ -220,6 +227,52 @@ void main() {
     await tester.pump();
 
     expect(taps, 1);
+  });
+
+  testWidgets(
+    'la forma es un semicírculo a la izquierda y 12 px a la derecha',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          SizedBox(
+            width: 358,
+            height: 120,
+            child: PokemonCard(summary: pikachu, onTap: () {}),
+          ),
+          _colorsReturning(null),
+        ),
+      );
+
+      final RoundedRectangleBorder shape =
+          tester.widget<Card>(find.byType(Card)).shape!
+              as RoundedRectangleBorder;
+      final BorderRadius radius = shape.borderRadius as BorderRadius;
+      expect(radius.topLeft.x, 60);
+      expect(radius.topRight.x, 12);
+    },
+  );
+
+  testWidgets('un nombre largo se corta con puntos y no desborda', (
+    tester,
+  ) async {
+    const PokemonSummary fletchinder = PokemonSummary(
+      id: 662,
+      name: 'fletchinder',
+      spriteUrl:
+          'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png',
+    );
+    await tester.pumpWidget(
+      _host(
+        SizedBox(
+          width: 300,
+          height: 120,
+          child: PokemonCard(summary: fletchinder, onTap: () {}),
+        ),
+        _colorsReturning(null),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('el sprite lleva el Hero con el tag del Pokémon', (tester) async {
