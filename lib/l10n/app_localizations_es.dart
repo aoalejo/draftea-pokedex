@@ -91,7 +91,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ageDays(int count) {
-    return 'hace $count días';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hace $count días',
+    );
+    return '$_temp0';
   }
 
   @override

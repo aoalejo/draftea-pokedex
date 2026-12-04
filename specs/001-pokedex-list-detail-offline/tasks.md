@@ -151,7 +151,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/pokemon_format.dart` y su test.
   - **Tamaño:** ~90 líneas · **Refs:** D6 (unidades), data-model.md `PokemonSummary.name`, `PokemonDetail.heightDecimeters`, `PokemonDetail.weightHectograms` · **Commit:** `feat(core): add number, name and unit formatting`
 
-- [ ] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
+- [X] T011 [P] Calcular la antigüedad relativa en `lib/core/format/relative_age.dart` (PR-03)
   - **Caso de uso:** el aviso dice "datos descargados hace 3 horas" (FR-015).
   - **Éxito:**
     - `String relativeAge(DateTime fetchedAt, DateTime now, AppLocalizations l10n)` devuelve:
