@@ -117,7 +117,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Contexto:** D7 pide fuentes incluidas en la app. Roboto es la fuente por defecto de Material, y probablemente la que el motor web va a buscar si la app no la trae.
 - **Decisión:** se incluye Roboto con los pesos que usa la interfaz. Una tipografía y un estilado propios quedan como pendiente opcional al final, definidos con mockups (regla de `CLAUDE.md`).
 - **Descartado por ahora:** Inter y Nunito, que además obligarían a redirigir el respaldo de fuentes del motor web.
-- **A verificar en el plan:** que la web no pida nada a `fonts.gstatic.com` al iniciar.
+- **Verificado en el plan (4/12):** el motor web (CanvasKit) descarga Roboto de `fonts.gstatic.com` si el `FontManifest` no trae una familia llamada `Roboto` (`canvaskit/fonts.dart` del SDK 3.35.7). Incluirla evita esa descarga. Los archivos salen del propio SDK (`material_fonts`, Apache 2.0).
 - **Origen:** ronda 1 de arquitectura (4/12).
 
 ## D16 · Imágenes: caché en disco en mobile y del navegador en web
@@ -163,3 +163,62 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** se mantiene Flutter 3.35.7 y `pub` resuelve las versiones anteriores compatibles. Las versiones exactas quedan en el plan.
 - **Descartado:** subir de Flutter el día de la entrega (cambian Xcode, Gradle y el toolchain).
 - **Origen:** ronda 2 de arquitectura (4/12).
+
+## D21 · Hooks de Claude Code como baranda del repo
+
+- **Contexto:** el agente trabaja con autonomía sobre un repo que tiene una clave real (`e2e/.env`) y un enunciado que no se publica (`challenge/`).
+- **Decisión:** hooks de proyecto en `.claude/settings.json` (versionado). Propuestos por Alejo y ajustados por el agente después de probarlos con 18 casos:
+  - No leer ni buscar dentro de `.env` ni de `.env.*` (salvo `.env.example`).
+  - No editar esos archivos ni `challenge/`.
+  - No correr comandos de Bash que mencionen un `.env`, ni `--no-verify`, `push -f` o `reset --hard`.
+  - `dart format` después de editar un `.dart`.
+  - `flutter analyze` al cerrar cada turno (bloquea una vez si falla).
+- **Ajustes del agente:** sumar Grep y `.env.*`, cerrar el hueco de `git push origin -f`, y dejar de bloquear `.env.example`, `process.env` y `Platform.environment`.
+- **Límites conocidos:**
+  - Una regex es una baranda, no una barrera de seguridad (`e2e/.e""nv` pasa). La protección real sigue siendo `.gitignore` más el hook de `gitleaks` (D18).
+  - La regex lee el comando entero, así que también bloquea un `git commit` cuyo mensaje *menciona* la bandera que saltea los hooks de git. Pasó con el primer commit de los hooks; se resolvió reformulando el mensaje.
+- **Origen:** Alejo, después de la ronda 1 del plan (4/12).
+
+## D22 · El repositorio expone streams
+
+- **Contexto:** la política de caché (D2, D12) emite primero lo guardado y después lo remoto.
+- **Decisión:** `PokemonRepository` devuelve `Stream<Resource<T>>` (`watchPage` y `watchDetail`, con `forceRefresh`). El Cubit solo traduce eventos a estados y no sabe nada de vigencia. Ver `contracts/repository.md`.
+- **Descartado:** futures separados con la orquestación en el Cubit, que meten la política de caché en `presentation`.
+- **Origen:** grill del plan, ronda 1 (4/12).
+
+## D23 · Estados sellados
+
+- **Contexto:** `CLAUDE.md` pide evitar `bool isLoading` sueltos que puedan contradecirse.
+- **Decisión:** clases selladas de primer nivel (`Loading`, `Loaded`, `Empty`, `Error`, y `NotFound` en el detalle). Dentro de `Loaded` del listado, un enum para "cargar más" (`idle`, `loading` o `failed`) y la antigüedad. Ver `data-model.md`.
+- **Descartado:** una sola clase con un enum `status` y `copyWith`.
+- **Origen:** grill del plan, ronda 1 (4/12).
+
+## D24 · Tests: la estrategia propuesta más golden tests básicos
+
+- **Contexto:** la constitución (VI) pide tests de Cubits, repositorio y DTOs; el agente propuso además una meta de cobertura y descartaba los golden tests.
+- **Decisión:**
+  - **Tests:** unitarios de lógica pura; el repositorio en 9 escenarios; `bloc_test` de los 3 Cubits; widget tests del listado, la franja y el esqueleto; nivel 2 de E2E.
+  - **Cobertura:** al menos 80 % en `domain` y `data`.
+  - **Golden tests básicos (Alejo):** listado sin datos, listado con datos y detalle con datos de prueba.
+  - **Todo parametrizable para poder testearlo:** las pantallas separan una vista pura (recibe estado y callbacks) del contenedor con `BlocBuilder`; la imagen, el reloj y los datos se inyectan.
+- **Detalles de los goldens (ronda 2):**
+  - Se usa `matchesGoldenFile` de `flutter_test`, sin paquetes extra.
+  - **Sin cargar la fuente real (Alejo):** se usa la fuente de test por defecto, porque lo que interesa es la distribución y los estados, no la tipografía. De paso, los goldens no cambian entre sistemas operativos.
+  - **Pantallas:** listado vacío, con datos, con la franja sin conexión y con error; detalle con datos y "no encontrado". Cada una en dos anchos (390 y 1280 px), en modo claro.
+  - Imagen inyectada (muestra el reemplazo) y reloj fijo.
+- **Descartado:** no tener golden tests (era la propuesta del agente), y cargar Roboto en los goldens (era la propuesta de la ronda 2).
+- **Origen:** grill del plan, rondas 1 y 2 (4/12).
+
+## D25 · Dependencias con `RepositoryProvider` y `BlocProvider`, sin `get_it`
+
+- **Contexto:** Alejo preguntó por `get_it`, por ser el estándar. Costaría poco (unos 15 a 20 minutos), pero la constitución (II) prohíbe los localizadores globales, así que adoptarlo exigía enmendarla.
+- **Decisión:** se mantiene la constitución. Un único `lib/app/bootstrap.dart` arma `dio`, Hive, las fuentes de datos y el repositorio, y los provee con `RepositoryProvider`. Cada ruta crea su Cubit con `BlocProvider`, y los tests construyen todo a mano.
+- **Descartado:** `get_it` solo en la raíz de composición (habría que enmendar la constitución para ganar poco), `get_it` en cualquier clase (esconde dependencias) e `injectable` (genera código para unos 8 registros).
+- **Origen:** grill del plan, ronda 2 (4/12).
+
+## D26 · Tema base, y el grill visual antes de las tareas
+
+- **Contexto:** las tareas de UI necesitan un diseño definido; el estilado propio quedó como pendiente (D15).
+- **Decisión:** Material 3 con `ColorScheme.fromSeed` (rojo Pokédex), claro y oscuro según el sistema, y Roboto. **Antes de `/speckit-tasks`** se hace un grill visual corto con mockups HTML en `docs/mockups/`: el listado en los 3 anchos, el detalle vertical y horizontal, y los estados (esqueleto, error, vacío, final de lista y la franja en sus dos versiones).
+- **Descartado:** hacer el grill visual recién antes de las tareas de UI (las tareas quedarían menos definidas).
+- **Origen:** grill del plan, ronda 2 (4/12).

@@ -67,6 +67,24 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Coincidencias:** en el resto de las preguntas, Alejo eligió lo que recomendaba el agente.
 - **Spec:** un mini-diff aprobado aparte pasó los ejemplos de URL a `/#/pokemon/25` y sumó la tipografía propia a Low Priority.
 
+### 6. Plan con `/speckit-plan` y su grill (4/12)
+
+- **Qué generó el agente:** `plan.md`, `research.md`, `data-model.md`, cuatro contratos (PokéAPI, repositorio, almacenamiento local, UI y rutas) y `quickstart.md` con 16 escenarios de validación. Las decisiones que Alejo todavía no había validado quedaron marcadas como PROPUESTA (P-A a P-E).
+- **Datos que verificó el agente para el plan:**
+  - Las versiones que realmente resuelve `pub` con Flutter 3.35.7, en un proyecto descartable, sin tocar el `pubspec` del repo.
+  - Con una build web de prueba, leyó el código del motor y confirmó que CanvasKit descarga Roboto de `fonts.gstatic.com` si la app no la trae. Eso validó D15.
+  - Encontró Roboto dentro del propio SDK, así que no hay que descargarla.
+- **Grill del plan:** 2 rondas; salieron D22 a D26.
+- **Dónde Alejo eligió distinto de lo que recomendaba el agente:**
+  - **`get_it`:** Alejo preguntó por él; el agente midió el costo (bajo) y mostró que exigía enmendar la constitución. Alejo decidió mantenerla y no usarlo (D25).
+  - **Golden tests:** el agente proponía no tenerlos. Alejo los sumó para las pantallas generales, con todo parametrizable, y después pidió que no cargaran la fuente real, para concentrarse en la distribución y en los errores (D24).
+- **Hooks de Claude Code (D21):**
+  - **Propuesta:** el conjunto de hooks fue de Alejo.
+  - **Pruebas:** antes de instalarlos, el agente los probó con 18 casos y encontró falsos positivos (bloqueaban `.env.example` y `process.env`) y huecos (`git push origin -f`, `.env.local`, la herramienta Grep). Propuso ajustes, que Alejo aprobó.
+  - **Verificación:** con los hooks instalados, el agente comprobó en la sesión que se ejecutan: el formateo corrigió una indentación a propósito, y un comando con `.env` quedó bloqueado.
+- **Algo para recordar:** en la ronda 1, la respuesta de Alejo a la Q28 trataba otro tema (los goldens). El agente no dio la Q28 por respondida y la volvió a preguntar.
+- **El hook atajó al propio agente:** el primer intento de commitear los hooks quedó bloqueado, porque el mensaje del commit nombraba literalmente la bandera que saltea los hooks de git. Es un falso positivo de la regex, que lee el comando entero. El agente reformuló el mensaje y lo anotó como límite conocido en D21.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
