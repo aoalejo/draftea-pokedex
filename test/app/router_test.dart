@@ -9,6 +9,7 @@ import 'package:pokedex/app/router.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
@@ -122,5 +123,32 @@ void main() {
 
     expect(find.byType(PokemonListPage), findsOneWidget);
     expect(find.byType(NotFoundPage), findsNothing);
+  });
+
+  testWidgets('push al detalle refleja la ruta en la URL, y pop vuelve a /', (
+    tester,
+  ) async {
+    await pumpAt(tester, '/');
+
+    router.push(
+      '/pokemon/2',
+      extra: const PokemonSummary(
+        id: 2,
+        name: 'ivysaur',
+        spriteUrl: 'https://example.invalid/2-sprite.png',
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+
+    expect(router.routeInformationProvider.value.uri.path, '/pokemon/2');
+    // La transición de página tarda más que la espera de pumpAt.
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.byType(PokemonDetailPage), findsOneWidget);
+
+    router.pop();
+    await tester.pump(const Duration(seconds: 3));
+
+    expect(router.routeInformationProvider.value.uri.path, '/');
+    expect(find.byType(PokemonListPage), findsOneWidget);
   });
 }
