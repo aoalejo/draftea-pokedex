@@ -297,6 +297,15 @@ Novena tanda (#58): la tarjeta horizontal y la primera build de iOS.
 - **Primera build de iOS:** hasta acá nadie había compilado para iOS. El agente la hizo en el simulador y probó listado, detalle, gesto de volver, horizontal e ícono. Commiteó el `Podfile.lock` y la integración de CocoaPods que generó `pod install`.
 - **Nombre de la app:** en esa misma prueba el agente vio que el nombre en el inicio era "Pokedex" en iOS y "pokedex" en Android. Alejo pidió unificarlo a "Pokédex".
 - **Lo que vio Alejo:** en el simulador en horizontal, el número de la tarjeta vieja se cortaba y el nombre no quedaba centrado. La tarjeta nueva lo resuelve: el número se achica si no entra y las tarjetas miden al menos 300 px.
+- **Error que se escapó del PR-38 ([#59](https://github.com/aoalejo/draftea-pokedex/pull/59), PR-39):**
+  - **Qué vio Alejo:** en su teléfono, el círculo no quedaba concéntrico con la punta redonda.
+  - **Causa:** la forma se calculaba con el alto de la celda (120), pero el `Card` tiene 4 px de margen, así que la tarjeta visible mide 112.
+  - **Por qué nadie lo vio:** el test del PR-38 miraba el radio declarado y no lo que se dibuja. Sonnet lo aprobó razonando sobre el código y los goldens.
+  - **Arreglo:** el test nuevo mide los rectángulos ya dibujados. Falló antes del arreglo (4 px de desvío) y pasa después.
+  - **Lección:** en layout, los tests tienen que medir lo dibujado, no los parámetros.
+- **SC-004 medido por adb:** con el teléfono en modo avión y conectado por USB, el agente hizo las 5 aperturas en frío del listado y las 5 del detalle. Grabó la pantalla con `screenrecord` y midió los tiempos cuadro a cuadro con `ffmpeg`, sin que Alejo tuviera que cronometrar.
+  - **Tropiezo 1:** el modo avión de MIUI había dejado el wifi prendido, así que la primera medición no habría sido sin conexión. El agente lo vio en la captura de pantalla y lo confirmó con adb antes de medir.
+  - **Tropiezo 2:** las grabaciones mostraban la pantalla de inicio del teléfono, así que se borraron después de sacar los números.
 
 Profiling de SC-009 en el Redmi:
 - **Primero en debug, como piso.** Con el primer export, el agente notó que era una build debug (`isProfileBuild: false`). Lo anotó como medición preliminar y no como resultado.
