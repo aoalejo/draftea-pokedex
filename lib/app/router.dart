@@ -12,17 +12,21 @@ import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dar
 final RegExp pokemonIdPattern = RegExp(r'^[1-9]\d{0,4}$');
 
 /// Rutas de la app (contracts/ui.md). Con la estrategia por defecto, las URLs llevan `#` (D13).
-GoRouter buildRouter() => GoRouter(
-  routes: <RouteBase>[
-    GoRoute(path: '/', builder: (_, _) => const PokemonListPage()),
-    GoRoute(
-      path: '/pokemon/:id',
-      builder: (BuildContext context, GoRouterState state) =>
-          _detailPage(context, state),
-    ),
-  ],
-  errorBuilder: (_, _) => const NotFoundPage(),
-);
+GoRouter buildRouter() {
+  // Sin esta opción, push/pop no actualizan la URL del navegador (FR-023).
+  GoRouter.optionURLReflectsImperativeAPIs = true;
+  return GoRouter(
+    routes: <RouteBase>[
+      GoRoute(path: '/', builder: (_, _) => const PokemonListPage()),
+      GoRoute(
+        path: '/pokemon/:id',
+        builder: (BuildContext context, GoRouterState state) =>
+            _detailPage(context, state),
+      ),
+    ],
+    errorBuilder: (_, _) => const NotFoundPage(),
+  );
+}
 
 /// Si el id no cumple la regla, muestra "no encontrado" sin crear el Cubit.
 /// Si cumple, el [PokemonSummary] de `extra` (si llega) es la vista previa.
