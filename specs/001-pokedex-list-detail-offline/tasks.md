@@ -79,7 +79,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `analysis_options.yaml`.
   - **Tamaño:** ~20 líneas · **Refs:** constitución VII · **Commit:** `chore(lint): enable stricter analysis rules`
 
-- [ ] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
+- [X] T004 [P] Configurar `gen-l10n` con `l10n.yaml` y `lib/l10n/app_es.arb` (PR-01)
   - **Caso de uso:** todos los textos de la interfaz salen de un ARB (FR-035, D17).
   - **Éxito:**
     - `l10n.yaml` con `arb-dir: lib/l10n`, `template-arb-file: app_es.arb` y `output-localization-file: app_localizations.dart`.
