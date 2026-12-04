@@ -75,7 +75,7 @@ Reglas:
 - **Implementación con agentes:**
   - Cada tarea de `tasks.md` tiene que estar definida al punto de que un agente Haiku la implemente sin adivinar: caso de uso, definición de éxito verificable, archivos que toca y tamaño estimado.
   - Un agente Sonnet revisa cada PR. Alejo revisa solo los críticos (arquitectura y conexión, lista en D33); el resto se mergea con la aprobación de Sonnet.
-  - Las iteraciones son chicas: cada PR, de menos de 400 líneas.
+  - Las iteraciones son chicas: cada PR apunta a menos de 400 líneas y se parte recién si llega a 500 (D29).
   - Cómo se cuentan las líneas y cómo se arman los PRs se define en la ronda de orden y recortes, antes de `/speckit-tasks`.
 
 ## Decisiones clave ya pensadas (validarlas en el plan)

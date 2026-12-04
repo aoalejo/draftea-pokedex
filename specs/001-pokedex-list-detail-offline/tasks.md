@@ -34,11 +34,11 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - Las pantallas separan una **vista pura** (recibe estado y callbacks) del contenedor con `BlocBuilder`, para poder testearlas y armar goldens (D24).
 - **PRs (D29):**
   - Rama `pr/NN-slug` desde `001-pokedex-list-detail-offline`. El PR va contra esa misma rama y se mergea con merge commit.
-  - Menos de 400 líneas, contando agregadas más borradas. No cuentan los archivos generados por herramientas (`lib/l10n/app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`, `ios/Podfile`), `pubspec.lock`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
+  - Objetivo: menos de 400 líneas, contando agregadas más borradas; hay margen hasta 499 antes de partir. No cuentan los archivos generados por herramientas (`lib/l10n/app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`, `ios/Podfile`), `pubspec.lock`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
     ```bash
     git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
     ```
-  - **Si da 400 o más,** partí en el límite entre tareas sin preguntar: guardá la rama completa en `backup/pr-NN-original` (local, sin push), rehacé `pr/NN-slug` desde la base con `git switch -C` y `git cherry-pick` de las primeras tareas que entren, y abrí el PR con esas. Las demás quedan para un `PR-NNb` que el coordinador lanza después del merge. Si una sola tarea pasa de 400, frená y reportá.
+  - **Si da 500 o más,** partí en el límite entre tareas sin preguntar: guardá la rama completa en `backup/pr-NN-original` (local, sin push), rehacé `pr/NN-slug` desde la base con `git switch -C` y `git cherry-pick` de las primeras tareas que entren, y abrí el PR con esas. Las demás quedan para un `PR-NNb` que el coordinador lanza después del merge. Si una sola tarea llega a 500, frená y reportá.
   - Sonnet revisa con `gh pr diff` contra la definición de éxito de cada ficha y contra la constitución, y deja su revisión como comentario. Hay hasta 2 vueltas de cambios; si no converge, toma el PR el agente principal.
   - **Al mergear cada PR,** el agente principal anota en `docs/AI_USAGE.md` (etapa de implementación) qué rechazó o corrigió la revisión y cualquier error del agente que se haya detectado.
 - **Formato:**
@@ -692,7 +692,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** la meta de D24.
   - **Éxito:** `fvm flutter test --coverage` más un resumen por carpeta (con `lcov --summary` o un script) en `docs/COVERAGE.md`. Tests extra donde falte.
   - **Archivos:** tests y `docs/COVERAGE.md`.
-  - **Tamaño:** variable, siempre por debajo de 400 · **Commit:** `test: raise domain and data coverage to 80%`
+  - **Tamaño:** variable, siempre por debajo de 500 · **Commit:** `test: raise domain and data coverage to 80%`
 
 - [ ] T060 Medir los criterios de éxito SC-001 a SC-009 en `docs/MEASUREMENTS.md` (Alejo y el agente principal)
   - **Caso de uso:** respaldar con números el README (D4).
