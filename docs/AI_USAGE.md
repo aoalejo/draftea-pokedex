@@ -257,6 +257,19 @@ Lo que se atajó en la sexta tanda:
 - **El clasificador frenó un pedido del agente principal:** ver "Errores del agente".
 - **Integración:** después de estos merges, `analyze` sale limpio y pasan los 374 tests. Cobertura total: 97 %.
 
+Séptima tanda (#46 a #49): E2E de nivel 2 completo y las fallas que encontró.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#46](https://github.com/aoalejo/draftea-pokedex/pull/46), [#48](https://github.com/aoalejo/draftea-pokedex/pull/48) y [#49](https://github.com/aoalejo/draftea-pokedex/pull/49) · PR-27, 27b y 27c | Specs de Playwright de CU-001 a CU-010 (T056–T057), incluidos el offline real y la recarga sin red | Specs intermitentes (tiempos en paralelo, Tabs más rápidos que el foco de Flutter web) y `waitForTimeout` arbitrarios. Sonnet los marcó como bloqueantes y se corrigieron; cada PR pasó tres o cinco corridas seguidas antes del merge. CU-010 (vigencia de 24 h) se cubrió con el reloj falso de Playwright. |
+| [#47](https://github.com/aoalejo/draftea-pokedex/pull/47) · PR-31 | Correcciones que encontró el E2E | Ver abajo. |
+
+Lo que encontró el E2E y no habían visto los tests de widgets ni las revisiones:
+- **Rotar no conservaba el Pokémon (V14):** la grilla guardaba el desplazamiento en píxeles. Antes de rotar se veía el #036 y después el #045. El revisor del PR de la grilla lo había dado por bueno; el E2E lo contradijo con datos.
+- **Con el teclado no se llegaba a las tarjetas en el navegador (V15):** en el widget test el foco sí llegaba. El nodo de semántica de la tarjeta no era enfocable, así que el Tab del navegador lo salteaba. Se verificó en el navegador, quitando el `fixme` antes del merge.
+- **Discrepancia entre el caso y la app:** CU-002 esperaba un texto distinto del que pide T022. Se corrigió el caso, no la app.
+- **Lección:** los tests de widgets prueban el árbol de Flutter, no lo que ve el navegador. El E2E sobre la build release cubrió la brecha.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
