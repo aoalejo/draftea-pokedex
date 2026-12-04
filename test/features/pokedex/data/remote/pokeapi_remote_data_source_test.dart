@@ -166,4 +166,87 @@ void main() {
       },
     );
   });
+
+  group('PokeApiRemoteDataSource.fetchDetail', () {
+    test('pide pokemon/{id}/', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_25.json')),
+      );
+
+      await _source(adapter).fetchDetail(25);
+
+      expect(
+        adapter.requests.single.uri.toString(),
+        'https://pokeapi.co/api/v2/pokemon/25/',
+      );
+    });
+
+    test('devuelve el detalle parseado con su max-age y su etag', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(
+          fixture('pokemon_25.json'),
+          headers: {'cache-control': 'public, max-age=3600', 'etag': 'W/"d"'},
+        ),
+      );
+
+      final remote = await _source(adapter).fetchDetail(25);
+
+      expect(remote.detail.id, 25);
+      expect(remote.detail.name, 'pikachu');
+      expect(remote.maxAgeSeconds, 3600);
+      expect(remote.etag, 'W/"d"');
+    });
+
+    test('usa 86400 segundos de max-age si la API no lo envía', () async {
+      final adapter = FakeHttpAdapter(
+        (_) => jsonResponse(fixture('pokemon_25.json')),
+      );
+
+      final remote = await _source(adapter).fetchDetail(25);
+
+      expect(remote.maxAgeSeconds, 86400);
+      expect(remote.etag, isNull);
+    });
+
+    test('un 404 es NotFoundFailure', () async {
+      final adapter = FakeHttpAdapter((_) => jsonResponse('{}', status: 404));
+
+      await expectLater(
+        _source(adapter).fetchDetail(99999),
+        throwsA(isA<NotFoundFailure>()),
+      );
+    });
+
+    test('sin conexión es NetworkFailure', () async {
+      final adapter = FakeHttpAdapter(
+        (options) => throw DioException.connectionError(
+          requestOptions: options,
+          reason: 'sin red',
+        ),
+      );
+
+      await expectLater(
+        _source(adapter).fetchDetail(25),
+        throwsA(isA<NetworkFailure>()),
+      );
+    });
+
+    test('un JSON sin los campos del detalle es UnexpectedFailure', () async {
+      final adapter = FakeHttpAdapter((_) => jsonResponse('{"id": 25}'));
+
+      await expectLater(
+        _source(adapter).fetchDetail(25),
+        throwsA(isA<UnexpectedFailure>()),
+      );
+    });
+
+    test('un cuerpo que no es un objeto JSON es UnexpectedFailure', () async {
+      final adapter = FakeHttpAdapter((_) => jsonResponse('[]'));
+
+      await expectLater(
+        _source(adapter).fetchDetail(25),
+        throwsA(isA<UnexpectedFailure>()),
+      );
+    });
+  });
 }

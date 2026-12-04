@@ -352,7 +352,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_detail_dto.dart` y su test.
   - **Tamaño:** ~170 líneas · **Refs:** data-model.md › Validaciones, contracts/local-storage.md · **Commit:** `feat(data): parse and trim pokemon detail`
 
-- [ ] T028 [US2] Agregar `fetchDetail` y `watchDetail` solo online en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` y `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-10)
+- [x] T028 [US2] Agregar `fetchDetail` y `watchDetail` solo online en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` y `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-10)
   - **Caso de uso:** traer el detalle solo cuando se abre (constitución V).
   - **Éxito:**
     - `fetchDetail(id)` en la fuente remota (`pokemon/{id}/`, con el mismo mapeo de errores que T017).

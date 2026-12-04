@@ -105,10 +105,101 @@ void main() {
   });
 
   group('PokemonRepositoryImpl.watchDetail', () {
-    test('lanza UnimplementedError hasta T028', () {
-      final (:repo, adapter: _) = _build((_) => jsonResponse('{}'));
+    const pikachu = 'pokemon_25.json';
 
-      expect(() => repo.watchDetail(25), throwsUnimplementedError);
+    test('emite el detalle de red con su fecha y cierra', () async {
+      final (:repo, :adapter) = _build((_) => jsonResponse(fixture(pikachu)));
+
+      final emitted = await repo.watchDetail(25).toList();
+
+      expect(emitted, hasLength(1));
+      final data = emitted.single as ResourceData;
+      expect(data.source, DataSource.network);
+      expect(data.fetchedAt, _now);
+      expect(data.value.id, 25);
+      expect(data.value.name, 'pikachu');
+      expect(adapter.requests, hasLength(1));
     });
+
+    test('emite ResourceFailure de red cuando no hay conexión', () async {
+      final (:repo, adapter: _) = _build(
+        (options) => throw DioException(
+          requestOptions: options,
+          type: DioExceptionType.connectionError,
+        ),
+      );
+
+      final emitted = await repo.watchDetail(25).toList();
+
+      final failure = emitted.single as ResourceFailure;
+      expect(failure.failure, const NetworkFailure());
+      expect(failure.cached, isNull);
+    });
+
+    test('emite NotFoundFailure ante un 404', () async {
+      final (:repo, adapter: _) = _build(
+        (_) => jsonResponse('{}', status: 404),
+      );
+
+      final emitted = await repo.watchDetail(99999).toList();
+
+      final failure = emitted.single as ResourceFailure;
+      expect(failure.failure, const NotFoundFailure());
+    });
+
+    test('emite UnexpectedFailure ante un JSON inválido', () async {
+      final (:repo, adapter: _) = _build((_) => jsonResponse('{"id": 25}'));
+
+      final emitted = await repo.watchDetail(25).toList();
+
+      final failure = emitted.single as ResourceFailure;
+      expect(failure.failure, const UnexpectedFailure());
+    });
+
+    test('dos llamadas simultáneas al mismo id hacen un solo pedido', () async {
+      final (:repo, :adapter) = _build((_) => jsonResponse(fixture(pikachu)));
+
+      final results = await Future.wait([
+        repo.watchDetail(25).toList(),
+        repo.watchDetail(25).toList(),
+      ]);
+
+      expect(adapter.requests, hasLength(1));
+      expect(results[0].single, results[1].single);
+    });
+
+    test('ids distintos no comparten pedido', () async {
+      final (:repo, :adapter) = _build((_) => jsonResponse(fixture(pikachu)));
+
+      await Future.wait([
+        repo.watchDetail(25).toList(),
+        repo.watchDetail(6).toList(),
+      ]);
+
+      expect(adapter.requests, hasLength(2));
+    });
+
+    test(
+      'tras una falla el mapa se limpia y el siguiente pedido sale a la red',
+      () async {
+        var calls = 0;
+        final (:repo, :adapter) = _build((_) {
+          calls++;
+          return calls == 1
+              ? jsonResponse('{}', status: 500)
+              : jsonResponse(fixture(pikachu));
+        });
+
+        final failed = await repo.watchDetail(25).toList();
+        final retried = await repo.watchDetail(25).toList();
+
+        expect(
+          (failed.single as ResourceFailure).failure,
+          const UnexpectedFailure(),
+        );
+        expect(retried.single, isA<ResourceData>());
+        expect(adapter.requests, hasLength(2));
+      },
+    );
   });
 }
