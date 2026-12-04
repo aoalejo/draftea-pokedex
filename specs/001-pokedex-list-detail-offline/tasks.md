@@ -550,7 +550,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_detail_page.dart` y su test.
   - **Tamaño:** ~120 líneas · **Refs:** D27 V2, `docs/mockups/v2-detalle.html` · **Commit:** `feat(layout): add two-column detail layout`
 
-- [ ] T045 [US4] Agregar la interacción de escritorio en `pokemon_card.dart` (PR-21)
+- [x] T045 [US4] Agregar la interacción de escritorio en `pokemon_card.dart` (PR-21)
   - **Caso de uso:** hover, cursor de mano, foco visible y Enter para abrir (FR-025).
   - **Éxito:**
     - La tarjeta sube de elevación en hover, usa `SystemMouseCursors.click`, muestra un foco visible y se abre con Enter.
