@@ -99,7 +99,7 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 ### Edge Cases
 
 - **Scroll rápido o eventos repetidos:** si se pide la siguiente página mientras otra está en camino, se hace un solo pedido; nunca aparecen ítems repetidos.
-- **Pantalla que no se llena:** en pantallas grandes, si la primera página no alcanza para hacer scroll, se siguen cargando páginas hasta llenar la pantalla (o se ofrece "Cargar más").
+- **Pantalla que no se llena:** en pantallas grandes, si la primera página no alcanza para hacer scroll, se siguen cargando páginas hasta llenar la pantalla.
 - **Conexión lenta:** si una consulta no logra conectar en 10 segundos o deja de recibir datos durante 15, se trata como falta de conexión (se muestra lo guardado si lo hay; si no, un error con reintentar).
 - **Conexión que va y viene:** si falla una página en el medio, se reintenta solo esa página; lo ya cargado no se pierde.
 - **Datos guardados dañados o de una versión anterior de la app:** se descartan sin mostrar errores y se vuelven a pedir; la app nunca se cierra por eso.

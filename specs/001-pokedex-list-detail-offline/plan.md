@@ -227,7 +227,8 @@ lib/
 │   ├── app.dart                      # MaterialApp.router, tema, delegados de l10n
 │   ├── bootstrap.dart                # armado de dependencias con RepositoryProvider (D25)
 │   ├── router.dart                   # go_router: / y /pokemon/:id, validación del id
-│   ├── theme.dart                    # Material 3 fidelity, semilla #E21C25, claro y oscuro, colores de tipo (D28)
+│   ├── theme.dart                    # Material 3 fidelity, semilla #E21C25, claro y oscuro (D28)
+│   ├── type_colors.dart              # ThemeExtension con los 18 colores de tipo (D28)
 │   ├── pokemon_color_cache.dart      # mapa id → color, provisto en la raíz (D30)
 │   └── connectivity/
 │       ├── connectivity_cubit.dart   # online / offline / restored
@@ -238,6 +239,7 @@ lib/
 │   ├── color/                        # colorPredominante (pura), onColorFor (contraste AA) (D30)
 │   ├── connectivity/                 # ConnectionMonitor (connectivity_plus + interceptor)
 │   ├── errors/                       # NetworkFailure, NotFoundFailure, UnexpectedFailure
+│   ├── layout/                       # cortes de 600, 840 y 1200 px (D6)
 │   └── format/                       # número #025, unidades es-AR, antigüedad relativa
 ├── features/pokedex/
 │   ├── domain/                       # PokemonSummary, PokemonPage, PokemonDetail, Resource, PokemonRepository
@@ -257,9 +259,11 @@ lib/
 assets/fonts/                         # Roboto (D15)
 web/index.html                        # CSP con <meta> (D18)
 .githooks/pre-commit                  # gitleaks (D18)
+tool/build_web.sh                     # build web release sin CDN (D3)
 
 test/                                 # espejo de lib/
 ├── fixtures/                         # JSON reales de la PokéAPI
+├── helpers/                          # utilidades de test (lectura de fixtures)
 ├── core/ …
 └── features/pokedex/{domain,data,presentation}/ …
 

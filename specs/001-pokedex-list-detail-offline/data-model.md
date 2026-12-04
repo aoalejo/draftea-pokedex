@@ -46,7 +46,7 @@ Fase 1 del plan. Los términos siguen el [glosario](../../docs/GLOSSARY.md). El 
 ### `Resource<T>`: lo que emite el repositorio (D22)
 
 Es una clase sellada:
-- `ResourceData<T>(value, source, fetchedAt)`: `source` puede ser `cache` o `network`. Del lado de la caché vienen también la vigencia y si el dato está vencido.
+- `ResourceData<T>(value, source, fetchedAt)`: `source` puede ser `cache` o `network`. La vigencia no viaja en el `Resource`: si lo guardado está vencido, el repositorio lo emite igual (`source: cache`) y después emite lo remoto (ver contracts/repository.md).
 - `ResourceFailure<T>(failure, cached)`: `cached` es lo último que se mostró, si había algo, para que la UI lo conserve.
 
 ## Datos (`lib/features/pokedex/data/`)

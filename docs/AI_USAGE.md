@@ -104,6 +104,22 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Conflicto que detectó el agente:** el loader con una Pokébola (de `PLAN.md`) chocaba con la regla de marca (D28). Se cambió por un indicador temático propio.
 - **Proceso:** repo privado en GitHub, creado por el agente con `gh`. PRs con merge commit y corte de alcance a las 13:00 (D29).
 
+### 8. Tareas con `/speckit-tasks` (4/12)
+
+- **Qué generó el agente:** `tasks.md` con 68 tareas. Cada una es una ficha para que la implemente un agente Haiku sin adivinar: caso de uso, definición de éxito verificable, archivos, tamaño estimado, referencias y mensaje de commit. Las tareas están agrupadas en 30 PRs de menos de 400 líneas, con dependencias y paralelismo (D29).
+- **Verificación automática del agente:** un script chequeó que el formato del checklist sea correcto y que cada tarea nombre su archivo, que ningún PR pase las 400 líneas (el más grande tiene unas 350), que los 39 requisitos tengan al menos una tarea, y que estén citados los 20 campos con reglas de `data-model.md`. La primera pasada encontró 2 campos sin citar y 9 tareas sin archivo en su línea; se corrigieron antes de mostrarlo.
+
+### 9. Análisis de consistencia con `/speckit-analyze` (4/12)
+
+- **Qué hizo el agente:** cruzó spec, plan, tareas, `data-model.md` y constitución sin modificar nada, y antes de informar cada hallazgo lo verificó contra los archivos.
+- **Resultado:** 12 hallazgos, todos en artefactos que el mismo agente había escrito.
+  - **1 crítico:** la definición de hecho de las tareas omitía "probado en al menos una plataforma", que exige la constitución.
+  - **1 alto:** T001 declaraba una fuente cuyos archivos recién copiaba T002, así que la primera tarea habría fallado.
+  - **6 medios:** dos tareas marcadas en paralelo que dependían de otras; el refresco no cerraba la franja de "Conexión restablecida"; el pie de "cargar más" no distinguía la falta de red; la barra de carga ignoraba "reducir movimiento"; y el ciclo de PR no incluía actualizar este registro.
+  - **4 bajos:** de consistencia entre documentos y de ambigüedad.
+- **Decisión de Alejo:** corregir los 12, incluidos los bajos. El agente mostró las ediciones como diff y las aplicó con el OK.
+- **Error del agente detectado por él mismo:** en el primer informe contó 5 medios en vez de 6. Lo corrigió al proponer las ediciones.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
