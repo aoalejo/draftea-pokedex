@@ -756,8 +756,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-12 | `pr/12-detail-widgets` | T031 | 220 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
 | PR-13 | `pr/13-detail-page` | T032–T033 | 240 | PR-11, PR-12 | PR-15 |
 | PR-14 | `pr/14-cache-local` | T034–T035 | 485 | PR-02 | PR-06 a PR-13 |
-| PR-15 | `pr/15-cache-loader` | T036 | 230 | PR-14 | PR-09 a PR-13 |
-| PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-10 | PR-17 |
+| PR-15 | `pr/15-cache-loader` | T036 (loader) | 490 | PR-14 | PR-09 a PR-13 |
+| PR-15b | `pr/15b-local-hardening` | T036 (fuente local, D35) | 130 | PR-14 | PR-15 |
+| PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-15b, PR-10 | PR-17 |
 | PR-17 | `pr/17-connectivity` | T038 | 310 | PR-04 | PR-14 a PR-16 |
 | PR-17b | `pr/17b-connectivity-cubit` | T039 | 230 | PR-17 | PR-14 a PR-16 |
 | PR-18 | `pr/18-banner` | T040 | 190 | PR-17b, PR-13 | — |
