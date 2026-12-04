@@ -67,4 +67,37 @@ void main() {
     expect(find.text('Mr Mime'), findsOneWidget);
     expect(find.text('Eléctrico'), findsNothing);
   });
+
+  testWidgets('la imagen comparte el Hero con el tag del Pokémon', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(DetailHeader.fromDetail(_pikachu, color: Colors.amber)),
+    );
+
+    expect(tester.widget<Hero>(find.byType(Hero)).tag, 'pokemon-image-25');
+  });
+
+  testWidgets(
+    'el número queda a la misma altura con vista previa y con datos',
+    (tester) async {
+      const preview = PokemonSummary(
+        id: 25,
+        name: 'pikachu',
+        spriteUrl: 'https://example.invalid/25.png',
+      );
+
+      await tester.pumpWidget(
+        _host(DetailHeader.fromPreview(preview, color: Colors.amber)),
+      );
+      final double previewTop = tester.getTopLeft(find.text('#025')).dy;
+
+      await tester.pumpWidget(
+        _host(DetailHeader.fromDetail(_pikachu, color: Colors.amber)),
+      );
+      final double detailTop = tester.getTopLeft(find.text('#025')).dy;
+
+      expect(detailTop, previewTop);
+    },
+  );
 }

@@ -9,6 +9,7 @@
   "goToList": "Go to the list",
 
   "endOfList": "You've reached the end of the Pokédex",
+  "loadingMore": "Loading more Pokémon",
   "loadMoreFailed": "Couldn't load more Pokémon",
   "loadMoreOffline": "Offline: can't load more",
   "emptyTitle": "There are no Pokémon to show",

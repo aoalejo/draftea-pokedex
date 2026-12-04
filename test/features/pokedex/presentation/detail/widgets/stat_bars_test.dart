@@ -5,12 +5,17 @@ import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/stat_bars.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
-Widget _host(Widget child) => MaterialApp(
+Widget _host(Widget child, {bool reduceMotion = false}) => MaterialApp(
   theme: buildLightTheme(),
   localizationsDelegates: AppLocalizations.localizationsDelegates,
   supportedLocales: AppLocalizations.supportedLocales,
   locale: const Locale('es'),
-  home: Scaffold(body: child),
+  home: Scaffold(
+    body: MediaQuery(
+      data: MediaQueryData(disableAnimations: reduceMotion),
+      child: child,
+    ),
+  ),
 );
 
 const List<BaseStat> _pikachuStats = <BaseStat>[
@@ -54,6 +59,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     final LinearProgressIndicator bar = tester.widget(
       find.byType(LinearProgressIndicator),
@@ -71,10 +77,80 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
 
     final LinearProgressIndicator bar = tester.widget(
       find.byType(LinearProgressIndicator),
     );
     expect(bar.value, closeTo(35 / 255, 1e-9));
+  });
+
+  group('animación', () {
+    List<double> bars(WidgetTester tester) => <double>[
+      for (final LinearProgressIndicator bar
+          in tester.widgetList<LinearProgressIndicator>(
+            find.byType(LinearProgressIndicator),
+          ))
+        bar.value ?? 0,
+    ];
+
+    testWidgets('las barras arrancan vacías', (tester) async {
+      await tester.pumpWidget(
+        _host(const StatBars(stats: _pikachuStats, color: Colors.amber)),
+      );
+
+      expect(bars(tester), everyElement(0));
+    });
+
+    testWidgets('a los 600 ms la primera está llena y la última no', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(const StatBars(stats: _pikachuStats, color: Colors.amber)),
+      );
+
+      await tester.pump(const Duration(milliseconds: 600));
+
+      expect(bars(tester).first, closeTo(35 / 255, 1e-9));
+      expect(bars(tester).last, lessThan(90 / 255));
+    });
+
+    testWidgets('al terminar, todas quedan en su valor', (tester) async {
+      await tester.pumpWidget(
+        _host(const StatBars(stats: _pikachuStats, color: Colors.amber)),
+      );
+
+      await tester.pumpAndSettle();
+
+      expect(bars(tester), <double>[
+        35 / 255,
+        55 / 255,
+        40 / 255,
+        50 / 255,
+        50 / 255,
+        90 / 255,
+      ]);
+    });
+
+    testWidgets('con reducir movimiento aparecen llenas, sin animar', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(
+          const StatBars(stats: _pikachuStats, color: Colors.amber),
+          reduceMotion: true,
+        ),
+      );
+
+      expect(bars(tester), <double>[
+        35 / 255,
+        55 / 255,
+        40 / 255,
+        50 / 255,
+        50 / 255,
+        90 / 255,
+      ]);
+      expect(tester.hasRunningAnimations, isFalse);
+    });
   });
 }

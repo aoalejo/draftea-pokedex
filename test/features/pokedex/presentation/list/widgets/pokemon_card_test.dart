@@ -221,4 +221,15 @@ void main() {
 
     expect(taps, 1);
   });
+
+  testWidgets('el sprite lleva el Hero con el tag del Pokémon', (tester) async {
+    await tester.pumpWidget(
+      _host(
+        PokemonCard(summary: pikachu, onTap: () {}),
+        _colorsReturning(null),
+      ),
+    );
+
+    expect(tester.widget<Hero>(find.byType(Hero)).tag, 'pokemon-image-25');
+  });
 }

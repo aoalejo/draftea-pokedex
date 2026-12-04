@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/features/pokedex/presentation/widgets/type_pills_loader.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
 
 const double _pulseMinOpacity = 0.45;
@@ -213,17 +214,18 @@ class LoadMoreFailedFooter extends StatelessWidget {
   }
 }
 
-/// Barra lineal fina de "cargando más". Con reducir movimiento queda al 100 %, estática.
+/// Pie de "cargando más": las píldoras de tipos que rebotan (D40).
 class LoadingMoreBar extends StatelessWidget {
   const LoadingMoreBar({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
-
-    return LinearProgressIndicator(
-      minHeight: 3,
-      value: reduceMotion ? 1 : null,
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surface,
+      child: const Padding(
+        padding: EdgeInsets.symmetric(vertical: 12),
+        child: Center(child: TypePillsLoader()),
+      ),
     );
   }
 }

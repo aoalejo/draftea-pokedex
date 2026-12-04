@@ -94,6 +94,8 @@ void main() {
       );
       await tester.pump();
     }
+    // Las barras de estadísticas se animan al entrar: se espera a que terminen.
+    await tester.pumpAndSettle();
   }
 
   testWidgets('detalle con datos de Pikachu, 390 px', (tester) async {
