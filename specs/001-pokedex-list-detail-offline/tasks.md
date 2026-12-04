@@ -417,7 +417,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: ver 3 páginas y 2 detalles, cortar la red y reabrir; se ven con la franja (quickstart V7 a V12).
 
-- [ ] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
+- [X] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
   - **Caso de uso:** decidir si algo guardado sigue vigente (D2, FR-017).
   - **Éxito:**
     - `CacheEntry` con `schemaVersion`, `fetchedAt`, `maxAgeSeconds`, `etag` y `payload`, más `toJson` y `fromJson` (data-model.md `CacheEntry.schemaVersion`, `CacheEntry.fetchedAt`, `CacheEntry.maxAgeSeconds`, `CacheEntry.etag`, `CacheEntry.payload`).
@@ -427,7 +427,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/cache/cache_entry.dart`, `cache_policy.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** data-model.md › CacheEntry, contracts/local-storage.md · **Commit:** `feat(cache): add cache entry and freshness policy`
 
-- [ ] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
+- [X] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
   - **Caso de uso:** guardar páginas y detalles, y descartar lo dañado (FR-013, FR-018).
   - **Éxito:**
     - Cajas `pokedex_pages_v1` (clave `offset:{n}`) y `pokedex_details_v1` (clave `id:{n}`), según contracts/local-storage.md.
