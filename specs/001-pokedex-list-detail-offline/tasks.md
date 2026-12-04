@@ -361,7 +361,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokeapi_remote_data_source.dart`, `pokemon_repository_impl.dart` y sus tests.
   - **Tamaño:** ~120 líneas · **Refs:** contracts/pokeapi.md, contracts/repository.md · **Commit:** `feat(data): fetch pokemon detail`
 
-- [ ] T029 [US2] Crear `PokemonDetailCubit` y sus estados en `lib/features/pokedex/presentation/detail/` (PR-11)
+- [x] T029 [US2] Crear `PokemonDetailCubit` y sus estados en `lib/features/pokedex/presentation/detail/` (PR-11)
   - **Caso de uso:** mostrar el detalle con su vista previa mientras carga (US2-2) y los estados de FR-011.
   - **Éxito:**
     - Estados sellados: `DetailLoading(preview?)`, `DetailLoaded(detail, fetchedAt, isRefreshing)`, `DetailNotFound` y `DetailError(failure, preview?)`.
