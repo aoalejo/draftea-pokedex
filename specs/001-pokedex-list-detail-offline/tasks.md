@@ -215,6 +215,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** convertir `results[]` en `PokemonSummary` y guardar solo lo que se muestra (FR-013).
   - **Éxito:**
     - `PokemonPageDto.fromApi(json, offset)` descarta los resultados sin id válido (T014) y arma `PokemonPage` con `PokemonPage.hasMore = offset + items.length < 1025` (data-model.md `PokemonPage.hasMore`, `PokemonPage.items`).
+    - Cada `PokemonSummary` lleva `PokemonSummary.spriteUrl` armado con `spriteUrl(id)` de T014 (data-model.md `PokemonSummary.spriteUrl`).
     - `toCacheJson` y `fromCacheJson` siguen el payload de [contracts/local-storage.md](contracts/local-storage.md).
     - Tests con los dos fixtures de página: 30 ítems, `hasMore` verdadero; 5 ítems (1021 a 1025), `hasMore` falso.
   - **Archivos:** `lib/features/pokedex/data/dto/pokemon_page_dto.dart` y su test.
@@ -301,6 +302,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
     - `router.dart` usa `go_router` con `/` y la estrategia de URL por defecto, con `#` (D13).
     - `app.dart` usa `MaterialApp.router` con los delegados de l10n.
     - `main.dart` llama al bootstrap.
+    - El bootstrap llama a `initializeDateFormatting('es_AR')` (de `package:intl/date_symbol_data_local.dart`) antes de `runApp`, porque `relative_age` usa `DateFormat('d/M/yyyy', 'es_AR')` (T011).
     - `flutter run -d chrome` muestra el listado real.
   - **Archivos:** `lib/app/bootstrap.dart`, `lib/app/router.dart`, `lib/app/app.dart`, `lib/main.dart`.
   - **Tamaño:** ~140 líneas · **Refs:** D13, D25, plan.md › Project Structure · **Commit:** `feat(app): wire dependencies, router and list route`
@@ -341,6 +343,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
       - `PokemonDetail.stats`, las 6 estadísticas en el orden de `StatKind`.
       - `PokemonDetail.abilities`, ordenadas por slot y con `isHidden`.
       - `PokemonDetail.heightDecimeters` y `PokemonDetail.weightHectograms`.
+      - `PokemonDetail.artworkUrl`, armado con `artworkUrl(id)` de T014.
     - Si falta un campo requerido, o no están las 6 estadísticas, lanza `FormatException` (que se mapea a `UnexpectedFailure`).
     - `toCacheJson` y `fromCacheJson` como en contracts/local-storage.md.
     - Tests con `pokemon_25.json`, `pokemon_6.json` (dos tipos) y `pokemon_1.json`, más un caso inválido.
@@ -733,10 +736,11 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR | Rama | Tareas | Líneas aprox. | Depende de | En paralelo con |
 |---|---|---|---|---|---|
 | PR-01 | `pr/01-setup` | T001–T006 | 255 | — | — |
-| PR-02 | `pr/02-domain` | T007–T009 | 240 | PR-01 | PR-03, PR-04, PR-22 |
+| PR-02 | `pr/02-domain` | T008 | 360 | PR-01 | PR-03, PR-04, PR-22 |
+| PR-02b | `pr/02b-domain-contract` | T007, T009 | 170 | PR-02 | PR-07, PR-22 |
 | PR-03 | `pr/03-format` | T010–T011 | 200 | PR-01 | PR-02, PR-04, PR-22 |
 | PR-04 | `pr/04-network-ids` | T012–T015 | 220 | PR-01 | PR-02, PR-03, PR-22 |
-| PR-05 | `pr/05-list-data` | T016–T017 | 240 | PR-02, PR-04 | PR-07 |
+| PR-05 | `pr/05-list-data` | T016–T017 | 240 | PR-02b, PR-04 | PR-07 |
 | PR-06 | `pr/06-list-cubit` | T018–T019 | 330 | PR-05 | PR-07, PR-14 |
 | PR-07 | `pr/07-list-widgets` | T020–T022 | 340 | PR-02, PR-03 | PR-05, PR-06 |
 | PR-08 | `pr/08-list-page-app` | T023–T024 | 290 | PR-06, PR-07 | PR-14 |
@@ -802,7 +806,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 ### Phase Dependencies
 
 - **Setup (Phase 1):** no depende de nada. Es el PR-01.
-- **Foundational (Phase 2):** depende de PR-01 y bloquea las historias. Sus tres PRs (PR-02, PR-03 y PR-04) van en paralelo.
+- **Foundational (Phase 2):** depende de PR-01 y bloquea las historias. Sus PRs (PR-02, PR-03 y PR-04) van en paralelo; PR-02b (T007 y T009) sale de partir PR-02 por tamaño y va después de él.
 - **US1 (Phase 3):** después de Foundational. Es el MVP.
 - **US2 (Phase 4):** reutiliza el repositorio y el router de US1, pero se puede probar sola, entrando por `/#/pokemon/25`.
 - **US3 (Phase 5):** PR-14, PR-15 y PR-17 arrancan en paralelo con US1 y US2. PR-16, PR-18 y PR-19 necesitan US2.
