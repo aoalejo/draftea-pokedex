@@ -370,7 +370,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_detail_state.dart`, `pokemon_detail_cubit.dart` y sus tests.
   - **Tamaño:** ~170 líneas · **Refs:** data-model.md › Transiciones (D23) · **Commit:** `feat(detail): add detail cubit`
 
-- [ ] T030 [US2] Agregar la ruta del detalle y la pantalla "no encontrado" en `lib/app/router.dart` y `lib/features/pokedex/presentation/detail/not_found_page.dart` (PR-11)
+- [x] T030 [US2] Agregar la ruta del detalle y la pantalla "no encontrado" en `lib/app/router.dart` y `lib/features/pokedex/presentation/detail/not_found_page.dart` (PR-11)
   - **Caso de uso:** abrir `/#/pokemon/25`, y que un id inválido no llegue a consultarse (FR-023, FR-024).
   - **Éxito:**
     - `/pokemon/:id` valida el id con `^[1-9]\d{0,4}$` antes de crear el Cubit; si no cumple, muestra `NotFoundPage` (texto y botón "Ir al listado").
@@ -392,7 +392,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `detail_header.dart`, `detail_facts.dart`, `stat_bars.dart`, `abilities_section.dart`, `detail_skeleton.dart` y sus tests.
   - **Tamaño:** ~220 líneas · **Refs:** contracts/ui.md, `docs/mockups/v2-detalle.html` · **Commit:** `feat(detail): add detail sections`
 
-- [ ] T032 [US2] Armar la página del detalle en `lib/features/pokedex/presentation/detail/pokemon_detail_page.dart` (PR-13)
+- [x] T032 [US2] Armar la página del detalle en `lib/features/pokedex/presentation/detail/pokemon_detail_page.dart` (PR-13)
   - **Caso de uso:** ver el detalle y volver al listado en la misma posición (FR-011, FR-012).
   - **Éxito:**
     - `PokemonDetailView` es pura y `PokemonDetailPage` es el contenedor.
