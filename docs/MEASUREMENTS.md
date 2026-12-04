@@ -18,7 +18,8 @@ Respaldo numérico de SC-001 a SC-009 (T060, D4). Este documento tiene la parte 
 | SC-002 | Menos de 50 KB por página y una sola consulta de datos | **1 consulta** de 1,2 KB, más los 30 sprites (25,4 KB): **26,7 KB** de cuerpo (31,9 KB con cabeceras HTTP), en una ventana de 390 px | Sí |
 | SC-003 | Reabrir lo ya visto, dentro de la vigencia, sin consultas | **0** consultas a `pokeapi.co` al recargar el listado y **0** al recargar el detalle de Pikachu | Sí |
 | SC-004 (web) | Sin red, con datos vistos, listado y detalle en menos de 1 s, recargando | Listado **540 ms** y detalle #25 **530 ms** (mediana de 5; incluyen arrancar Flutter) | Sí |
-| SC-004 (mobile) | Igual, en iOS o Android | Pendiente: Alejo | Pendiente |
+| SC-004 (Android) | Igual, en el Redmi Note 13 Pro+ (build release, apertura en frío) | Listado **898 ms** y detalle #25 **680 ms** (mediana de 5; ver abajo) | Sí |
+| SC-004 (iOS) | Igual, en el iPhone 11 | Pendiente: Alejo | Pendiente |
 | SC-005 | Catálogo completo: 1025 especies, #001 a #1025, sin repetidos ni faltantes | **1025** únicos, 0 faltantes, 0 fuera de rango, 0 repetidos a la vista; 48 desplazamientos, 6 s | Sí |
 | SC-006 | Ancho de 320 a 1920 px, vertical y horizontal, sin contenido cortado | 8 anchos x 2 orientaciones x (listado y detalle) = **32** casos, sin overflow (ver abajo) | Sí |
 | SC-007 | Links directos válidos abren el Pokémon correcto; atrás vuelve donde corresponde | **20/20** ids al azar (semilla fija) en pestaña nueva; atrás vuelve al listado en **5/5** | Sí |
@@ -66,7 +67,7 @@ La caché se corrompe desde `page.evaluate`, reescribiendo cada valor de las caj
 
 ### SC-004 en mobile
 
-Pendiente: Alejo. Resultado: _sin datos_.
+Redmi medido por adb (abajo). iPhone 11: pendiente, Alejo.
 
 1. Con la app instalada y con red, abrir el listado y el detalle de Pikachu (#25) para que queden guardados.
 2. Modo avión.
@@ -75,8 +76,19 @@ Pendiente: Alejo. Resultado: _sin datos_.
 
 | Dispositivo | Listado (mediana de 5) | Detalle #25 (mediana de 5) | Pasa |
 |---|---|---|---|
-| Xiaomi Redmi Note 13 Pro+ | pendiente | pendiente | pendiente |
+| Xiaomi Redmi Note 13 Pro+ | 898 ms (831 a 1028) | 680 ms (616 a 814) | Sí |
 | iPhone 11 | pendiente | pendiente | pendiente |
+
+**Cómo se midió en el Redmi** (4/12, 12:17, build release con la tarjeta horizontal):
+- **Sin red:** modo avión y wifi apagado. adb sigue funcionando por USB.
+- **Datos guardados:** el listado ya visto y el detalle de #25 abierto con red unos minutos antes.
+- **Cada corrida:** `am force-stop`, pantalla de inicio, `screenrecord` y `am start` de la actividad. El detalle se abre directo en `/pokemon/25`, con el extra `route` de Flutter, igual que la recarga de `/#/pokemon/25` en web.
+- **Lectura del video:** un script con `ffmpeg` compara cada cuadro con el anterior. El tiempo va desde el primer cuadro que cambia (empieza la ventana de la app) hasta el primero desde el cual la pantalla ya no cambia: el listado con sprites y el aviso "Sin conexión, datos descargados hace…", o el detalle con altura y peso.
+- **Qué hay en el medio:** la mayor parte del tiempo es pantalla negra mientras arranca el motor de Flutter. Después aparece el contenido guardado.
+- **Ojo con el número:**
+  - Mide desde la reacción de la pantalla, no desde el toque del dedo, así que le faltan unas decenas de milisegundos.
+  - En el detalle, las barras de estadísticas siguen animándose cuando el contenido ya está a la vista. Esa animación no cuenta.
+  - La corrida más lenta del listado fue de 1028 ms. La mediana cumple el objetivo.
 
 ### SC-009 (60 fps)
 
