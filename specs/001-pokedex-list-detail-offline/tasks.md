@@ -115,7 +115,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Purpose**: dominio, errores, formato, red e ids. Bloquea las historias.
 
-- [ ] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
+- [X] T007 [P] Crear los errores tipados en `lib/core/errors/failures.dart` (PR-02)
   - **Caso de uso:** la UI tiene que distinguir "sin conexión", "no encontrado" y "algo salió mal" (FR-026).
   - **Éxito:** `sealed class Failure` con `NetworkFailure`, `NotFoundFailure` y `UnexpectedFailure` (comparables con Equatable), y un test de igualdad.
   - **Archivos:** `lib/core/errors/failures.dart`, `test/core/errors/failures_test.dart`.
@@ -132,7 +132,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/domain/entities/{pokemon_summary,pokemon_page,pokemon_detail,pokemon_type}.dart` y los tests espejo.
   - **Tamaño:** ~140 líneas · **Refs:** data-model.md › Dominio · **Commit:** `feat(domain): add pokemon entities`
 
-- [ ] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
+- [X] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
   - **Caso de uso:** los Cubits consumen streams de lo guardado y de lo remoto sin conocer la vigencia (D22).
   - **Éxito:**
     - `sealed class Resource<T>`: `ResourceData(value, source, fetchedAt)` con `DataSource { cache, network }`, y `ResourceFailure(failure, cached)`.

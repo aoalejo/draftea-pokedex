@@ -1,8 +1,5 @@
 import 'package:equatable/equatable.dart';
 
-/// Último número de la Pokédex nacional, sin variaciones.
-const int pokedexSize = 1025;
-
 /// Un ítem del listado: número de Pokédex, nombre (slug de la API) y sprite chico.
 final class PokemonSummary extends Equatable {
   const PokemonSummary({
