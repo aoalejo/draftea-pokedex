@@ -34,9 +34,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - Las pantallas separan una **vista pura** (recibe estado y callbacks) del contenedor con `BlocBuilder`, para poder testearlas y armar goldens (D24).
 - **PRs (D29):**
   - Rama `pr/NN-slug` desde `001-pokedex-list-detail-offline`. El PR va contra esa misma rama y se mergea con merge commit.
-  - Objetivo: menos de 400 líneas, contando agregadas más borradas; hay margen hasta 499 antes de partir. No cuentan los archivos generados por herramientas (`lib/l10n/app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`, `ios/Podfile`), `pubspec.lock`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
+  - Objetivo: menos de 400 líneas, contando agregadas más borradas; hay margen hasta 499 antes de partir. No cuentan los archivos generados por herramientas (`lib/l10n/app_localizations*.dart`, `*.g.dart`, `*.freezed.dart`, `*.mocks.dart`, `ios/Podfile`), `pubspec.lock`, `package-lock.json`, `test/fixtures/**`, `**/goldens/*.png` ni los textos de licencia de terceros (`**/LICENSE*`). Para medir:
     ```bash
-    git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
+    git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' ':!**/package-lock.json' | awk '{s+=$1+$2} END {print s}'
     ```
   - **Si da 500 o más,** partí en el límite entre tareas sin preguntar: guardá la rama completa en `backup/pr-NN-original` (local, sin push), rehacé `pr/NN-slug` desde la base con `git switch -C` y `git cherry-pick` de las primeras tareas que entren, y abrí el PR con esas. Las demás quedan para un `PR-NNb` que el coordinador lanza después del merge. Si una sola tarea llega a 500, frená y reportá.
   - **Al terminar cada tarea,** marcala en este archivo con `- [x]`, con x minúscula: algunos visores no cuentan la mayúscula.
