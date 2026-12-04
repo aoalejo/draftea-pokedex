@@ -356,7 +356,7 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Contexto:** el runner del agente (T058) necesita un LLM compatible con OpenAI. Alejo tiene uno corriendo en su red.
 - **Decisión:**
   - El runner usa el modelo local de Alejo.
-  - Se configura con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` en el archivo de entorno local de `e2e/`, que está ignorado por git y lo completa Alejo. Ni la dirección ni la clave se commitean.
+  - Se configura con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL`, que el runner lee **solo de las variables de entorno del proceso**. El runner no carga ningún archivo: Alejo exporta las variables en su shell antes de correrlo. Ni la dirección ni la clave se commitean.
   - El razonamiento se elige por pedido con `LLM_THINKING`:
     - `off` manda `chat_template_kwargs: {enable_thinking: false}`;
     - `low`, `high` o `xhigh` mandan `reasoning_effort`.

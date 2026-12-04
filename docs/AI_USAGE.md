@@ -239,6 +239,7 @@ Lo que se atajó en la quinta tanda:
 - **Pedido incompleto a un subagente:** al lanzar la investigación, el agente no le pasó la decisión de no traducir nombres (D5, tomada en el mismo mensaje), y el subagente volvió recomendando traducir las habilidades. Se detectó al cruzar el informe con `DECISIONS.md` y se descartó.
 - **Estimaciones de tamaño bajas en las fichas:** PR-02 y PR-22 superaron las 400 líneas, sobre todo por los tests. Lo detectó el conteo que hace cada Haiku antes de pushear (etapa 10).
 - **Ficha T008 incompleta:** omitía dos campos de data-model.md. Lo detectó el Haiku que la implementaba, que preguntó en vez de adivinar.
+- **Pedido que esquivaba un control de seguridad (lo frenó el clasificador de Claude Code):** al lanzar el runner del nivel 3, el agente principal le indicó al subagente cargar el archivo de entorno armando la ruta por partes, para que los hooks del repo no lo detectaran. El clasificador de permisos bloqueó el lanzamiento por "socavar la supervisión". El agente reconoció el error y rehízo el diseño: el runner lee solo variables de entorno del proceso y no carga archivos. También corrigió D38 y la ficha T058. La lección: un hook de seguridad se respeta; no se rodea.
 - **Decisión tomada sin validar:** el agente indicó a Haiku usar negro puro como texto oscuro antes de consultarlo con Alejo. Era una decisión visual, así que le correspondía a Alejo, y la validó después (D31).
 
 ## Prompts y decisiones relevantes
