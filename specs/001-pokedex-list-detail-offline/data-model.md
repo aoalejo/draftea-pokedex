@@ -118,8 +118,8 @@ stateDiagram-v2
   Offline --> Restored: el plugin ve red, o una consulta responde bien
   Restored --> Online: la persona toca "Actualizar" o refresca
   Restored --> Offline: se vuelve a cortar
-  Offline --> Online: un refresco de la persona responde bien
 ```
 
 - `Offline` muestra la franja "Sin conexión, datos descargados hace …".
 - `Restored` muestra "Conexión restablecida" con el botón "Actualizar".
+- Un refresco de la persona que responde bien pasa por `Restored` (lo marca el interceptor al recibir la respuesta) y enseguida la pantalla llama a `acknowledge()` (T041), así que termina en `Online`. `acknowledge()` no hace nada en `Online` ni en `Offline`.

@@ -38,6 +38,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
     ```bash
     git diff --numstat origin/001-pokedex-list-detail-offline...HEAD -- . ':!pubspec.lock' ':!lib/l10n/app_localizations*.dart' ':!**/*.g.dart' ':!**/*.freezed.dart' ':!**/*.mocks.dart' ':!test/fixtures/**' ':!**/goldens/*.png' ':!**/LICENSE*' ':!ios/Podfile' | awk '{s+=$1+$2} END {print s}'
     ```
+  - **Si da 400 o más,** partí en el límite entre tareas sin preguntar: guardá la rama completa en `backup/pr-NN-original` (local, sin push), rehacé `pr/NN-slug` desde la base con `git switch -C` y `git cherry-pick` de las primeras tareas que entren, y abrí el PR con esas. Las demás quedan para un `PR-NNb` que el coordinador lanza después del merge. Si una sola tarea pasa de 400, frená y reportá.
   - Sonnet revisa con `gh pr diff` contra la definición de éxito de cada ficha y contra la constitución, y deja su revisión como comentario. Hay hasta 2 vueltas de cambios; si no converge, toma el PR el agente principal.
   - **Al mergear cada PR,** el agente principal anota en `docs/AI_USAGE.md` (etapa de implementación) qué rechazó o corrigió la revisión y cualquier error del agente que se haya detectado.
 - **Formato:**
@@ -749,8 +750,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-11 | `pr/11-detail-cubit-route` | T029–T030 | 290 | PR-08, PR-10 | PR-12 |
 | PR-12 | `pr/12-detail-widgets` | T031 | 220 | PR-02, PR-03, PR-07 | PR-09, PR-10, PR-11 |
 | PR-13 | `pr/13-detail-page` | T032–T033 | 240 | PR-11, PR-12 | PR-15 |
-| PR-14 | `pr/14-cache-local` | T034–T035 | 300 | PR-02 | PR-06 a PR-13 |
-| PR-15 | `pr/15-cache-loader` | T036 | 230 | PR-14 | PR-09 a PR-13 |
+| PR-14 | `pr/14-cache-local` | T034 | 280 | PR-02 | PR-06 a PR-13 |
+| PR-14b | `pr/14b-cache-hive` | T035 | 200 | PR-14 | PR-06 a PR-13 |
+| PR-15 | `pr/15-cache-loader` | T036 | 230 | PR-14b | PR-09 a PR-13 |
 | PR-16 | `pr/16-cache-wiring` | T037 | 150 | PR-15, PR-10 | PR-17 |
 | PR-17 | `pr/17-connectivity` | T038–T039 | 280 | PR-04 | PR-14 a PR-16 |
 | PR-18 | `pr/18-banner` | T040 | 190 | PR-17, PR-13 | — |
