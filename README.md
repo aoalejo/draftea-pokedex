@@ -14,9 +14,18 @@ Pokédex en Flutter para **iOS, Android y Web**, con datos de la [PokéAPI](http
   - Sin conexión aparece una franja: "Sin conexión, datos descargados hace …". Cuando vuelve la red, cambia a "Conexión restablecida", con un botón para actualizar.
   - Para forzar datos frescos: deslizar para refrescar en táctil, o el botón "Refrescar" en web y escritorio.
 - **Responsive:**
-  - Una columna en teléfono, grilla desde 600 px y detalle en dos columnas desde 840 px o en horizontal. El ancho máximo del contenido es de 1200 px.
+  - Una columna en teléfono y, desde 600 px, una grilla de tarjetas de al menos 300 px. El detalle pasa a dos columnas desde 840 px o en horizontal. El ancho máximo del contenido es de 1200 px.
   - En web: hover, foco visible, teclado y scroll con rueda.
-- **Identidad visual:** cada tarjeta se tiñe con el color predominante de su Pokémon, y el detalle usa ese color en la cabecera y en las barras. Los tipos llevan sus colores clásicos, con contraste AA.
+- **Idiomas:** español e inglés, con un selector en la barra que recuerda la elección (D39).
+- **Identidad visual:**
+  - **Tarjeta horizontal** (D44): el sprite va en un círculo dentro del extremo redondo, y a la derecha van el número grande y el nombre.
+  - **Color:** cada tarjeta se tiñe con el color predominante de su Pokémon, y el detalle usa ese color en la cabecera y en las barras.
+  - **Tipos:** llevan sus colores clásicos, con contraste AA.
+  - **Tipografía:** Rubik en títulos y números (D41).
+  - **Animaciones** (D40), que respetan "reducir movimiento":
+    - el sprite viaja del listado a la cabecera del detalle (Hero);
+    - las barras de estadísticas se llenan al entrar;
+    - mientras carga más, rebotan tres píldoras de tipo.
 
 ## Cómo correrlo
 
@@ -64,7 +73,7 @@ lib/
 test/                     # espejo de lib/, con fixtures reales de la PokéAPI y goldens
 e2e/                      # Playwright (niveles 2 y 3) y casos de uso
 specs/001-…/              # spec, plan, contratos, modelo de datos y tareas (Spec Kit)
-docs/                     # decisiones (D1–D38), ADRs, glosario, uso de IA, mockups
+docs/                     # decisiones (D1–D44), ADRs, glosario, uso de IA, mediciones, mockups
 ```
 
 ## Decisiones (respuestas del challenge)
@@ -91,9 +100,13 @@ La web comparte todo el código con mobile:
 - **Sin generación de código:** no se usa freezed ni adapters de Hive. Los estados son clases selladas con Equatable, y la caché guarda mapas JSON versionados. Se escribe un poco más a mano, pero no hay `build_runner` en el ciclo.
 - **Política de caché propia** sobre `dio` (vigencia por `Cache-Control`, ETag en mobile), en lugar de un interceptor de terceros. Es más código, pero el comportamiento queda testeado escenario por escenario (D12).
 - **El fin del catálogo está fijo en el #1025.** Las variaciones (#10001 en adelante) quedaron como pendiente opcional (D9).
-- **Un solo idioma, español,** pero con `gen-l10n` listo para sumar otro (D10, D17).
-- **Pendientes por tiempo:** master-detail en pantallas anchas, tipografía propia y animaciones. Están documentados como baja prioridad.
-- **Validación en dispositivos:** la verificación fuerte está en tests (unitarios, widgets, goldens y E2E en Chrome). La pasada a mano en iOS y Android y las mediciones de rendimiento (SC-009) son lo último antes de entregar.
+- **Textos de la interfaz en español e inglés** con `gen-l10n` (D39). Los nombres de las habilidades se muestran como los da la API, sin traducir (D5).
+- **Pendientes por tiempo:** master-detail en pantallas anchas y "mostrar variaciones". Están documentados como baja prioridad.
+- **Validación en dispositivos:**
+  - **Tests:** la verificación fuerte está en los unitarios, de widgets, goldens y E2E en Chrome.
+  - **Android:** se probó en un Xiaomi Redmi Note 13 Pro+, en profile y en release.
+  - **iOS:** se probó en el simulador.
+  - **Mediciones:** están en [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md). Las del iPhone 11 quedaron pendientes.
 
 ### Gestión de estado y side-effects
 
@@ -120,7 +133,7 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
 
 ### Flutter Web
 
-- **Responsive** (D6): cortes en 600, 840 y 1200 px, según las guías de Material 3. La grilla tiene más columnas en horizontal y el detalle pasa a dos columnas.
+- **Responsive** (D6, D44): cortes en 600, 840 y 1200 px, según las guías de Material 3. Las columnas de la grilla salen del ancho disponible, con tarjetas de al menos 300 px: 1 en teléfono, 2 a 700 px y 3 desde 1024 px. En horizontal hay más columnas y el detalle pasa a dos columnas. Al rotar, el listado se reancla en la misma fila.
 - **Navegación:**
   - `go_router` con URLs `/#/` y `/#/pokemon/:id`.
   - La URL refleja el detalle también al navegar desde el listado; hizo falta `optionURLReflectsImperativeAPIs`.
@@ -161,10 +174,21 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
   - smoke;
   - CSP;
   - los 10 casos de uso, incluido el offline real con `setOffline` y la recarga sin red.
+- **Números:**
+  - **Tests:** 439 con `flutter test` y 45 con Playwright.
+  - **Cobertura de líneas:** 97,7 % en total, con `domain` y `data` al 100 % ([`docs/COVERAGE.md`](docs/COVERAGE.md)).
+- **Mediciones de los criterios de éxito** ([`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md)):
+  - **En web:**
+    - primera página en 580 ms;
+    - menos de 27 KB y una sola consulta por página;
+    - recarga sin red en unos 540 ms.
+  - **En el Redmi, sin red:** listado en 898 ms y detalle en 680 ms, abriendo la app en frío.
+  - **Scroll en build profile:** 458 de 460 cuadros dentro de los 16,7 ms.
 - **Lo primero que agregaría:**
   1. `integration_test` en dispositivos reales para el offline en mobile.
-  2. Pruebas de rendimiento con el modo profile (60 fps al scrollear).
+  2. Automatizar en CI las mediciones que hoy se hicieron a mano (60 fps y arranque sin red).
   3. Una auditoría de accesibilidad automatizada.
+  4. Tests de layout que midan lo dibujado y no los parámetros. Un círculo corrido 4 px pasó los tests y lo encontró una persona en el teléfono.
 
 ### Git
 
@@ -176,15 +200,14 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
 
 ### Pendientes (top 5, priorizados)
 
-1. **Validación a mano en iOS y Android, más las mediciones de los criterios de éxito**, sobre todo 60 fps en un equipo de gama media ([`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md)).
+1. **iOS en un dispositivo real:** medir arranque sin red y 60 fps en un iPhone 11, y probar el offline en iOS. En el simulador solo se probó con red.
 2. **Master-detail desde 1200 px:** lista y detalle lado a lado en escritorio.
-3. **Inglés como segundo idioma,** con selector. La app ya está preparada con `gen-l10n`.
-4. **"Mostrar variaciones":** megas y formas regionales (#10001 en adelante), como opción.
+3. **"Mostrar variaciones":** megas y formas regionales (#10001 en adelante), como opción.
+4. **Habilidades traducidas:** hoy se muestran como las da la API. Traducirlas pide una consulta a `/ability` por cada una.
 5. **Ajustes finos:**
    - grises en el cálculo de color (D32);
    - datos de depuración en los `Failure` (D36);
-   - reanclar el scroll por índice al rotar;
-   - animaciones (Hero del listado al detalle, barras animadas).
+   - unificar el pulso de los esqueletos y el adapter falso de los tests, que están duplicados.
 
 ## Seguridad
 
