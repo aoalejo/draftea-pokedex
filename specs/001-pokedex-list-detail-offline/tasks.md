@@ -782,6 +782,18 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~80 líneas, sin contar la fuente.
   - **Commit:** `feat(theme): use Rubik for titles and numbers`
 
+- [ ] T069 Tarjeta del listado horizontal (PR-38, D44)
+  - **Caso de uso:** que la tarjeta aproveche el ancho y se lea como una ficha: el sprite a la izquierda, el número y el nombre a la derecha.
+  - **Éxito:**
+    - **Forma:** `Card` con `RoundedRectangleBorder` cuyo radio izquierdo es la mitad del alto real de la tarjeta (con `LayoutBuilder`) y el derecho 12 px. Con foco, la misma forma con borde `primary` de 2 px.
+    - **Círculo:** el de hoy (88 px, borde del color del número, Hero y `PokemonImage` de 76 px), centrado en x = alto / 2 y en el medio en vertical.
+    - **Texto:** a la derecha, con 16 px de margen, alineado a la derecha y centrado en vertical: el número (mismo estilo de hoy, dentro de un `FittedBox` que solo achica) y debajo el nombre (Rubik 700, 18 px, color de texto normal, una línea con puntos suspensivos). El bloque de texto nunca se superpone con el círculo.
+    - **Grilla:** `_cardHeight = 120`; columnas = `max(1, floor((ancho + 12) / (300 + 12)))` desde 600 px, 1 por debajo.
+    - **Tests:** el test de la tarjeta (forma en reposo y con foco) y el de columnas del listado (400 → 1, 700 → 2, 1600 → 3) actualizados; `overflow_sweep_test` en verde; goldens del listado regenerados.
+  - **Archivos:** `pokemon_card.dart`, `pokemon_list_page.dart`, sus tests y los goldens del listado.
+  - **Tamaño:** ~150 líneas.
+  - **Commit:** `feat(list): lay out the card horizontally`
+
 ---
 
 ## PRs (D29)
@@ -834,6 +846,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-34 | `pr/34-animations` | T067 | 250 | PR-35, PR-36 | PR-33 |
 | PR-35 | `pr/35-rubik` | T068 | 80 | — | PR-33, PR-36 |
 | PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
+| PR-38 | `pr/38-horizontal-card` | T069 | 150 | — | — |
 
 ## Cobertura de requisitos
 

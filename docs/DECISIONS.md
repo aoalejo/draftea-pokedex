@@ -410,3 +410,15 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Contexto:** al pasar de la vista previa (el sprite chico) al artwork del detalle, la cabecera cambiaba de tamaño y el contenido saltaba.
 - **Decisión (Alejo, prueba en su Android):** la cabecera reserva desde el primer momento el lugar del artwork (200 px). La vista previa muestra el sprite centrado en ese lugar, y el artwork lo reemplaza sin mover nada. Se hace con el Hero de T067, que aterriza en ese mismo lugar.
 - **Origen:** prueba en dispositivo (4/12).
+
+## D44 · Tarjeta del listado horizontal
+
+- **Contexto:** en el teléfono la tarjeta ocupa todo el ancho (358 × 150) y el contenido quedaba amontonado en el centro. Alejo propuso un boceto: el lado izquierdo redondo, con el círculo del sprite adentro, y el número con el nombre abajo, a la derecha.
+- **Decisión (Alejo, grill de la ronda 4, V12 A):**
+  - **Forma:** el borde izquierdo es un semicírculo del alto de la tarjeta, y el derecho mantiene las esquinas de 12 px. El círculo blanco del sprite queda concéntrico con ese semicírculo.
+  - **Texto:** a la derecha, alineados a la derecha, el número grande y tenue de D37 y el nombre debajo (Rubik 700, 18 px, color de texto normal), que se corta con puntos suspensivos si no entra.
+  - **Alto:** 120 px a escala de texto 1, en lugar de 150.
+  - **Grilla:** la misma tarjeta en todos los anchos. Para que el número no pise el círculo, las columnas se cuentan con un ancho mínimo de tarjeta de 300 px, en vez del máximo de 200 de D6. Ejemplos: 1 columna por debajo de 600 px, 2 a 700 px, 3 a 1024 px y 3 a partir de 1200 px.
+- **Descartado:** 150 px de alto (V12 B), porque se ve pesada. Horizontal solo en el teléfono (V12 C), porque deja dos diseños para mantener.
+- **Ajuste del agente, a validar:** el mockup decía "hasta 340 px". Con un máximo, a 768 px salían 3 columnas de unos 237 px y el número no entraba. Por eso la cuenta usa un mínimo de 300 px.
+- **Origen:** propuesta de Alejo y mockup `docs/mockups/v12-tarjeta-horizontal.html` (4/12).
