@@ -60,7 +60,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pubspec.yaml` (y `pubspec.lock`, generado).
   - **Tamaño:** ~35 líneas · **Refs:** D11–D20, D15 · **Commit:** `chore(deps): add state, network, storage, routing and l10n packages`
 
-- [ ] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
+- [X] T002 Copiar Roboto del SDK a `assets/fonts/` y declararla en `pubspec.yaml` (PR-01)
   - **Caso de uso:** la web no debe pedirle fuentes a `fonts.gstatic.com` al iniciar (FR-033, D15).
   - **Éxito:**
     - `assets/fonts/Roboto-Regular.ttf`, `Roboto-Medium.ttf` y `Roboto-Bold.ttf`, copiados de `~/fvm/versions/3.35.7/bin/cache/artifacts/material_fonts/`.
