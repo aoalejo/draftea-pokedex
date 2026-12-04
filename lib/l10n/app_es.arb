@@ -36,7 +36,7 @@
   },
   "connectionRestored": "Conexión restablecida",
 
-  "ageJustNow": "hace instantes",
+  "ageJustNow": "recién",
   "ageMinutes": "{count, plural, =1{hace 1 minuto} other{hace {count} minutos}}",
   "@ageMinutes": {
     "placeholders": {

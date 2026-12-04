@@ -62,7 +62,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get connectionRestored => 'Conexión restablecida';
 
   @override
-  String get ageJustNow => 'hace instantes';
+  String get ageJustNow => 'recién';
 
   @override
   String ageMinutes(int count) {

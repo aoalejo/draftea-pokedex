@@ -199,7 +199,7 @@ abstract class AppLocalizations {
   /// No description provided for @ageJustNow.
   ///
   /// In es, this message translates to:
-  /// **'hace instantes'**
+  /// **'recién'**
   String get ageJustNow;
 
   /// No description provided for @ageMinutes.
