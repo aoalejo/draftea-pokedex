@@ -26,7 +26,11 @@ final class PokemonRepositoryImpl implements PokemonRepository {
       readEntry: (key) => _local.readPage(_numberOf(key)),
       writeEntry: (key, entry) => _local.writePage(_numberOf(key), entry),
       deleteEntry: (key) => _local.deletePage(_numberOf(key)),
-      fetchRemote: (key, etag) => _remote.fetchPage(_numberOf(key), etag: etag),
+      fetchRemote: (key, etag, {required forceRefresh}) => _remote.fetchPage(
+        _numberOf(key),
+        etag: etag,
+        forceRefresh: forceRefresh,
+      ),
       fromJson: PokemonPageDto.fromCacheJson,
       toJson: PokemonPageDto.toCacheJson,
       now: now,
@@ -36,8 +40,11 @@ final class PokemonRepositoryImpl implements PokemonRepository {
       readEntry: (key) => _local.readDetail(_numberOf(key)),
       writeEntry: (key, entry) => _local.writeDetail(_numberOf(key), entry),
       deleteEntry: (key) => _local.deleteDetail(_numberOf(key)),
-      fetchRemote: (key, etag) =>
-          _remote.fetchDetail(_numberOf(key), etag: etag),
+      fetchRemote: (key, etag, {required forceRefresh}) => _remote.fetchDetail(
+        _numberOf(key),
+        etag: etag,
+        forceRefresh: forceRefresh,
+      ),
       fromJson: PokemonDetailDto.fromCacheJson,
       toJson: PokemonDetailDto.toCacheJson,
       now: now,

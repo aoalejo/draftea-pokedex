@@ -13,7 +13,7 @@ Base: `https://pokeapi.co/api/v2/`. Solo lectura y sin autenticación. Lo consum
 
 ## Headers
 
-- **Pedido:** en mobile, `If-None-Match: <etag>` si hay una entrada guardada vencida o la persona refrescó. En web no se manda, porque el ETag no es legible y el navegador revalida solo.
+- **Pedido:** en mobile, `If-None-Match: <etag>` si hay una entrada guardada vencida o la persona refrescó. En web no se manda, porque el ETag no es legible. Todo refresco forzado manda `Cache-Control: no-cache` (web y mobile), para saltear la caché HTTP del navegador (D46).
 - **Respuesta:** se lee `Cache-Control: max-age` para la vigencia (24 h por defecto si falta). En mobile se lee también `ETag`.
 
 ## Timeouts (D6)

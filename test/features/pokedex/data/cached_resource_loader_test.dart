@@ -40,6 +40,7 @@ RemoteFresh<String> _ok(String value, {String? etag}) =>
 void main() {
   late Map<String, CacheEntry> store;
   late List<(String, String?)> remoteCalls;
+  late List<bool> forceFlags;
 
   CachedResourceLoader<String> loaderWith({_Fetch? fetch, bool isWeb = false}) {
     Future<RemoteResult<String>> noNetwork(String key, String? etag) async =>
@@ -52,8 +53,9 @@ void main() {
       deleteEntry: (key) async {
         store.remove(key);
       },
-      fetchRemote: (key, etag) {
+      fetchRemote: (key, etag, {required forceRefresh}) {
         remoteCalls.add((key, etag));
+        forceFlags.add(forceRefresh);
         return (fetch ?? noNetwork)(key, etag);
       },
       fromJson: (json) => json['name'] as String,
@@ -71,6 +73,7 @@ void main() {
   setUp(() {
     store = {};
     remoteCalls = [];
+    forceFlags = [];
   });
 
   test('vigente: entrega lo guardado y no consulta', () async {
@@ -147,6 +150,28 @@ void main() {
       expect(remoteCalls, hasLength(1));
     },
   );
+
+  test(
+    'watch con forceRefresh pasa forceRefresh: true a la fuente remota',
+    () async {
+      store['k'] = _entry(_fresh);
+
+      await watch(
+        loaderWith(fetch: (_, _) async => _ok('raichu')),
+        forceRefresh: true,
+      );
+
+      expect(forceFlags, [true]);
+    },
+  );
+
+  test('un refresco normal de algo vencido pasa forceRefresh: false', () async {
+    store['k'] = _entry(_expired);
+
+    await watch(loaderWith(fetch: (_, _) async => _ok('raichu')));
+
+    expect(forceFlags, [false]);
+  });
 
   test(
     'sin red y con caché: sigue mostrando lo guardado y falla con ello',

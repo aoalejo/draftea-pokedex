@@ -48,8 +48,14 @@ final class CachedResourceLoader<T> {
   final Future<void> Function(String key, CacheEntry entry) writeEntry;
   final Future<void> Function(String key) deleteEntry;
 
-  /// Recibe el ETag guardado (null si no hay o si es web).
-  final Future<RemoteResult<T>> Function(String key, String? etag) fetchRemote;
+  /// Recibe el ETag guardado (null si no hay o si es web). Con `forceRefresh` la
+  /// fuente tiene que saltear la caché HTTP del navegador (D46).
+  final Future<RemoteResult<T>> Function(
+    String key,
+    String? etag, {
+    required bool forceRefresh,
+  })
+  fetchRemote;
   final T Function(Map<String, dynamic> json) fromJson;
   final Map<String, dynamic> Function(T value) toJson;
   final DateTime Function() now;
@@ -72,7 +78,11 @@ final class CachedResourceLoader<T> {
 
     final RemoteResult<T> remote;
     try {
-      remote = await _fetchShared(key, isWeb ? null : stored?.entry.etag);
+      remote = await _fetchShared(
+        key,
+        isWeb ? null : stored?.entry.etag,
+        forceRefresh: forceRefresh,
+      );
     } on Failure catch (failure) {
       yield ResourceFailure<T>(failure: failure, cached: stored?.value);
       return;
@@ -88,12 +98,19 @@ final class CachedResourceLoader<T> {
   }
 
   /// Un solo pedido remoto por clave: si ya hay uno en curso, se reutiliza.
-  Future<RemoteResult<T>> _fetchShared(String key, String? etag) {
+  Future<RemoteResult<T>> _fetchShared(
+    String key,
+    String? etag, {
+    required bool forceRefresh,
+  }) {
     return _inFlight.putIfAbsent(
       key,
-      () => Future.sync(() => fetchRemote(key, etag)).whenComplete(() {
-        _inFlight.remove(key);
-      }),
+      () =>
+          Future.sync(
+            () => fetchRemote(key, etag, forceRefresh: forceRefresh),
+          ).whenComplete(() {
+            _inFlight.remove(key);
+          }),
     );
   }
 

@@ -28,7 +28,12 @@ final class PokeApiRemoteDataSource {
   /// Trae la página que empieza en [offset], sin pasar del #1025 (D9).
   ///
   /// Con [etag] manda `If-None-Match` (solo en mobile, contracts/pokeapi.md).
-  Future<RemoteResult<PokemonPage>> fetchPage(int offset, {String? etag}) {
+  /// Con [forceRefresh] manda `Cache-Control: no-cache` (D46).
+  Future<RemoteResult<PokemonPage>> fetchPage(
+    int offset, {
+    String? etag,
+    bool forceRefresh = false,
+  }) {
     assert(offset >= 0 && offset < pokedexSize);
     final limit = math.min(pokemonPageLimit, pokedexSize - offset);
 
@@ -36,6 +41,7 @@ final class PokeApiRemoteDataSource {
       'pokemon',
       query: {'offset': offset, 'limit': limit},
       etag: etag,
+      forceRefresh: forceRefresh,
       parse: (data) => PokemonPageDto.fromApi(data, offset),
     );
   }
@@ -43,10 +49,16 @@ final class PokeApiRemoteDataSource {
   /// Trae el detalle de [id] (`pokemon/{id}/`). Solo se pide al abrirlo (constitución V).
   ///
   /// Con [etag] manda `If-None-Match` (solo en mobile, contracts/pokeapi.md).
-  Future<RemoteResult<PokemonDetail>> fetchDetail(int id, {String? etag}) {
+  /// Con [forceRefresh] manda `Cache-Control: no-cache` (D46).
+  Future<RemoteResult<PokemonDetail>> fetchDetail(
+    int id, {
+    String? etag,
+    bool forceRefresh = false,
+  }) {
     return _get<PokemonDetail>(
       'pokemon/$id/',
       etag: etag,
+      forceRefresh: forceRefresh,
       parse: PokemonDetailDto.fromApi,
     );
   }
@@ -55,13 +67,16 @@ final class PokeApiRemoteDataSource {
     String path, {
     Map<String, dynamic>? query,
     String? etag,
+    required bool forceRefresh,
     required T Function(Map<String, dynamic> data) parse,
   }) async {
     try {
       final response = await _dio.get<Object?>(
         path,
         queryParameters: query,
-        options: Options(headers: _conditionalHeaders(etag)),
+        options: Options(
+          headers: _conditionalHeaders(etag, forceRefresh: forceRefresh),
+        ),
       );
       // El 304 se resuelve antes de validar el cuerpo: no tiene JSON y no es un error.
       if (response.statusCode == 304) {
@@ -79,10 +94,17 @@ final class PokeApiRemoteDataSource {
     }
   }
 
-  /// `If-None-Match` solo si hay ETag guardado y no es web (en web el navegador revalida solo).
-  Map<String, String> _conditionalHeaders(String? etag) {
-    if (etag == null || kIsWeb) return const {};
-    return {'If-None-Match': etag};
+  /// `If-None-Match` solo si hay ETag guardado y no es web: en web el ETag no es
+  /// legible por CORS, así que no se manda. Por eso un refresco forzado manda
+  /// `Cache-Control: no-cache`, que saltea la caché HTTP del navegador (D46).
+  Map<String, String> _conditionalHeaders(
+    String? etag, {
+    required bool forceRefresh,
+  }) {
+    return {
+      if (etag != null && !kIsWeb) 'If-None-Match': etag,
+      if (forceRefresh) 'Cache-Control': 'no-cache',
+    };
   }
 
   String? _readEtag(Response<Object?> response) {

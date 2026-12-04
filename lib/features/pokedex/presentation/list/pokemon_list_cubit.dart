@@ -73,6 +73,7 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   }
 
   void onItemVisible(int index) {
+    if (_refreshing) return;
     final current = state;
     if (current is! ListLoaded || !current.hasMore) return;
     if (_loadMore != LoadMoreStatus.idle) return;
@@ -81,7 +82,9 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
   }
 
   Future<void> retryLoadMore() {
-    if (_loadMore != LoadMoreStatus.failed) return Future.value();
+    if (_refreshing || _loadMore != LoadMoreStatus.failed) {
+      return Future.value();
+    }
     return _loadNext();
   }
 
@@ -115,7 +118,9 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
                   if (source == DataSource.network) {
                     _refreshedFromNetwork = true;
                     // La página 1 nueva arma la lista: se descartan las siguientes.
+                    // Nada pedido antes del rearmado puede sobrevivir a él.
                     _pages.removeWhere((int key, _) => key > 0);
+                    _cancelRequests(except: 0);
                   }
                 }
                 _pages[offset] = resource;
@@ -196,13 +201,18 @@ final class PokemonListCubit extends Cubit<PokemonListState> {
     );
   }
 
-  /// Cancela los pedidos en curso y completa sus futures, para que nadie quede esperando.
-  void _cancelRequests() {
-    for (final request in _requests.values) {
+  /// Cancela los pedidos en curso (salvo el del offset [except]) y completa sus futures,
+  /// para que nadie quede esperando.
+  void _cancelRequests({int? except}) {
+    final offsets = [
+      for (final offset in _requests.keys)
+        if (offset != except) offset,
+    ];
+    for (final offset in offsets) {
+      final request = _requests.remove(offset)!;
       request.subscription?.cancel();
       if (!request.completer.isCompleted) request.completer.complete();
     }
-    _requests.clear();
   }
 
   @override

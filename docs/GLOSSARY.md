@@ -52,7 +52,7 @@ Lo que se muestra cuando no hay nada para mostrar (sin red y sin datos guardados
 ## Acciones de la persona
 
 **Refrescar**:
-Pedirle a la app que traiga los datos del servicio aunque los guardados sigan vigentes: deslizando hacia abajo en pantallas táctiles o con el botón "Refrescar" en web y escritorio.
+Pedirle a la app que traiga los datos del servicio aunque los guardados sigan vigentes: deslizando hacia abajo en pantallas táctiles o con el botón "Refrescar" en web y escritorio. Saltea todas las cachés del lado de la app, la propia y la del navegador. Lo que contesta el CDN del servicio cuenta como respuesta del servicio (D46).
 _Evitar_: recargar (en web es la página entera), reintentar.
 
 **Reintentar**:
