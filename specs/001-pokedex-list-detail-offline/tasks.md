@@ -479,7 +479,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `connection_monitor.dart`, `connection_interceptor.dart` y sus tests.
   - **Tamaño:** ~150 líneas · **Refs:** D14 · **Commit:** `feat(core): add connection monitor`
 
-- [ ] T039 [US3] Crear `ConnectivityCubit` en `lib/app/connectivity/connectivity_cubit.dart` (PR-17)
+- [X] T039 [US3] Crear `ConnectivityCubit` en `lib/app/connectivity/connectivity_cubit.dart` (PR-17)
   - **Caso de uso:** pasar por los estados online, sin red y restablecida (D8, FR-031).
   - **Éxito:**
     - Estados `Online`, `Offline` y `Restored`, con `acknowledge()` para pasar de `Restored` a `Online`.
