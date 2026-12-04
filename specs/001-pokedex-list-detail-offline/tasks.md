@@ -750,8 +750,9 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-05 | `pr/05-list-data` | T016 | 220 | PR-02b, PR-04 | PR-07 |
 | PR-05b | `pr/05b-list-remote` | T017 | 310 | PR-05 | PR-07 |
 | PR-06 | `pr/06-list-cubit` | T018–T019 | 330 | PR-05b | PR-07, PR-14 |
-| PR-07 | `pr/07-list-widgets` | T020–T022 | 340 | PR-02b, PR-03 | PR-05, PR-06 |
-| PR-08 | `pr/08-list-page-app` | T023–T024 | 290 | PR-06, PR-07 | PR-14 |
+| PR-07 | `pr/07-list-widgets` | T020–T021 | 313 | PR-02b, PR-03 | PR-05, PR-06 |
+| PR-07b | `pr/07b-list-status` | T022 | 390 | PR-02b, PR-03 | PR-07 |
+| PR-08 | `pr/08-list-page-app` | T023–T024 | 290 | PR-06, PR-07, PR-07b | PR-14 |
 | PR-09 | `pr/09-list-tests` | T025–T026 | 280 | PR-08 | PR-10, PR-12 |
 | PR-10 | `pr/10-detail-data` | T027–T028 | 290 | PR-06 | PR-09, PR-12 |
 | PR-11 | `pr/11-detail-cubit-route` | T029–T030 | 290 | PR-08, PR-10 | PR-12 |
