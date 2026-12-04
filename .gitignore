@@ -64,3 +64,4 @@ e2e/playwright-report/
 
 # Worktrees de agentes de Claude Code
 .claude/worktrees/
+e2e/measure/results.json
