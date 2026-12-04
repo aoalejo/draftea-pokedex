@@ -141,7 +141,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~50 líneas · **Refs:** D22, contracts/repository.md · **Commit:** `feat(domain): add resource type and repository contract`
   - **Depende de:** T007 y T008.
 
-- [ ] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
+- [X] T010 [P] Formatear número, nombre y unidades en `lib/core/format/pokemon_format.dart` (PR-03)
   - **Caso de uso:** mostrar `#025`, "Mr Mime", "0,4 m" y "6,0 kg" (FR-002, FR-010).
   - **Éxito:**
     - `formatNumber(25) == '#025'` y `formatNumber(1025) == '#1025'`.
