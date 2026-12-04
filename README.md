@@ -149,7 +149,7 @@ El flujo es **UI → Cubit → repositorio → loader de caché → fuentes loca
   - Las fuentes van embebidas y CanvasKit se sirve del mismo origen, así que no hay CDN.
   - **Hallazgo:** sin `fontFamily: 'Roboto'` en el tema, en macOS/iOS el motor bajaba Noto Sans Symbols de Google Fonts para letras como "é". Lo detectó el test de CSP.
 - **Limitaciones:**
-  - En web el ETag no es legible por CORS, así que revalida la caché HTTP del navegador.
+  - En web el ETag no es legible por CORS, así que un refresco forzado manda `Cache-Control: no-cache` para saltear la caché HTTP del navegador (D46).
   - CanvasKit pesa en la primera carga; después la cachea el service worker.
   - No hay SEO.
   - El cálculo de color corre en el hilo principal: se mitiga calculando una tarjeta a la vez, a medida que aparece.

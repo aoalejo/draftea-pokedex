@@ -65,6 +65,7 @@ Respuesta corta a "trade-offs por el timebox": la planificación ocupó menos de
 
    Lo primero y lo segundo los vi yo en el teléfono. Lo tercero lo encontró el agente al correr el E2E antes de entregar.
 4. **Decidir sin validar.** El agente le indicó a Haiku usar negro puro como texto oscuro antes de consultarme. Era una decisión visual, así que me tocaba a mí. La validé después (D31).
+5. **Suponer sin verificar.** El plan daba por hecho que en web "el navegador revalida solo". Con esa suposición, "Refrescar" en web respondía desde la caché del navegador durante 24 h. El E2E no lo vio porque las pruebas de red usan `route`, que apaga la caché del navegador. Lo encontró una revisión externa después de la entrega y se corrigió en este PR (D46).
 
 ## Bitácora completa
 
