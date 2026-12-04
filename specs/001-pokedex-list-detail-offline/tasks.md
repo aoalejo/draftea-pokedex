@@ -254,7 +254,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/presentation/list/pokemon_list_state.dart`, `pokemon_list_cubit.dart` y sus tests.
   - **Tamaño:** ~210 líneas · **Refs:** FR-003 a FR-007, data-model.md › Transiciones (D23) · **Commit:** `feat(list): add paginated list cubit`
 
-- [ ] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
+- [X] T020 [P] [US1] Crear el widget de imagen en `lib/features/pokedex/presentation/widgets/pokemon_image.dart` (PR-07)
   - **Caso de uso:** imagen de tamaño fijo, con un reemplazo mientras carga y otro si falla (FR-008, D16).
   - **Éxito:**
     - `PokemonImage(url, size, semanticLabel)` usa `CachedNetworkImage` en mobile e `Image.network` en web (`kIsWeb`).
