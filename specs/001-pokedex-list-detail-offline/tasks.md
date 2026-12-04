@@ -460,7 +460,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `cached_resource_loader.dart`, `pokemon_local_data_source.dart` y sus tests.
   - **Tamaño:** ~230 líneas · **Refs:** D2, D12, D22, D24 · **Commit:** `feat(data): add cache-then-network loader`
 
-- [ ] T037 [US3] Conectar el loader al repositorio y agregar el ETag en mobile, en `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-16)
+- [x] T037 [US3] Conectar el loader al repositorio y agregar el ETag en mobile, en `lib/features/pokedex/data/pokemon_repository_impl.dart` (PR-16)
   - **Caso de uso:** que listado y detalle usen la caché, y que en mobile no se vuelva a descargar lo que no cambió (FR-017).
   - **Éxito:**
     - `watchPage` y `watchDetail` usan T036 y aceptan `forceRefresh`.
