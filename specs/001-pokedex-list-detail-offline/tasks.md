@@ -846,7 +846,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 | PR-34 | `pr/34-animations` | T067 | 250 | PR-35, PR-36 | PR-33 |
 | PR-35 | `pr/35-rubik` | T068 | 80 | — | PR-33, PR-36 |
 | PR-36 | `pr/36-image-placeholder` | Corrección: velo gris al cargar imágenes en mobile | 40 | — | PR-33 |
-| PR-38 | `pr/38-horizontal-card` | T069 | 150 | — | — |
+| PR-38 | `pr/38-horizontal-card` | T069 ([#58](https://github.com/aoalejo/draftea-pokedex/pull/58)) | 280 | — | — |
 
 ## Cobertura de requisitos
 

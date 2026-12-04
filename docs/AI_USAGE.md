@@ -287,6 +287,17 @@ Lo que encontró Alejo en su Android y no habían visto ni los tests ni el E2E e
 - **La build release no tenía red:** el permiso `INTERNET` solo estaba en los manifests de debug y profile. Todas las pruebas anteriores eran en debug, en web o en tests, así que nadie lo había visto. Habría llegado roto a la entrega.
 - **Lección:** la pasada en un dispositivo real, en release, encuentra cosas que ninguna otra capa de pruebas ve. Por eso T061 (validación a mano) es parte de la entrega.
 
+Novena tanda (#58): la tarjeta horizontal y la primera build de iOS.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#58](https://github.com/aoalejo/draftea-pokedex/pull/58) · PR-38 | Tarjeta del listado horizontal (T069, D44) | Antes de escribir la ficha, el agente principal hizo la cuenta de columnas que pedía el mockup ("hasta 340 px"). A 768 px daba tarjetas de 237 px donde el número no entraba, así que propuso un ancho mínimo de 300 px y Alejo lo validó. El Haiku encontró un desborde de 7 px con el barrido de overflow y lo corrigió antes de abrir el PR. |
+
+- **De dónde salió:** Alejo dibujó el boceto de la tarjeta. El agente le dio su opinión y le marcó tres cosas a resolver: la grilla, el alto y el color del número. Un Haiku armó el mockup con tres opciones. Al revisarlo en el navegador, el agente encontró que la grilla mostraba 2 columnas en vez de 3 y la corrigió antes de mostrársela.
+- **Primera build de iOS:** hasta acá nadie había compilado para iOS. El agente la hizo en el simulador y probó listado, detalle, gesto de volver, horizontal e ícono. Commiteó el `Podfile.lock` y la integración de CocoaPods que generó `pod install`.
+- **Nombre de la app:** en esa misma prueba el agente vio que el nombre en el inicio era "Pokedex" en iOS y "pokedex" en Android. Alejo pidió unificarlo a "Pokédex".
+- **Lo que vio Alejo:** en el simulador en horizontal, el número de la tarjeta vieja se cortaba y el nombre no quedaba centrado. La tarjeta nueva lo resuelve: el número se achica si no entra y las tarjetas miden al menos 300 px.
+
 Profiling de SC-009 en el Redmi:
 - **Primero en debug, como piso.** Con el primer export, el agente notó que era una build debug (`isProfileBuild: false`). Lo anotó como medición preliminar y no como resultado.
 - **Después en profile.** La app se corrió con `flutter run --profile`. El agente abrió DevTools directo en Performance en el panel del navegador, porque `flutter run` solo imprime el link. Alejo hizo el scroll y exportó.
