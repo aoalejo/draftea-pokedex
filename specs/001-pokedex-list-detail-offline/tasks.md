@@ -558,7 +558,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_card.dart` y su test.
   - **Tamaño:** ~90 líneas · **Refs:** FR-025, US4 escenarios 7 y 9 · **Commit:** `feat(ui): add hover, focus and keyboard support to cards`
 
-- [ ] T046 [US4] Probar las rutas web (link directo, atrás y adelante) en `test/app/router_test.dart` (PR-21)
+- [x] T046 [US4] Probar las rutas web (link directo, atrás y adelante) en `test/app/router_test.dart` (PR-21)
   - **Caso de uso:** que `/#/pokemon/25` abra directo y que atrás y adelante funcionen (FR-023, SC-007).
   - **Éxito:**
     - Tests del router con `GoRouter` usando `initialLocation: '/pokemon/25'`.
