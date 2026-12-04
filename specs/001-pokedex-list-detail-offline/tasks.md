@@ -297,7 +297,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_list_page.dart`.
   - **Tamaño:** ~150 líneas · **Refs:** FR-003, D24 (vista pura) · **Commit:** `feat(list): add list page with infinite scroll`
 
-- [ ] T024 [US1] Armar las dependencias, el router y la app en `lib/app/` (PR-08)
+- [x] T024 [US1] Armar las dependencias, el router y la app en `lib/app/` (PR-08)
   - **Caso de uso:** la app arranca en el listado, con las dependencias inyectadas (D25).
   - **Éxito:**
     - `bootstrap.dart` crea `dio` (T012, con el log de red en debug), la fuente remota y `PokemonRepositoryImpl`, y los provee con `RepositoryProvider`.
