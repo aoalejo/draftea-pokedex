@@ -23,10 +23,27 @@ const double _cardMaxWidth = 200;
 /// Alto de una tarjeta en la grilla a escala de texto 1; el contenido mide unos 140 px.
 const double _cardHeight = 150;
 
+/// Separación entre tarjetas, en horizontal y en vertical.
+const double _cardSpacing = 12;
+
+/// Padding superior del listado: el primer renglón empieza en este offset.
+const double _listTopPadding = 8;
+
+/// Disposición de la grilla: columnas y alto de renglón (tarjeta más separación).
+typedef _Layout = ({int columns, double rowExtent});
+
 /// Margen lateral del listado: 16 px, o más si la pantalla supera el ancho máximo
 /// del contenido, para centrarlo. El scroll ocupa todo el ancho.
 double _sideGutter(double width) =>
     math.max(16, (width - Breakpoints.maxContentWidth) / 2 + 16);
+
+/// Columnas para un ancho de [maxWidth] con [crossExtent] disponible.
+/// Por debajo de 600 px es una columna; desde ahí, las que entren con tarjetas
+/// de hasta [_cardMaxWidth] (la misma cuenta que SliverGridDelegateWithMaxCrossAxisExtent).
+int _columnsFor(double maxWidth, double crossExtent) {
+  if (maxWidth < Breakpoints.compact) return 1;
+  return ((crossExtent + _cardSpacing) / (_cardMaxWidth + _cardSpacing)).ceil();
+}
 
 /// Vista pura del listado (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.
 class PokemonListView extends StatefulWidget {
@@ -56,9 +73,20 @@ class PokemonListView extends StatefulWidget {
 class _PokemonListViewState extends State<PokemonListView> {
   final ScrollController _controller = ScrollController();
 
+  /// Disposición del último layout; null antes del primero.
+  _Layout? _layout;
+
+  /// Índice del primer ítem visible, según el último scroll del layout vigente.
+  int _topIndex = 0;
+
+  /// Ítem que tiene que quedar arriba tras un cambio de layout. Mientras esté
+  /// pendiente, el scroll no se registra (el layout nuevo lo mueve solo).
+  int? _anchorIndex;
+
   @override
   void initState() {
     super.initState();
+    _controller.addListener(_recordTopIndex);
     _requestNextIfNotFilled();
   }
 
@@ -83,6 +111,36 @@ class _PokemonListViewState extends State<PokemonListView> {
       if (state is! ListLoaded) return;
       if (_controller.position.maxScrollExtent > 0) return;
       widget.onItemVisible(state.items.length - 1);
+    });
+  }
+
+  /// Guarda el primer ítem visible (no el píxel) para poder reanclarlo tras un reflow.
+  void _recordTopIndex() {
+    final _Layout? layout = _layout;
+    if (layout == null || _anchorIndex != null) return;
+    final double rows =
+        math.max(0, _controller.offset - _listTopPadding) / layout.rowExtent;
+    _topIndex = rows.floor() * layout.columns;
+  }
+
+  /// Si cambió la disposición (rotar, cruzar un corte, escalar el texto), deja
+  /// arriba el mismo ítem: salta al renglón que lo contiene en el layout nuevo.
+  /// Así se conserva el Pokémon y no el píxel (V14, US4).
+  void _reanchor(_Layout layout) {
+    final _Layout? previous = _layout;
+    _layout = layout;
+    if (previous == null || previous == layout) return;
+    _anchorIndex = _topIndex;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final int? anchor = _anchorIndex;
+      if (!mounted || anchor == null || !_controller.hasClients) return;
+      final _Layout current = _layout!;
+      _anchorIndex = null;
+      final double target =
+          _listTopPadding + (anchor ~/ current.columns) * current.rowExtent;
+      _controller.jumpTo(
+        math.min(target, _controller.position.maxScrollExtent),
+      );
     });
   }
 
@@ -132,6 +190,15 @@ class _PokemonListViewState extends State<PokemonListView> {
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
               final double side = _sideGutter(constraints.maxWidth);
+              final int columns = _columnsFor(
+                constraints.maxWidth,
+                constraints.maxWidth - 2 * side,
+              );
+              final double cellHeight = textScaler.scale(_cardHeight);
+              _reanchor((
+                columns: columns,
+                rowExtent: cellHeight + _cardSpacing,
+              ));
               return CustomScrollView(
                 controller: _controller,
                 // Siempre scrollable: el gesto de refresco tiene que funcionar
@@ -142,9 +209,7 @@ class _PokemonListViewState extends State<PokemonListView> {
                     padding: EdgeInsets.fromLTRB(side, 8, side, 16),
                     sliver: SliverMainAxisGroup(
                       slivers: <Widget>[
-                        constraints.maxWidth < Breakpoints.compact
-                            ? _listSliver(state)
-                            : _gridSliver(state, textScaler),
+                        _itemsSliver(state, columns, cellHeight),
                         if (hasFooter)
                           SliverToBoxAdapter(child: _footer(state)),
                       ],
@@ -166,30 +231,17 @@ class _PokemonListViewState extends State<PokemonListView> {
     );
   }
 
-  /// Una columna por debajo de 600 px (D6).
-  Widget _listSliver(ListLoaded state) {
-    return SliverList.builder(
-      itemCount: state.items.length,
-      itemBuilder: (BuildContext context, int index) {
-        _notifyVisible(index);
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: _card(state.items[index]),
-        );
-      },
-    );
-  }
-
-  /// Grilla desde 600 px: tarjetas de hasta [_cardMaxWidth] px, con más columnas
-  /// a medida que hay ancho (D6).
-  Widget _gridSliver(ListLoaded state, TextScaler textScaler) {
+  /// Una columna por debajo de 600 px; desde ahí, grilla con las columnas de
+  /// [_columnsFor] (D6). Una sola disposición para ambos casos: el alto de renglón
+  /// es fijo, así el reanclaje por ítem (V14) es exacto.
+  Widget _itemsSliver(ListLoaded state, int columns, double cellHeight) {
     return SliverGrid.builder(
-      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: _cardMaxWidth,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: columns,
         // Con texto grande la tarjeta crece con él, para que no desborde.
-        mainAxisExtent: textScaler.scale(_cardHeight),
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
+        mainAxisExtent: cellHeight,
+        crossAxisSpacing: _cardSpacing,
+        mainAxisSpacing: _cardSpacing,
       ),
       itemCount: state.items.length,
       itemBuilder: (BuildContext context, int index) {

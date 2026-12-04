@@ -8,6 +8,7 @@ import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
@@ -419,4 +420,36 @@ void main() {
 
     expect(tester.getSize(find.byType(PokemonCard).first).height, 300);
   });
+
+  testWidgets(
+    'al rotar, el Pokémon que estaba arriba sigue visible (V14, US4)',
+    (tester) async {
+      useViewSize(tester, const Size(400, 800));
+      await tester.pumpWidget(_host(repository));
+
+      repository.page(0).add(_data(0, count: 60));
+      await tester.pump();
+      await tester.pump();
+
+      final Finder scrollable = find.descendant(
+        of: find.byType(CustomScrollView),
+        matching: find.byType(Scrollable),
+      );
+      await tester.scrollUntilVisible(
+        find.text(formatNumber(30)),
+        200,
+        scrollable: scrollable,
+      );
+      await tester.pump();
+
+      useViewSize(tester, const Size(800, 400));
+      await tester.pump();
+      await tester.pump();
+      await tester.pump();
+
+      final Rect card = tester.getRect(find.text(formatNumber(30)));
+      expect(card.top, lessThan(400));
+      expect(card.bottom, greaterThan(0));
+    },
+  );
 }
