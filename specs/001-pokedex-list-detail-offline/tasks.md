@@ -165,7 +165,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/relative_age.dart` y su test.
   - **Tamaño:** ~110 líneas · **Refs:** D6 (escala de antigüedad), T004 · **Commit:** `feat(core): add relative age formatting`
 
-- [ ] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
+- [X] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
   - **Caso de uso:** un único cliente HTTP con los timeouts de D6.
   - **Éxito:**
     - `createDio()` con `baseUrl https://pokeapi.co/api/v2/`, `connectTimeout` de 10 s, `receiveTimeout` de 15 s y `validateStatus` que acepta 2xx y 304.
@@ -174,7 +174,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/dio_factory.dart` y su test.
   - **Tamaño:** ~70 líneas · **Refs:** D12, contracts/pokeapi.md › Timeouts · **Commit:** `feat(core): add configured dio factory`
 
-- [ ] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
+- [X] T013 [P] Agregar el log de red (solo debug) en `lib/core/network/network_log_interceptor.dart` (PR-04)
   - **Caso de uso:** medir bytes y 304 para los números del README (SC-002, SC-003) sin loguear en release (D18).
   - **Éxito:**
     - El interceptor registra método, ruta, status y bytes del cuerpo con `debugPrint`, solo si `kDebugMode`.
@@ -183,7 +183,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/network/network_log_interceptor.dart` y su test.
   - **Tamaño:** ~60 líneas · **Refs:** D12, D18 · **Commit:** `feat(core): add debug network log interceptor`
 
-- [ ] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
+- [X] T014 [P] Extraer ids y armar las URLs de imagen en `lib/features/pokedex/data/` (PR-04)
   - **Caso de uso:** el listado no hace consultas por ítem: el id sale de la URL y la imagen se arma con el id (FR-006).
   - **Éxito:**
     - `int? pokemonIdFromUrl(String url)` usa la regex `^https://pokeapi\.co/api/v2/pokemon/(\d+)/$` y devuelve `null` si no matchea o si el id queda fuera de 1..1025 (data-model.md › Validaciones, `PokemonSummary.id`).
@@ -192,7 +192,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/pokemon_id.dart`, `lib/features/pokedex/data/sprite_urls.dart` y sus tests.
   - **Tamaño:** ~70 líneas · **Refs:** D9, FR-006 · **Commit:** `feat(data): extract ids and build sprite urls`
 
-- [ ] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
+- [X] T015 [P] Descargar los fixtures reales de la PokéAPI a `test/fixtures/` (PR-04)
   - **Caso de uso:** probar DTOs y repositorio con respuestas reales, sin red.
   - **Éxito:**
     - Con `curl`, guardar `pokemon_page_offset0_limit30.json` (`/pokemon?offset=0&limit=30`), `pokemon_page_offset1020_limit5.json`, `pokemon_25.json`, `pokemon_6.json` y `pokemon_1.json`.
