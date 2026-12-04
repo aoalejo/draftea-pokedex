@@ -416,7 +416,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 **Independent Test**: ver 3 páginas y 2 detalles, cortar la red y reabrir; se ven con la franja (quickstart V7 a V12).
 
-- [ ] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
+- [X] T034 [P] [US3] Crear la entrada de caché y la política de vigencia en `lib/core/cache/` (PR-14)
   - **Caso de uso:** decidir si algo guardado sigue vigente (D2, FR-017).
   - **Éxito:**
     - `CacheEntry` con `schemaVersion`, `fetchedAt`, `maxAgeSeconds`, `etag` y `payload`, más `toJson` y `fromJson` (data-model.md `CacheEntry.schemaVersion`, `CacheEntry.fetchedAt`, `CacheEntry.maxAgeSeconds`, `CacheEntry.etag`, `CacheEntry.payload`).
