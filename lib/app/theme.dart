@@ -20,6 +20,11 @@ ThemeData _buildTheme(Brightness brightness, Color surface) {
 
   return ThemeData(
     useMaterial3: true,
+    // D20: Roboto embebida en todas las plataformas. Sin esto, en web sobre
+    // macOS o iOS el tema pide las fuentes del sistema de Apple, que CanvasKit
+    // no tiene, y el motor baja Noto Sans Symbols de fonts.gstatic.com para
+    // letras como la "é" (rompe la CSP y la recarga sin red).
+    fontFamily: 'Roboto',
     colorScheme: scheme,
     appBarTheme: const AppBarTheme(
       backgroundColor: _seedColor,
