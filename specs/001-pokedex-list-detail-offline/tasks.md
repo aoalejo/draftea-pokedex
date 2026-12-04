@@ -650,7 +650,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
 
 ## Phase 9: E2E (D19)
 
-- [ ] T054 Armar el andamiaje de Playwright en `e2e/` y el flag de semántica en `lib/main.dart` (PR-26)
+- [x] T054 Armar el andamiaje de Playwright en `e2e/` y el flag de semántica en `lib/main.dart` (PR-26)
   - **Caso de uso:** correr casos de uso contra la build web, con elementos encontrables por etiqueta.
   - **Éxito:**
     - `e2e/package.json` (con `@playwright/test`, `typescript` y `tsx`), `tsconfig.json` y `playwright.config.ts`, con `webServer` que corre `python3 -m http.server 8080 -d ../build/web` y video siempre.
@@ -660,7 +660,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `e2e/package.json`, `e2e/tsconfig.json`, `e2e/playwright.config.ts`, `e2e/README.md`, `e2e/level2/smoke.spec.ts`, `lib/main.dart`.
   - **Tamaño:** ~120 líneas · **Refs:** D19 · **Commit:** `test(e2e): add Playwright harness for the web build`
 
-- [ ] T055 [P] Escribir los casos de uso en `e2e/casos/CU-001.md` a `CU-010.md` (PR-26)
+- [x] T055 [P] Escribir los casos de uso en `e2e/casos/CU-001.md` a `CU-010.md` (PR-26)
   - **Caso de uso:** los mismos casos sirven para la spec, para el nivel 2 y para el agente del nivel 3.
   - **Éxito:**
     - 10 archivos con frontmatter (id, título, prioridad), objetivo, pasos, resultado esperado verificable y variantes, a partir de la lista de `docs/PLAN.md` §6 y de los escenarios de quickstart.
