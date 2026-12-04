@@ -80,6 +80,11 @@ flutter:
           weight: 500
         - asset: assets/fonts/Roboto-Bold.ttf
           weight: 700
+    # D41: Rubik variable (OFL 1.1, ver assets/fonts/LICENSE-Rubik-OFL.txt).
+    # El peso se fija con FontVariation('wght', ...) desde theme.dart.
+    - family: Rubik
+      fonts:
+        - asset: assets/fonts/Rubik-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

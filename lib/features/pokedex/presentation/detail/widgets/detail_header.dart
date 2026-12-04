@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/color/dominant_color.dart';
 import 'package:pokedex/core/format/pokemon_format.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
@@ -108,17 +109,20 @@ class DetailHeader extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               formatNumber(id),
-              style: TextStyle(
-                color: foreground.withValues(alpha: 0.8),
-                fontWeight: FontWeight.w600,
+              style: rubik(
+                TextStyle(color: foreground.withValues(alpha: 0.8)),
+                weight: 600,
               ),
             ),
             Text(
               displayed,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                color: foreground,
-                fontWeight: FontWeight.w700,
+              style: rubik(
+                Theme.of(
+                      context,
+                    ).textTheme.headlineMedium?.copyWith(color: foreground) ??
+                    TextStyle(color: foreground),
+                weight: 700,
               ),
             ),
             if (types.isNotEmpty) ...<Widget>[

@@ -767,7 +767,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Tamaño:** ~250 líneas.
   - **Commit:** `feat(ui): add hero transition, animated stat bars and type pills loader`
 
-- [ ] T068 Rubik en títulos y números (PR-35, D41; va antes que T067, que se rebasea sobre esta porque toca los mismos widgets)
+- [x] T068 Rubik en títulos y números (PR-35, D41; va antes que T067, que se rebasea sobre esta porque toca los mismos widgets)
   - **Caso de uso:** darle carácter a la tipografía sin cambiar la lectura de los textos.
   - **Éxito:**
     - **Fuente:** `assets/fonts/Rubik-Variable.ttf` y su `OFL.txt`, declarados en `pubspec.yaml` como familia `Rubik`.
