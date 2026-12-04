@@ -131,7 +131,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/domain/entities/{pokemon_summary,pokemon_page,pokemon_detail,pokemon_type}.dart` y los tests espejo.
   - **Tamaño:** ~140 líneas · **Refs:** data-model.md › Dominio · **Commit:** `feat(domain): add pokemon entities`
 
-- [ ] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
+- [X] T009 Definir `Resource<T>` y la interfaz `PokemonRepository` en `lib/features/pokedex/domain/` (PR-02)
   - **Caso de uso:** los Cubits consumen streams de lo guardado y de lo remoto sin conocer la vigencia (D22).
   - **Éxito:**
     - `sealed class Resource<T>`: `ResourceData(value, source, fetchedAt)` con `DataSource { cache, network }`, y `ResourceFailure(failure, cached)`.
