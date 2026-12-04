@@ -32,13 +32,21 @@ export async function openList(page: Page): Promise<void> {
   await expect(cardOf(page, 'Bulbasaur', 1)).toBeVisible({ timeout: 15_000 });
 }
 
-/** Desplaza el listado con la rueda, con el puntero sobre el centro de la ventana. */
+/**
+ * Desplaza el listado con la rueda, con el puntero sobre el centro de la ventana, y espera a que
+ * cambie el conjunto de tarjetas visibles. Al llegar al final no cambia nada: el tiempo de espera
+ * acota ese caso y no es un error.
+ */
 export async function scrollList(page: Page, dy = 500): Promise<void> {
   const viewport = page.viewportSize();
   if (!viewport) throw new Error('la ventana no tiene tamaño');
+  const before = (await cardNumbers(page)).join(',');
   await page.mouse.move(viewport.width / 2, viewport.height / 2);
   await page.mouse.wheel(0, dy);
-  await page.waitForTimeout(150);
+  await expect
+    .poll(async () => (await cardNumbers(page)).join(','), { timeout: 500, intervals: [25, 50, 100] })
+    .not.toBe(before)
+    .catch(() => undefined);
 }
 
 /** Si el elemento cruza la ventana actual (no solo existe en el árbol semántico). */

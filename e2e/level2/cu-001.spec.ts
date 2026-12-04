@@ -24,12 +24,7 @@ test.describe('CU-001 · Listado con paginación', () => {
     expect(images.some((url) => url.includes('/sprites/pokemon/'))).toBe(true);
   });
 
-  // SC-001 pide menos de 2 s con banda ancha. Medido en aislamiento tarda ~1,4 s desde goto;
-  // con los workers en paralelo supera 2 s, así que el límite del harness es 3 s (desvío, ver PR).
-  test('la primera página aparece en menos de 2 segundos (SC-001), con margen del harness', async ({ page }) => {
-    await page.goto('/');
-    await expect(cardOf(page, 'Bulbasaur', 1)).toBeVisible({ timeout: 3_000 });
-  });
+  // El tiempo de la primera página (SC-001) se mide en level2/timing.spec.ts, proyecto perf.
 
   test('recargar varias veces no cambia el orden', async ({ page }) => {
     await openList(page);
