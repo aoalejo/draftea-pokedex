@@ -165,7 +165,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/format/relative_age.dart` y su test.
   - **Tamaño:** ~110 líneas · **Refs:** D6 (escala de antigüedad), T004 · **Commit:** `feat(core): add relative age formatting`
 
-- [ ] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
+- [X] T012 [P] Crear la fábrica de `dio` en `lib/core/network/dio_factory.dart` (PR-04)
   - **Caso de uso:** un único cliente HTTP con los timeouts de D6.
   - **Éxito:**
     - `createDio()` con `baseUrl https://pokeapi.co/api/v2/`, `connectTimeout` de 10 s, `receiveTimeout` de 15 s y `validateStatus` que acepta 2xx y 304.
