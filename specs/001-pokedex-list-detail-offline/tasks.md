@@ -287,7 +287,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `list_status_views.dart` y su test.
   - **Tamaño:** ~160 líneas · **Refs:** D27 V4, contracts/ui.md › Estados · **Commit:** `feat(list): add loading, error, empty and end states`
 
-- [ ] T023 [US1] Armar la página del listado en `lib/features/pokedex/presentation/list/pokemon_list_page.dart` (PR-08)
+- [x] T023 [US1] Armar la página del listado en `lib/features/pokedex/presentation/list/pokemon_list_page.dart` (PR-08)
   - **Caso de uso:** ver el listado en una columna con scroll infinito (FR-001 a FR-003).
   - **Éxito:**
     - `PokemonListView` es pura: recibe `PokemonListState`, `onItemVisible`, `onRetry`, `onRetryLoadMore` y `onOpen`.
