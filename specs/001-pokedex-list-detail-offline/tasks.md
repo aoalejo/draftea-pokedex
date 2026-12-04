@@ -426,7 +426,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/core/cache/cache_entry.dart`, `cache_policy.dart` y sus tests.
   - **Tamaño:** ~130 líneas · **Refs:** data-model.md › CacheEntry, contracts/local-storage.md · **Commit:** `feat(cache): add cache entry and freshness policy`
 
-- [ ] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
+- [X] T035 [US3] Crear la fuente local con hive_ce en `lib/features/pokedex/data/local/pokemon_local_data_source.dart` (PR-14)
   - **Caso de uso:** guardar páginas y detalles, y descartar lo dañado (FR-013, FR-018).
   - **Éxito:**
     - Cajas `pokedex_pages_v1` (clave `offset:{n}`) y `pokedex_details_v1` (clave `id:{n}`), según contracts/local-storage.md.
