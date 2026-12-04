@@ -578,7 +578,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `dominant_color.dart` y su test.
   - **Tamaño:** ~150 líneas · **Refs:** D30, contracts/ui.md › Identidad visual · **Commit:** `feat(color): add dominant color and contrast helpers`
 
-- [ ] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
+- [X] T049 [US2] Crear el tema `fidelity` y los colores de tipo en `lib/app/theme.dart` y `lib/app/type_colors.dart` (PR-22)
   - **Caso de uso:** rojo saturado, superficies neutras y una píldora por tipo (FR-039, D28 V6).
   - **Éxito:**
     - `ColorScheme.fromSeed(seedColor: Color(0xFFE21C25), dynamicSchemeVariant: DynamicSchemeVariant.fidelity)` para claro y oscuro, con superficies neutras (grafito en modo oscuro) y `AppBarTheme` rojo con texto blanco.
