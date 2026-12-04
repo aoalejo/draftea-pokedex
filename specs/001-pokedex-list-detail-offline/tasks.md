@@ -222,7 +222,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `lib/features/pokedex/data/dto/pokemon_page_dto.dart` y su test.
   - **Tamaño:** ~110 líneas · **Refs:** contracts/pokeapi.md, data-model.md › Campos consumidos · **Commit:** `feat(data): parse pokemon list pages`
 
-- [ ] T017 [US1] Pedir páginas a la API en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` (PR-05)
+- [X] T017 [US1] Pedir páginas a la API en `lib/features/pokedex/data/remote/pokeapi_remote_data_source.dart` (PR-05)
   - **Caso de uso:** traer una página sin pasarse del #1025 (D9).
   - **Éxito:**
     - `fetchPage(int offset)` pide `pokemon?offset=…&limit=min(30, 1025 − offset)` (data-model.md `PokemonPage.offset`).
