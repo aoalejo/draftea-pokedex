@@ -402,7 +402,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_detail_page.dart` y su test.
   - **Tamaño:** ~170 líneas · **Refs:** US2 escenarios 1 a 4 · **Commit:** `feat(detail): add detail page`
 
-- [ ] T033 [US2] Agregar los goldens del detalle en `test/goldens/detail_golden_test.dart` (PR-13)
+- [x] T033 [US2] Agregar los goldens del detalle en `test/goldens/detail_golden_test.dart` (PR-13)
   - **Caso de uso:** fijar el diseño del detalle (D24).
   - **Éxito:** goldens de "detalle con datos" (fixture de Pikachu) y "no encontrado", en 390 y 1280, con las mismas reglas que T026.
   - **Archivos:** el test indicado y los PNG.
