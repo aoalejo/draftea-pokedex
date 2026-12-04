@@ -679,7 +679,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `e2e/level2/cu-006.spec.ts` a `cu-010.spec.ts`.
   - **Tamaño:** ~140 líneas · **Refs:** D3, D19 · **Commit:** `test(e2e): add level 2 specs for CU-006 to CU-010`
 
-- [ ] T058 Escribir el runner del agente (nivel 3) en `e2e/agent/`; solo si a las 13:00 el resto está listo (PR-28)
+- [x] T058 Escribir el runner del agente (nivel 3) en `e2e/agent/`; solo si a las 13:00 el resto está listo (PR-28)
   - **Caso de uso:** que un LLM recorra los casos como un usuario y deje un veredicto con video (D19).
   - **Éxito:**
     - LLM compatible con OpenAI configurado con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL`, leídos solo de las variables de entorno del proceso (D38): el runner no carga archivos. Si no están, avisa y corre solo el nivel 2.

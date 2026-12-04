@@ -20,3 +20,23 @@ npm test
 - El flag `E2E` activa la semántica de Flutter. Sin él, la UI se dibuja en canvas y Playwright no encuentra elementos por rol ni por etiqueta.
 - Cada test graba video (`video: 'on'`). Los resultados quedan en `test-results/` y el reporte HTML en `playwright-report/`; ambos están ignorados por git.
 - El harness navega solo a `localhost`.
+
+## Nivel 3: agente con LLM (`npm run agent`)
+
+Un LLM compatible con OpenAI recorre los casos de `casos/` como un usuario (D19, D38) y deja un veredicto `PASS`, `FAIL` o `BLOCKED` por caso. Corre contra la build con `E2E=true` (ver arriba; `tool/build_web.sh --dart-define=E2E=true` también sirve).
+
+La configuración sale **solo de `process.env`**: el runner no carga ningún archivo. Exportá las variables en tu shell antes de correrlo; la lista está en `.env.example` (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`, `LLM_THINKING`, `LLM_MAX_PARALLEL`).
+
+```bash
+cd e2e
+npm run agent            # todos los casos
+npm run agent CU-001     # solo algunos
+npm run test:agent       # test del runner con un LLM falso en localhost
+```
+
+- Si faltan `LLM_BASE_URL`, `LLM_API_KEY` o `LLM_MODEL`, avisa y corre solo el nivel 2.
+- Límites por caso: 25 pasos y 3 minutos (si se agotan, el veredicto es `BLOCKED`). Un veredicto que no se reconoce cuenta como `FAIL`.
+- Hasta `LLM_MAX_PARALLEL` casos a la vez (4 por defecto), cada uno en su contexto de navegador. Cada paso manda solo el árbol de accesibilidad recortado, el caso y un resumen corto.
+- La navegación solo se permite a `localhost`; cualquier otra URL se rechaza. `APP_URL` (por defecto `http://localhost:8080/`) también tiene que ser local.
+- La clave nunca se escribe en reportes ni en la salida.
+- Salida en `out/` (ignorada por git): `report.html`, `videos/` y `shots/`.
