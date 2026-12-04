@@ -270,6 +270,23 @@ Lo que encontró el E2E y no habían visto los tests de widgets ni las revisione
 - **Discrepancia entre el caso y la app:** CU-002 esperaba un texto distinto del que pide T022. Se corrigió el caso, no la app.
 - **Lección:** los tests de widgets prueban el árbol de Flutter, no lo que ve el navegador. El E2E sobre la build release cubrió la brecha.
 
+Octava tanda (#50 a #57): mediciones, baja prioridad y lo que encontró Alejo en su Android.
+
+| PR | Contenido | Lo que se atajó en el camino |
+|---|---|---|
+| [#50](https://github.com/aoalejo/draftea-pokedex/pull/50) y [#51](https://github.com/aoalejo/draftea-pokedex/pull/51) · PR-32a y PR-32 | Barrido de overflow (SC-006) y mediciones web de SC-001 a SC-008 (`docs/MEASUREMENTS.md`) | El barrido encontró un overflow real de 46 px en las estadísticas del detalle en horizontal angosto. |
+| [#52](https://github.com/aoalejo/draftea-pokedex/pull/52) · PR-36 | Sin velo gris al cargar imágenes, área segura de Android y permisos de red en release | Las tres fallas las encontró Alejo probando en su Redmi. Ver abajo. |
+| [#53](https://github.com/aoalejo/draftea-pokedex/pull/53) y [#55](https://github.com/aoalejo/draftea-pokedex/pull/55) · PR-33 y PR-33b | Inglés con selector y persistencia (T066, D39) | Medía 769 líneas, sobre todo por reindentar wrappers de tests. Con un helper compartido bajó y se partió en dos. |
+| [#54](https://github.com/aoalejo/draftea-pokedex/pull/54) · PR-35 | Rubik en títulos y números (T068, D41) y borde de la tarjeta (D42) | Sonnet verificó el sha256 de la fuente contra `google/fonts`. |
+| [#56](https://github.com/aoalejo/draftea-pokedex/pull/56) · PR-34 | Hero, barras animadas, indicador de tipos y cabecera fija (T067, D40, D43) | Regresión de accesibilidad: el lector de pantalla leía "Fuego, Agua, Planta" en vez de "cargando más". Se corrigió antes del merge. |
+| [#57](https://github.com/aoalejo/draftea-pokedex/pull/57) · PR-37 | Ícono de la app en Android, iOS y web | Se verificó que no use la Poké Ball (D21). |
+
+Lo que encontró Alejo en su Android y no habían visto ni los tests ni el E2E en Chrome:
+- **Velo gris al cargar imágenes:** el placeholder era un cuadrado gris que se salía del círculo, y `CachedNetworkImage` lo sacaba en 1 s mientras la imagen entraba en 0,5 s. El agente principal leyó el widget, explicó la causa y ofreció cuatro alternativas. Alejo probó la más chica en su teléfono y alcanzó.
+- **El detalle quedaba debajo de la barra de navegación:** Android 15 o superior dibuja de borde a borde y los scrolls no sumaban los márgenes del sistema.
+- **La build release no tenía red:** el permiso `INTERNET` solo estaba en los manifests de debug y profile. Todas las pruebas anteriores eran en debug, en web o en tests, así que nadie lo había visto. Habría llegado roto a la entrega.
+- **Lección:** la pasada en un dispositivo real, en release, encuentra cosas que ninguna otra capa de pruebas ve. Por eso T061 (validación a mano) es parte de la entrega.
+
 ## Qué se verificó a mano
 
 (Se completa al probar en dispositivos.)
