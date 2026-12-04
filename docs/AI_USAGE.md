@@ -51,6 +51,21 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
   - `CLAUDE.md` y `PLAN.md` no coincidían en si revalidar siempre o respetar la vigencia (resuelto en D2).
   - El pulido de `PLAN.md` chocaba con "animaciones elaboradas" fuera de alcance (D1).
 - **Resultado:** la spec quedó con 35 requisitos, una sección Low Priority y el checklist revalidado. `/speckit-clarify` no hizo falta.
+- **Commits:** el agente reconstruyó el borrador de la spec invirtiendo el diff revisado, para que el historial muestre qué propuso antes del grill (`6e97f21`) y qué cambió después (`58351c6`). Antes de cada commit escaneó con `gitleaks`; la única clave que encontró fue la de `e2e/.env`, que está ignorado.
+
+### 5. Grill de arquitectura (4/12)
+
+- **Cómo fue:** 2 rondas, 10 preguntas (Q14 a Q23). Salieron D11 a D20 y dos ADRs: [0001](adr/0001-hive-ce-para-la-cache-local.md) (`hive_ce`) y [0002](adr/0002-urls-con-hash-en-web.md) (URLs con `#`).
+- **Datos que el agente verificó antes de preguntar,** en el SDK de Flutter y en pub.dev:
+  - El service worker de Flutter solo sirve `index.html` sin red para `/` y para URLs con `#` (de ahí D13).
+  - Dart 3.9.2 ya no es compatible con las últimas versiones de algunos paquetes (D20).
+  - `gitleaks` y Node 22 están instalados.
+- **Lo que agregó Alejo:**
+  - Cualquier grill sobre el esquema visual tiene que traer un mockup HTML por opción (regla en `CLAUDE.md`).
+  - La tipografía propia queda como pendiente opcional (D15).
+  - Una regla de orden para la seguridad: si algo resulta costoso, sigue siendo requisito, pero va después de asegurar el resto (D18).
+- **Coincidencias:** en el resto de las preguntas, Alejo eligió lo que recomendaba el agente.
+- **Spec:** un mini-diff aprobado aparte pasó los ejemplos de URL a `/#/pokemon/25` y sumó la tipografía propia a Low Priority.
 
 ## Qué se verificó a mano
 
@@ -62,6 +77,7 @@ Spec Kit (spec → plan → tareas → implementación) combinado con `grill-wit
 - **Calidad de la spec:** las 4 fallas que el agente detectó con su propio checklist (ver etapa 2).
 - **Valores arbitrarios en la spec inicial:** el corte en 1024 px y las páginas de 20 no salían de ninguna guía. Lo mostró la investigación de la etapa 4 (D6).
 - **Spec inicial contradictoria:** incluía las formas alternativas en el listado y, a la vez, ponía "formas" fuera de alcance. El agente lo notó al explicar la pregunta de las variaciones (D9).
+- **Reconstrucción del borrador:** el parche invertido sin contexto dejó una línea de la spec fuera de lugar. El agente lo detectó porque verificó línea por línea contra el diff revisado, no solo el contenido, y lo corrigió antes del commit.
 - **Pedido incompleto a un subagente:** al lanzar la investigación, el agente no le pasó la decisión de no traducir nombres (D5, tomada en el mismo mensaje), y el subagente volvió recomendando traducir las habilidades. Se detectó al cruzar el informe con `DECISIONS.md` y se descartó.
 
 ## Prompts y decisiones relevantes

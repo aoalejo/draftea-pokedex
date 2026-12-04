@@ -86,10 +86,10 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 2. **Given** el ancho está entre 600 y 840 px, **When** se ve el listado, **Then** es una grilla de al menos 2 columnas (las columnas salen del ancho disponible: cada tarjeta mide como máximo unos 200 px) y el detalle se abre en otra pantalla.
 3. **Given** el ancho es de 840 px o más, **When** la persona elige un Pokémon, **Then** el detalle se abre en su propia pantalla, centrado, con la imagen al costado de los datos y el texto a no más de unos 70 caracteres por línea.
 4. **Given** un teléfono en el listado o en el detalle, **When** se rota a horizontal, **Then** el listado usa más columnas, el detalle pone la imagen al costado de los datos, nada queda cortado y no se pierde la posición ni se vuelve a cargar lo ya cargado.
-5. **Given** la app web, **When** se abre directamente la dirección de un Pokémon (por ejemplo `/pokemon/25`), **Then** se ve el detalle de Pikachu y el botón atrás del navegador lleva al listado.
+5. **Given** la app web, **When** se abre directamente la dirección de un Pokémon (por ejemplo `/#/pokemon/25`), **Then** se ve el detalle de Pikachu y el botón atrás del navegador lleva al listado.
 6. **Given** la app web, **When** la persona va del listado a un detalle y usa atrás y adelante del navegador, **Then** cada paso muestra la pantalla correcta y el listado conserva su posición.
 7. **Given** la app web o de escritorio con mouse, **When** la persona pasa el mouse sobre un Pokémon, **Then** el ítem se resalta y el cursor es de mano; además, la rueda hace scroll y el contenido no se estira más allá de 1200 px aunque la ventana sea más ancha.
-8. **Given** la app web, **When** se abre una dirección con un identificador inválido (por ejemplo `/pokemon/abc` o `/pokemon/0`) o con un número que no existe, **Then** se ve una pantalla "Pokémon no encontrado" con un acceso al listado; los identificadores inválidos ni siquiera se consultan al servicio.
+8. **Given** la app web, **When** se abre una dirección con un identificador inválido (por ejemplo `/#/pokemon/abc` o `/#/pokemon/0`) o con un número que no existe, **Then** se ve una pantalla "Pokémon no encontrado" con un acceso al listado; los identificadores inválidos ni siquiera se consultan al servicio.
 9. **Given** la app web o de escritorio con teclado, **When** la persona recorre el listado con Tab, **Then** el ítem con foco se distingue a simple vista y Enter abre su detalle.
 
 ---
@@ -199,7 +199,8 @@ La app se adapta al espacio. En un teléfono es una lista de una columna y el de
 - **Conexión:** si un dato se pudo traer lo dice el resultado de cada consulta; el aviso sin conexión depende del estado de red del dispositivo (D2 y D8).
 - **Offline en web:** la web tiene que haberse abierto con conexión al menos una vez. Después, la versión final (compilada) abre sin red y muestra los datos guardados. En modo desarrollo eso no aplica; el README explica cómo probarlo.
 - **Almacenamiento:** lo guardado es chico (resúmenes y fichas recortadas, del orden de 1 KB por Pokémon), así que no se fija un límite ni se borra lo viejo.
-- **Fuentes:** una selección chica incluida en la app; la familia y los pesos se eligen en la ronda de arquitectura (D7).
+- **Fuentes:** Roboto incluida en la app, con los pesos que usa la interfaz (D7 y D15).
+- **Direcciones web:** llevan `#` (por ejemplo `/#/pokemon/25`) para que recargar sin red funcione en todas las pantallas (D13).
 - **Dispositivos de medición:** Xiaomi Redmi Note 13 Pro+, iPhone 11 y Chrome de escritorio (D4).
 - **Restricciones técnicas del enunciado** (herramienta de manejo de estado obligatoria y plataformas iOS, Android y web en Chrome): quedan fijadas en la constitución y se resuelven en el plan.
 - **Pruebas con agentes:** la verificación automática de casos de uso con agentes es una herramienta de QA, no una funcionalidad de la app; se define en el plan y depende de las etiquetas accesibles de FR-028.
@@ -211,6 +212,7 @@ Van después de P1 a P4, solo si queda tiempo. Antes de empezar cada una se defi
 - **Pulido visual y master-detail** (D1): el listado y el detalle lado a lado, la imagen que "viaja" del listado al detalle, las barras de estadísticas que se llenan, el indicador de carga con una Pokébola y los colores por tipo. Respetan la preferencia del sistema de reducir movimiento.
 - **Mostrar variaciones** (D9): una opción que agrega al final del listado las 326 variaciones (del #10001 en adelante). Solo se piden cuando la persona la activa, con la misma paginación y sin consultas por ítem.
 - **Inglés como segundo idioma** (D10): un selector de idioma (español e inglés) que aprovecha la preparación de FR-035.
+- **Tipografía y estilado propios** (D15): una familia tipográfica y un estilo visual propios en lugar de Roboto y el tema por defecto, definidos con mockups HTML.
 
 ## Out of Scope
 
