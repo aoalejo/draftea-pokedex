@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/features/pokedex/data/dto/pokemon_detail_dto.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_page.dart';
@@ -17,6 +19,9 @@ final DateTime _fixedFetchedAt = DateTime.utc(2026, 12, 4, 10);
 
 const Size _phone = Size(390, 844);
 const Size _desktop = Size(1280, 800);
+
+/// Color fijo del Pokémon en los goldens, en lugar de calcularlo de la imagen (D30).
+const Color _goldenColor = Color(0xFF2A6F97);
 
 /// Goldens de la vista pura del detalle (D24), en modo claro y con la fuente de test.
 ///
@@ -64,10 +69,13 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
         debugShowCheckedModeBanner: false,
-        home: PokemonDetailView(
-          state: state,
-          onRetry: () {},
-          onGoToList: () {},
+        home: RepositoryProvider<PokemonColorCache>(
+          create: (_) => PokemonColorCache(resolver: (_) async => _goldenColor),
+          child: PokemonDetailView(
+            state: state,
+            onRetry: () {},
+            onGoToList: () {},
+          ),
         ),
       ),
     );

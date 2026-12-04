@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:pokedex/app/connectivity/connection_banner.dart';
 import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/format/relative_age.dart';
+import 'package:pokedex/features/pokedex/data/sprite_urls.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
+import 'package:pokedex/features/pokedex/domain/entities/pokemon_type.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_cubit.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_state.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/abilities_section.dart';
+import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_color_scope.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_facts.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_header.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_skeleton.dart';
@@ -44,8 +47,6 @@ class PokemonDetailView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final Color color = Theme.of(context).colorScheme.primaryContainer;
-
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
       body: Column(
@@ -55,29 +56,39 @@ class PokemonDetailView extends StatelessWidget {
             age: age,
             onUpdate: onUpdate ?? () {},
           ),
-          Expanded(child: _body(color, l10n)),
+          Expanded(child: _body(l10n)),
         ],
       ),
     );
   }
 
-  Widget _body(Color color, AppLocalizations l10n) {
+  Widget _body(AppLocalizations l10n) {
     return switch (state) {
       DetailLoading(:final preview) => _DetailScroll(
         children: <Widget>[
-          if (preview != null) _previewHeader(preview, color),
+          if (preview != null) _previewHeader(preview),
           const DetailSkeleton(),
         ],
       ),
       DetailLoaded(:final detail) => _DetailScroll(
         children: <Widget>[
-          DetailHeader.fromDetail(detail, color: color),
-          DetailFacts(
-            heightDecimeters: detail.heightDecimeters,
-            weightHectograms: detail.weightHectograms,
+          DetailColorScope(
+            id: detail.id,
+            spriteUrl: spriteUrl(detail.id),
+            types: detail.types,
+            builder: (BuildContext context, Color color) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                DetailHeader.fromDetail(detail, color: color),
+                DetailFacts(
+                  heightDecimeters: detail.heightDecimeters,
+                  weightHectograms: detail.weightHectograms,
+                ),
+                StatBars(stats: detail.stats, color: color),
+                AbilitiesSection(abilities: detail.abilities),
+              ],
+            ),
           ),
-          StatBars(stats: detail.stats, color: color),
-          AbilitiesSection(abilities: detail.abilities),
         ],
       ),
       DetailNotFound() => const _DetailScroll(
@@ -85,7 +96,7 @@ class PokemonDetailView extends StatelessWidget {
       ),
       DetailError(:final failure, :final preview) => _DetailScroll(
         children: <Widget>[
-          if (preview != null) _previewHeader(preview, color),
+          if (preview != null) _previewHeader(preview),
           SizedBox(
             height: 360,
             child: ListErrorView(failure: failure, onRetry: onRetry),
@@ -101,8 +112,13 @@ class PokemonDetailView extends StatelessWidget {
     };
   }
 
-  Widget _previewHeader(PokemonSummary preview, Color color) =>
-      DetailHeader.fromPreview(preview, color: color);
+  Widget _previewHeader(PokemonSummary preview) => DetailColorScope(
+    id: preview.id,
+    spriteUrl: preview.spriteUrl,
+    types: const <PokemonType>[],
+    builder: (BuildContext context, Color color) =>
+        DetailHeader.fromPreview(preview, color: color),
+  );
 }
 
 /// Contenedor del detalle. La ruta crea el [PokemonDetailCubit] (con BlocProvider)
