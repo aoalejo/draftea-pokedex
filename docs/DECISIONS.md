@@ -343,3 +343,24 @@ Formato: **contexto → decisión → alternativa descartada (y por qué)**. Una
 - **Decisión:** `cached` sigue siendo `T?`. El repositorio emite primero `ResourceData(cache, fetchedAt)` y recién después la falla, así que el Cubit ya conoce la antigüedad, e ignora el dato repetido. `Failure` queda sin datos de depuración, como pendiente.
 - **Descartado:** `ResourceData<T>? cached` (duplica información); un `debugMessage` ahora (no lo necesita nada todavía).
 - **Origen:** revisión del PR-02b (4/12).
+
+## D37 · Número de fondo de la tarjeta en tema claro: gris oscuro suave
+
+- **Contexto:** el número grande de fondo iba en blanco al 50 %, como pidió Alejo para la tarjeta (D28). Con el tinte del color de cada Pokémon (D30), en tema claro casi no se ve.
+- **Decisión:** en tema claro, negro al 10 %, que se ve como un gris oscuro suave (el complementario del blanco, como en el mockup V8). En tema oscuro sigue en blanco al 50 %.
+- **Descartado:** dejarlo en blanco (no se lee en claro); usar el color del Pokémon oscurecido (otro cálculo por tarjeta).
+- **Origen:** prueba del PR-23 en el navegador (4/12).
+
+## D38 · LLM del nivel 3 de E2E: modelo local compatible con OpenAI
+
+- **Contexto:** el runner del agente (T058) necesita un LLM compatible con OpenAI. Alejo tiene uno corriendo en su red.
+- **Decisión:**
+  - El runner usa el modelo local de Alejo.
+  - Se configura con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` en el archivo de entorno local de `e2e/`, que está ignorado por git y lo completa Alejo. Ni la dirección ni la clave se commitean.
+  - El razonamiento se elige por pedido con `LLM_THINKING`:
+    - `off` manda `chat_template_kwargs: {enable_thinking: false}`;
+    - `low`, `high` o `xhigh` mandan `reasoning_effort`.
+  - Corre hasta 4 casos en paralelo (`LLM_MAX_PARALLEL=4`).
+  - Para cuidar el contexto, en cada paso manda solo el árbol de accesibilidad actual y un resumen corto de los pasos anteriores.
+- **Descartado:** un proveedor en la nube, por el costo y porque la clave saldría de la máquina.
+- **Origen:** Alejo pasó la configuración del endpoint (4/12).

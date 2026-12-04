@@ -683,6 +683,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** que un LLM recorra los casos como un usuario y deje un veredicto con video (D19).
   - **Éxito:**
     - LLM compatible con OpenAI configurado con `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` (desde `e2e/.env`). Si no están, avisa y corre solo el nivel 2.
+    - `LLM_THINKING` (`off`, `low`, `high` o `xhigh`; por defecto `off`) y `LLM_MAX_PARALLEL` (por defecto 4), según D38. Cada paso manda solo el árbol de accesibilidad actual y un resumen corto de los anteriores, para cuidar el contexto.
     - Herramientas: navegar solo dentro de `localhost`, tocar o escribir por etiqueta, leer el árbol de accesibilidad, cortar o volver la red, cambiar el tamaño de ventana y capturar pantalla.
     - Límites por caso: 25 pasos y 3 minutos.
     - Veredicto `PASS`, `FAIL` o `BLOCKED`; uno que no se reconoce cuenta como `FAIL`.
