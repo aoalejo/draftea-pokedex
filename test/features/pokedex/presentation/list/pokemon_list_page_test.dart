@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/pokemon_color_cache.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
@@ -15,6 +16,8 @@ import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dar
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/pokemon_card.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
+
+import '../../../../helpers/connectivity_fakes.dart';
 
 /// Repositorio falso: cada `watchPage` abre un stream que el test controla.
 /// Así el test decide cuándo llega cada página, falla o se cierra.
@@ -78,12 +81,15 @@ Widget _host(PokemonRepository repository) {
     create: (_) => PokemonColorCache(resolver: (_) async => null),
     child: RepositoryProvider<PokemonRepository>.value(
       value: repository,
-      child: MaterialApp(
-        theme: buildLightTheme(),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('es'),
-        home: const PokemonListPage(),
+      child: BlocProvider<ConnectivityCubit>.value(
+        value: onlineConnectivityCubit(),
+        child: MaterialApp(
+          theme: buildLightTheme(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('es'),
+          home: const PokemonListPage(),
+        ),
       ),
     ),
   );

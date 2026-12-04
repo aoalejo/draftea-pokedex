@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pokedex/app/connectivity/connection_banner.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_cubit.dart';
@@ -19,12 +22,24 @@ class PokemonDetailView extends StatelessWidget {
     required this.state,
     required this.onRetry,
     required this.onGoToList,
+    this.connectivity = const ConnectivityOnline(),
+    this.age,
+    this.onUpdate,
     super.key,
   });
 
   final PokemonDetailState state;
   final VoidCallback onRetry;
   final VoidCallback onGoToList;
+
+  /// Estado de red para la franja (T040). Sin franja si es [ConnectivityOnline].
+  final ConnectivityState connectivity;
+
+  /// Antigüedad de lo mostrado, si hay datos.
+  final String? age;
+
+  /// Toca "Actualizar" en la franja.
+  final VoidCallback? onUpdate;
 
   @override
   Widget build(BuildContext context) {
@@ -33,44 +48,57 @@ class PokemonDetailView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.appTitle)),
-      body: switch (state) {
-        DetailLoading(:final preview) => _DetailScroll(
-          children: <Widget>[
-            if (preview != null) _previewHeader(preview, color),
-            const DetailSkeleton(),
-          ],
-        ),
-        DetailLoaded(:final detail) => _DetailScroll(
-          children: <Widget>[
-            DetailHeader.fromDetail(detail, color: color),
-            DetailFacts(
-              heightDecimeters: detail.heightDecimeters,
-              weightHectograms: detail.weightHectograms,
-            ),
-            StatBars(stats: detail.stats, color: color),
-            AbilitiesSection(abilities: detail.abilities),
-          ],
-        ),
-        DetailNotFound() => const _DetailScroll(
-          children: <Widget>[NotFoundBody()],
-        ),
-        DetailError(:final failure, :final preview) => _DetailScroll(
-          children: <Widget>[
-            if (preview != null) _previewHeader(preview, color),
-            SizedBox(
-              height: 360,
-              child: ListErrorView(failure: failure, onRetry: onRetry),
-            ),
-            Center(
-              child: TextButton(
-                onPressed: onGoToList,
-                child: Text(l10n.goToList),
-              ),
-            ),
-          ],
-        ),
-      },
+      body: Column(
+        children: <Widget>[
+          ConnectionBanner(
+            state: connectivity,
+            age: age,
+            onUpdate: onUpdate ?? () {},
+          ),
+          Expanded(child: _body(color, l10n)),
+        ],
+      ),
     );
+  }
+
+  Widget _body(Color color, AppLocalizations l10n) {
+    return switch (state) {
+      DetailLoading(:final preview) => _DetailScroll(
+        children: <Widget>[
+          if (preview != null) _previewHeader(preview, color),
+          const DetailSkeleton(),
+        ],
+      ),
+      DetailLoaded(:final detail) => _DetailScroll(
+        children: <Widget>[
+          DetailHeader.fromDetail(detail, color: color),
+          DetailFacts(
+            heightDecimeters: detail.heightDecimeters,
+            weightHectograms: detail.weightHectograms,
+          ),
+          StatBars(stats: detail.stats, color: color),
+          AbilitiesSection(abilities: detail.abilities),
+        ],
+      ),
+      DetailNotFound() => const _DetailScroll(
+        children: <Widget>[NotFoundBody()],
+      ),
+      DetailError(:final failure, :final preview) => _DetailScroll(
+        children: <Widget>[
+          if (preview != null) _previewHeader(preview, color),
+          SizedBox(
+            height: 360,
+            child: ListErrorView(failure: failure, onRetry: onRetry),
+          ),
+          Center(
+            child: TextButton(
+              onPressed: onGoToList,
+              child: Text(l10n.goToList),
+            ),
+          ),
+        ],
+      ),
+    };
   }
 
   Widget _previewHeader(PokemonSummary preview, Color color) =>
@@ -87,12 +115,28 @@ class PokemonDetailPage extends StatelessWidget {
     return BlocBuilder<PokemonDetailCubit, PokemonDetailState>(
       builder: (BuildContext context, PokemonDetailState state) {
         final PokemonDetailCubit cubit = context.read<PokemonDetailCubit>();
-        return PokemonDetailView(
-          state: state,
-          onRetry: cubit.retry,
-          onGoToList: () => context.go('/'),
+        return BlocBuilder<ConnectivityCubit, ConnectivityState>(
+          builder: (BuildContext context, ConnectivityState connectivity) {
+            return PokemonDetailView(
+              state: state,
+              connectivity: connectivity,
+              age: _ageOf(context, state),
+              onUpdate: () => context.read<ConnectivityCubit>().acknowledge(),
+              onRetry: cubit.retry,
+              onGoToList: () => context.go('/'),
+            );
+          },
         );
       },
+    );
+  }
+
+  String? _ageOf(BuildContext context, PokemonDetailState state) {
+    if (state is! DetailLoaded) return null;
+    return relativeAge(
+      state.fetchedAt,
+      DateTime.now(),
+      AppLocalizations.of(context),
     );
   }
 }

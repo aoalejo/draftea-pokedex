@@ -3,11 +3,14 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app/app.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_page.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/domain/resource.dart';
 import 'package:pokedex/features/pokedex/presentation/list/widgets/list_status_views.dart';
+
+import 'helpers/connectivity_fakes.dart';
 
 /// Repositorio falso que no emite ni cierra: el listado queda en carga.
 ///
@@ -36,7 +39,10 @@ void main() {
     await tester.pumpWidget(
       RepositoryProvider<PokemonRepository>.value(
         value: const _SilentRepository(),
-        child: const PokedexApp(),
+        child: BlocProvider<ConnectivityCubit>.value(
+          value: onlineConnectivityCubit(),
+          child: const PokedexApp(),
+        ),
       ),
     );
     await tester.pump();
