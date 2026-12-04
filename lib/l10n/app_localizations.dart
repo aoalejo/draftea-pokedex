@@ -134,6 +134,12 @@ abstract class AppLocalizations {
   /// **'Llegaste al final de la Pokédex'**
   String get endOfList;
 
+  /// No description provided for @loadingMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando más Pokémon'**
+  String get loadingMore;
+
   /// No description provided for @loadMoreFailed.
   ///
   /// In es, this message translates to:

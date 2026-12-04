@@ -8,16 +8,11 @@ import 'package:pokedex/l10n/app_localizations.dart';
 
 const int _pillCount = 3;
 
-/// Ciclo completo del rebote: cada píldora salta una vez por ciclo.
+/// Rebote: ciclo de 900 ms, cada píldora 15 % del ciclo detrás de la anterior,
+/// en el aire el 40 % de su tramo, saltando 8 px.
 const Duration _cycle = Duration(milliseconds: 900);
-
-/// Retraso de cada píldora respecto de la anterior, como fracción del ciclo.
 const double _stagger = 0.15;
-
-/// Fracción del ciclo en la que una píldora está en el aire.
 const double _bounceWindow = 0.4;
-
-/// Altura del salto, en píxeles.
 const double _bounceHeight = 8;
 
 /// Tres tipos distintos, al azar. Los tipos desconocidos no entran.
@@ -85,26 +80,29 @@ class _TypePillsLoaderState extends State<TypePillsLoader>
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
 
-    // FittedBox: en pantallas angostas las píldoras se achican y no desbordan.
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          for (final (int index, PokemonType type) in _types.indexed)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (BuildContext context, Widget? child) =>
-                    Transform.translate(
-                      offset: Offset(0, -_lift(_controller.value, index)),
-                      child: child,
-                    ),
-                child: TypePill(type: type, label: typeLabel(l10n, type)),
+    return Semantics(
+      label: l10n.loadingMore,
+      excludeSemantics: true,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            for (final (int index, PokemonType type) in _types.indexed)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (BuildContext context, Widget? child) =>
+                      Transform.translate(
+                        offset: Offset(0, -_lift(_controller.value, index)),
+                        child: child,
+                      ),
+                  child: TypePill(type: type, label: typeLabel(l10n, type)),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }

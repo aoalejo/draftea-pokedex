@@ -27,6 +27,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get endOfList => 'Llegaste al final de la Pokédex';
 
   @override
+  String get loadingMore => 'Cargando más Pokémon';
+
+  @override
   String get loadMoreFailed => 'No se pudieron cargar más Pokémon';
 
   @override

@@ -103,4 +103,10 @@ void main() {
       expect(transform.transform.getTranslation().y, 0);
     }
   });
+
+  testWidgets('el lector de pantalla anuncia "cargando más"', (tester) async {
+    await tester.pumpWidget(_host(TypePillsLoader(random: math.Random(7))));
+
+    expect(find.bySemanticsLabel('Cargando más Pokémon'), findsOneWidget);
+  });
 }
