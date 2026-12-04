@@ -488,7 +488,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `connectivity_cubit.dart` y su test.
   - **Tamaño:** ~130 líneas · **Refs:** D8, D14, data-model.md › Transiciones · **Commit:** `feat(app): add connectivity cubit`
 
-- [ ] T040 [US3] Agregar la franja de conexión en `lib/app/connectivity/connection_banner.dart` y en las páginas (PR-18)
+- [x] T040 [US3] Agregar la franja de conexión en `lib/app/connectivity/connection_banner.dart` y en las páginas (PR-18)
   - **Caso de uso:** mostrar "Sin conexión, datos descargados hace …" y "Conexión restablecida · Actualizar" (FR-015, FR-031, D27 V5).
   - **Éxito:**
     - La franja va fija debajo de la barra superior:

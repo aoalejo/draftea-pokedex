@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/router.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
@@ -16,6 +17,8 @@ import 'package:pokedex/features/pokedex/presentation/detail/not_found_page.dart
 import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_page.dart';
 import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_page.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
+
+import '../helpers/connectivity_fakes.dart';
 
 class _MockRepository extends Mock implements PokemonRepository {}
 
@@ -55,12 +58,15 @@ void main() {
     await tester.pumpWidget(
       RepositoryProvider<PokemonRepository>.value(
         value: repository,
-        child: MaterialApp.router(
-          theme: buildLightTheme(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('es'),
-          routerConfig: router,
+        child: BlocProvider<ConnectivityCubit>.value(
+          value: onlineConnectivityCubit(),
+          child: MaterialApp.router(
+            theme: buildLightTheme(),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: const Locale('es'),
+            routerConfig: router,
+          ),
         ),
       ),
     );

@@ -1,9 +1,13 @@
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:pokedex/app/app.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
+import 'package:pokedex/core/connectivity/connection_interceptor.dart';
+import 'package:pokedex/core/connectivity/connection_monitor.dart';
 import 'package:pokedex/core/network/dio_factory.dart';
 import 'package:pokedex/core/network/network_log_interceptor.dart';
 import 'package:pokedex/features/pokedex/data/local/pokemon_local_data_source.dart';
@@ -16,8 +20,14 @@ Future<void> bootstrap() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('es_AR');
 
+  final monitor = ConnectionMonitor(
+    connectivity: Connectivity().onConnectivityChanged,
+  );
   final dio = createDio(
-    interceptors: [if (kDebugMode) NetworkLogInterceptor()],
+    interceptors: [
+      ConnectionInterceptor(monitor),
+      if (kDebugMode) NetworkLogInterceptor(),
+    ],
   );
   final local = await _openLocalCache();
   final PokemonRepository repository = PokemonRepositoryImpl(
@@ -27,9 +37,17 @@ Future<void> bootstrap() async {
   );
 
   runApp(
-    RepositoryProvider<PokemonRepository>.value(
-      value: repository,
-      child: const PokedexApp(),
+    RepositoryProvider<ConnectionMonitor>(
+      create: (_) => monitor,
+      dispose: (ConnectionMonitor monitor) => monitor.dispose(),
+      child: BlocProvider<ConnectivityCubit>(
+        create: (BuildContext context) =>
+            ConnectivityCubit(monitor: context.read<ConnectionMonitor>()),
+        child: RepositoryProvider<PokemonRepository>.value(
+          value: repository,
+          child: const PokedexApp(),
+        ),
+      ),
     ),
   );
 }

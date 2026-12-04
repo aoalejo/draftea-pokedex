@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/app/theme.dart';
 import 'package:pokedex/core/errors/failures.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_detail.dart';
@@ -16,6 +17,8 @@ import 'package:pokedex/features/pokedex/presentation/detail/pokemon_detail_page
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_header.dart';
 import 'package:pokedex/features/pokedex/presentation/detail/widgets/detail_skeleton.dart';
 import 'package:pokedex/l10n/app_localizations.dart';
+
+import '../../../../helpers/connectivity_fakes.dart';
 
 class _MockRepository extends Mock implements PokemonRepository {}
 
@@ -86,9 +89,12 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('es'),
-        home: BlocProvider<PokemonDetailCubit>.value(
-          value: cubit,
-          child: const PokemonDetailPage(),
+        home: BlocProvider<ConnectivityCubit>.value(
+          value: onlineConnectivityCubit(),
+          child: BlocProvider<PokemonDetailCubit>.value(
+            value: cubit,
+            child: const PokemonDetailPage(),
+          ),
         ),
       ),
     );

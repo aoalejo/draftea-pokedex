@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pokedex/app/connectivity/connection_banner.dart';
+import 'package:pokedex/app/connectivity/connectivity_cubit.dart';
 import 'package:pokedex/core/errors/failures.dart';
+import 'package:pokedex/core/format/relative_age.dart';
 import 'package:pokedex/features/pokedex/domain/entities/pokemon_summary.dart';
 import 'package:pokedex/features/pokedex/domain/pokemon_repository.dart';
 import 'package:pokedex/features/pokedex/presentation/list/pokemon_list_cubit.dart';
@@ -155,17 +158,45 @@ class _PokemonListScaffold extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context).appTitle)),
-      body: BlocBuilder<PokemonListCubit, PokemonListState>(
-        builder: (BuildContext context, PokemonListState state) {
-          return PokemonListView(
-            state: state,
-            onItemVisible: cubit.onItemVisible,
-            onRetry: cubit.retry,
-            onRetryLoadMore: cubit.retryLoadMore,
-            onOpen: (PokemonSummary summary) =>
-                context.push('/pokemon/${summary.id}', extra: summary),
-          );
-        },
+      body: Column(
+        children: <Widget>[
+          BlocBuilder<PokemonListCubit, PokemonListState>(
+            builder: (BuildContext context, PokemonListState state) {
+              final ListLoaded? loaded = state is ListLoaded ? state : null;
+              return BlocBuilder<ConnectivityCubit, ConnectivityState>(
+                builder:
+                    (BuildContext context, ConnectivityState connectivity) {
+                      return ConnectionBanner(
+                        state: connectivity,
+                        age: loaded == null
+                            ? null
+                            : relativeAge(
+                                loaded.oldestFetchedAt,
+                                DateTime.now(),
+                                AppLocalizations.of(context),
+                              ),
+                        onUpdate: () =>
+                            context.read<ConnectivityCubit>().acknowledge(),
+                      );
+                    },
+              );
+            },
+          ),
+          Expanded(
+            child: BlocBuilder<PokemonListCubit, PokemonListState>(
+              builder: (BuildContext context, PokemonListState state) {
+                return PokemonListView(
+                  state: state,
+                  onItemVisible: cubit.onItemVisible,
+                  onRetry: cubit.retry,
+                  onRetryLoadMore: cubit.retryLoadMore,
+                  onOpen: (PokemonSummary summary) =>
+                      context.push('/pokemon/${summary.id}', extra: summary),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
