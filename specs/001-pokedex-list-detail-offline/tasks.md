@@ -757,6 +757,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Caso de uso:** darle continuidad al paso del listado al detalle y un toque "Pokémon" a la carga.
   - **Éxito:**
     - **Hero:** el sprite de `pokemon_card.dart` y la imagen de `detail_header.dart` comparten `Hero(tag: 'pokemon-image-$id')`.
+    - **Cabecera de tamaño fijo (D43):** `DetailHeader` reserva siempre el lugar del artwork (200 px), también en la vista previa, con el sprite centrado en ese lugar. Al llegar el artwork no cambia ningún tamaño. Test: la altura de la cabecera es igual con vista previa y con datos.
     - **Barras:** `StatBars` anima cada barra de 0 a su valor en 600 ms, con ease-out y 60 ms de desfase entre barras, cuando aparece.
     - **Indicador:** `TypePillsLoader` (nuevo, en `lib/features/pokedex/presentation/widgets/`) muestra tres píldoras de tipos distintos elegidos al azar, que rebotan en secuencia. Los colores salen de `PokemonTypeColors` y las etiquetas de l10n. El `Random` se inyecta para los tests. Reemplaza el contenido de `LoadingMoreBar`.
     - **Movimiento reducido** (`MediaQuery.disableAnimations`): sin animación. Las barras aparecen llenas y las píldoras quietas.
