@@ -379,7 +379,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `router.dart`, `not_found_page.dart` y sus tests.
   - **Tamaño:** ~120 líneas · **Refs:** contracts/ui.md › Rutas, data-model.md › Validaciones · **Commit:** `feat(detail): add detail route with id validation`
 
-- [ ] T031 [P] [US2] Crear las secciones del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-12)
+- [X] T031 [P] [US2] Crear las secciones del detalle en `lib/features/pokedex/presentation/detail/widgets/` (PR-12)
   - **Caso de uso:** mostrar la cabecera, los datos, las estadísticas y las habilidades (FR-010, D27 V2 y V3).
   - **Éxito:**
     - `DetailHeader(detail|preview, color)`: la cabecera teñida con la imagen grande (T020), el número, el nombre y los tipos. Por ahora el color es `colorScheme.primaryContainer`.
