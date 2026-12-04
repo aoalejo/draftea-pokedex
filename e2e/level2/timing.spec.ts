@@ -7,7 +7,7 @@ import { cardOf, openList, waitForServiceWorker } from './support';
 // El margen sale de medir en un runner con CPU compartida; no se sube sin revisión.
 
 const FIRST_PAGE_MS = 3_000;
-const OFFLINE_MS = 2_000;
+const OFFLINE_MS = 1_000;
 
 test.describe.configure({ mode: 'serial' });
 
@@ -20,7 +20,7 @@ test('SC-001: la primera página aparece en menos de 2 segundos (límite del har
   await expect(cardOf(page, 'Bulbasaur', 1)).toBeVisible({ timeout: FIRST_PAGE_MS });
 });
 
-test('SC-004: sin red, la lista y un detalle visto aparecen en menos de 1 segundo (límite del harness: 2 s)', async ({
+test('SC-004: sin red, la lista y un detalle visto aparecen en menos de 1 segundo (límite: 1 s)', async ({
   page,
   context,
 }) => {

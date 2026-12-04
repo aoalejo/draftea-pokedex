@@ -46,9 +46,7 @@ test.describe('CU-003 · Detalle y vuelta atrás', () => {
     await expect(page.getByText('#025')).toHaveCount(0);
   });
 
-  // FIXME: falla real de la app, corrección en curso. En la build E2E, Tab deja el foco en
-  // "Refrescar" y no pasa a las tarjetas. Se reactiva cuando otro PR lo corrija; hasta entonces, V15 a mano.
-  test.fixme('con teclado, Tab hasta Pikachu y Enter abre el mismo detalle', async ({ page }) => {
+  test('con teclado, Tab hasta Pikachu y Enter abre el mismo detalle', async ({ page }) => {
     await openList(page);
 
     let focused = '';
