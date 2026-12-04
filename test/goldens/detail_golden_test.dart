@@ -75,6 +75,7 @@ void main() {
             state: state,
             onRetry: () {},
             onGoToList: () {},
+            onUpdate: () {},
           ),
         ),
       ),

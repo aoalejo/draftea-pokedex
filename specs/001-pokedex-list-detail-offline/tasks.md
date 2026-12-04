@@ -501,7 +501,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `connection_banner.dart`, `pokemon_list_page.dart`, `pokemon_detail_page.dart`, `lib/app/bootstrap.dart` y sus tests.
   - **Tamaño:** ~190 líneas · **Refs:** D8, D27, `docs/mockups/v5-franja.html` · **Commit:** `feat(app): add connection banner`
 
-- [ ] T041 [US3] Agregar el refresco (deslizar en táctil y botón "Refrescar" en web y escritorio) en `lib/features/pokedex/presentation/list/` y `lib/features/pokedex/presentation/detail/` (PR-19)
+- [x] T041 [US3] Agregar el refresco (deslizar en táctil y botón "Refrescar" en web y escritorio) en `lib/features/pokedex/presentation/list/` y `lib/features/pokedex/presentation/detail/` (PR-19)
   - **Caso de uso:** forzar datos frescos aunque estén vigentes (FR-030).
   - **Éxito:**
     - `refresh()` en los dos Cubits. En el listado trae de nuevo la página 1 y arma la lista desde ahí.
