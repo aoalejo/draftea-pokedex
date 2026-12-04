@@ -263,7 +263,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_image.dart` y su test.
   - **Tamaño:** ~80 líneas · **Refs:** D16, contracts/ui.md · **Commit:** `feat(ui): add sized pokemon image with placeholders`
 
-- [ ] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
+- [X] T021 [P] [US1] Crear la tarjeta del listado en `lib/features/pokedex/presentation/list/widgets/pokemon_card.dart` (PR-07)
   - **Caso de uso:** cada Pokémon es una tarjeta elevada (V1 B), con el sprite en un círculo blanco de borde rojo y el número grande de fondo (FR-037, todavía sin color de acento).
   - **Éxito:**
     - `PokemonCard(summary, onTap, tint)`, donde `tint` es un `Color?` que por ahora queda en `null`.
