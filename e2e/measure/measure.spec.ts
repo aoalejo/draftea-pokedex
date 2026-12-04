@@ -50,7 +50,7 @@ test.afterAll(() => {
  * Con `appStarted` la app arranca en un id inexistente (no pide el listado) y se cuenta desde "Ir al listado".
  */
 async function firstPageTime(browser: Browser, appStarted: boolean): Promise<number> {
-  const context = await browser.newContext();
+  const context = await browser.newContext({ locale: 'es-AR' });
   const finished = new Set<number>();
   context.on('requestfinished', (request) => {
     const id = new URL(request.url()).hostname === SPRITE_HOST ? spriteId(request.url()) : null;
@@ -87,7 +87,7 @@ test('SC-001: primera página completa', async ({ browser }) => {
 
 /** Una primera página sola: consultas de datos y bytes de cuerpo y con cabeceras de la consulta y los 30 sprites. */
 async function firstPageBytes(browser: Browser, viewport: { width: number; height: number }) {
-  const context = await browser.newContext({ viewport });
+  const context = await browser.newContext({ locale: 'es-AR', viewport });
   const queries: string[] = [];
   const bytes = { data: { body: 0, total: 0 }, sprites: new Map<number, { body: number; total: number }>() };
   const pending: Promise<void>[] = [];
@@ -229,7 +229,7 @@ test('SC-007: 20 links directos y el botón atrás', async ({ browser }) => {
     seed = (seed * 1664525 + 1013904223) % 4294967296;
     ids.add(1 + Math.floor((seed / 4294967296) * 1025));
   }
-  const setup = await browser.newContext();
+  const setup = await browser.newContext({ locale: 'es-AR' });
   const listing = await setup.request.get('https://pokeapi.co/api/v2/pokemon?limit=1025');
   const names = new Map(
     ((await listing.json()) as { results: { name: string; url: string }[] }).results.map((r) => [
@@ -241,7 +241,7 @@ test('SC-007: 20 links directos y el botón atrás', async ({ browser }) => {
 
   const wrong: string[] = [];
   for (const id of ids) {
-    const context = await browser.newContext();
+    const context = await browser.newContext({ locale: 'es-AR' });
     const page = await context.newPage();
     await page.goto(`/#/pokemon/${id}`);
     try {
@@ -256,7 +256,7 @@ test('SC-007: 20 links directos y el botón atrás', async ({ browser }) => {
   }
 
   // Atrás: listado, link directo en la misma pestaña, atrás.
-  const page = await (await browser.newContext()).newPage();
+  const page = await (await browser.newContext({ locale: 'es-AR' })).newPage();
   await openList(page);
   const backWrong: number[] = [];
   for (const id of [...ids].slice(0, 5)) {
@@ -313,7 +313,7 @@ test('SC-008: fallos con mensaje y salida', async ({ browser }) => {
   const outcomes: string[] = [];
   /** Corre un caso en un contexto nuevo; anota "ok" o la falla. */
   const scenario = async (caso: string, run: (context: BrowserContext) => Promise<void>): Promise<void> => {
-    const context = await browser.newContext();
+    const context = await browser.newContext({ locale: 'es-AR' });
     try {
       await run(context);
       outcomes.push(`${caso}: ok`);
