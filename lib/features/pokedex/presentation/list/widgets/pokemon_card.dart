@@ -87,7 +87,11 @@ class _PokemonCardState extends State<PokemonCard> {
                   style: TextStyle(
                     fontSize: 64,
                     fontWeight: FontWeight.w700,
-                    color: Colors.white.withValues(alpha: 0.5),
+                    // D37: blanco en tema oscuro; en claro, gris oscuro suave,
+                    // porque el blanco no se ve sobre el tinte claro.
+                    color: scheme.brightness == Brightness.dark
+                        ? Colors.white.withValues(alpha: 0.5)
+                        : Colors.black.withValues(alpha: 0.1),
                   ),
                 ),
               ),
