@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { cardNumbers, cards, cardOf, openList } from './support';
+import { cardNumbers, cards, cardOf, cardsFitViewport, openList } from './support';
 
 // CU-007 · Responsive: anchos de escritorio y móvil (casos/CU-007.md).
 // Grilla (700 px en adelante) y detalle: ya en base. Se verifica que ninguna tarjeta ni el detalle se salga de la ventana,
@@ -44,7 +44,7 @@ test.describe('CU-007 · Responsive', () => {
     await openList(page);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 800 });
-      await page.waitForTimeout(300);
+      await expect.poll(() => cardsFitViewport(page)).toBe(true);
       await expectCardsInsideWidth(page, width);
     }
   });
@@ -61,13 +61,14 @@ test.describe('CU-007 · Responsive', () => {
     await openList(page);
     for (const width of [700, 1000, 1600]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.waitForTimeout(300);
-      expect(await visibleColumns(page, cards(page)), `columnas a ${width} px`).toBeGreaterThan(1);
+      await expect
+        .poll(() => visibleColumns(page, cards(page)), { message: `columnas a ${width} px` })
+        .toBeGreaterThan(1);
     }
     await page.setViewportSize({ width: 1600, height: 800 });
-    await page.waitForTimeout(300);
-    const box = await cardOf(page, 'Bulbasaur', 1).boundingBox();
-    expect(box?.width ?? Infinity).toBeLessThanOrEqual(1200);
+    await expect
+      .poll(async () => (await cardOf(page, 'Bulbasaur', 1).boundingBox())?.width ?? Infinity)
+      .toBeLessThanOrEqual(1200);
   });
 
   test('el detalle se ve entero en 400 px y en 1000 px', async ({ page }) => {
@@ -101,7 +102,7 @@ test.describe('CU-007 · Responsive', () => {
     await openList(page);
     const before = await cardNumbers(page);
     await page.setViewportSize({ width: 400, height: 800 });
-    await page.waitForTimeout(300);
+    await expect.poll(() => cardsFitViewport(page)).toBe(true);
     const after = await cardNumbers(page);
     expect(after.filter((n) => before.includes(n)).length).toBeGreaterThan(0);
   });

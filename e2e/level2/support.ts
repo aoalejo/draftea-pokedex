@@ -160,6 +160,18 @@ export async function waitForServiceWorker(page: Page): Promise<void> {
   });
 }
 
+/** Verdadero si todas las tarjetas visibles caben en el ancho actual de la ventana. */
+export async function cardsFitViewport(page: Page): Promise<boolean> {
+  const width = page.viewportSize()?.width ?? 0;
+  const boxes = await cards(page).evaluateAll((els) =>
+    els
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.bottom > 0 && r.top < window.innerHeight)
+      .map((r) => ({ left: r.left, right: r.right })),
+  );
+  return boxes.length > 0 && boxes.every((b) => b.left >= 0 && b.right <= width);
+}
+
 /** Verifica el detalle de Pikachu (#025): los datos que pide CU-003 y CU-005. */
 export async function expectPikachuDetail(page: Page): Promise<void> {
   await expect(page.getByText('#025').first()).toBeVisible({ timeout: 15_000 });

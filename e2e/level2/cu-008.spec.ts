@@ -33,7 +33,7 @@ test.describe('CU-008 · Landscape', () => {
     const before = await cardNumbers(page);
 
     await page.setViewportSize(LANDSCAPE);
-    await page.waitForTimeout(300);
+    await expect.poll(() => visibleColumns(page, cards(page))).toBeGreaterThan(1);
 
     const after = await cardNumbers(page);
     const kept = after.filter((n) => before.includes(n));
@@ -49,7 +49,7 @@ test.describe('CU-008 · Landscape', () => {
       await page.setViewportSize(turn % 2 === 0 ? LANDSCAPE : PORTRAIT);
     }
     await page.setViewportSize(LANDSCAPE);
-    await page.waitForTimeout(500);
+    await expect.poll(() => visibleColumns(page, cards(page))).toBeGreaterThan(1);
 
     await expect(cardOf(page, 'Bulbasaur', 1)).toBeVisible();
     const numbers = await cardNumbers(page);
@@ -70,8 +70,7 @@ test.describe('CU-008 · Landscape', () => {
     await openList(page);
     const vertical = await visibleColumns(page, cards(page));
     await page.setViewportSize(LANDSCAPE);
-    await page.waitForTimeout(300);
-    expect(await visibleColumns(page, cards(page))).toBeGreaterThan(vertical);
+    await expect.poll(() => visibleColumns(page, cards(page))).toBeGreaterThan(vertical);
   });
 
   test('en horizontal el detalle pone la imagen al costado del contenido', async ({ page }) => {

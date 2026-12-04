@@ -40,11 +40,13 @@ test.describe('CU-006 · Sin datos y sin red', () => {
   }) => {
     let inFlight = 0;
     let maxInFlight = 0;
+    let finished = 0;
     await context.route(DATA_HOST, async (route: Route) => {
       inFlight += 1;
       maxInFlight = Math.max(maxInFlight, inFlight);
       await new Promise((resolve) => setTimeout(resolve, 300));
       inFlight -= 1;
+      finished += 1;
       await route.abort();
     });
     await page.goto('/');
@@ -54,7 +56,9 @@ test.describe('CU-006 · Sin datos y sin red', () => {
     for (let tap = 0; tap < 6; tap++) {
       await retry.click({ force: true });
     }
-    await page.waitForTimeout(1_000);
+    // Espera a que terminen los pedidos disparados por los toques: sin pedidos en vuelo y al menos uno cerrado.
+    await expect.poll(() => finished).toBeGreaterThan(0);
+    await expect.poll(() => inFlight).toBe(0);
 
     expect(maxInFlight).toBeLessThanOrEqual(1);
   });
