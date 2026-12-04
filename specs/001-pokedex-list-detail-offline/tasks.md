@@ -274,7 +274,7 @@ description: "Tareas de implementación: Pokédex con listado paginado, detalle 
   - **Archivos:** `pokemon_card.dart` y su test.
   - **Tamaño:** ~100 líneas · **Refs:** D27 V1, D28, contracts/ui.md › Identidad visual · **Commit:** `feat(list): add pokemon card`
 
-- [ ] T022 [P] [US1] Crear las vistas de estado del listado en `lib/features/pokedex/presentation/list/widgets/list_status_views.dart` (PR-07)
+- [X] T022 [P] [US1] Crear las vistas de estado del listado en `lib/features/pokedex/presentation/list/widgets/list_status_views.dart` (PR-07)
   - **Caso de uso:** carga inicial, error, vacío, final y falla al cargar más, con los textos del ARB (FR-007, FR-032).
   - **Éxito:**
     - Widgets: `ListSkeleton`, `ListErrorView(failure, onRetry)`, `ListEmptyView`, `EndOfListFooter`, `LoadMoreFailedFooter(failure, onRetry)` y `LoadingMoreBar` (un `LinearProgressIndicator` de 3 px, D27 V4).
