@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -18,8 +20,13 @@ import 'package:pokedex/l10n/app_localizations.dart';
 /// Ancho máximo de una tarjeta en la grilla (D6: unos 200 px).
 const double _cardMaxWidth = 200;
 
-/// Alto fijo de una tarjeta en la grilla; el contenido de la tarjeta mide unos 140 px.
+/// Alto de una tarjeta en la grilla a escala de texto 1; el contenido mide unos 140 px.
 const double _cardHeight = 150;
+
+/// Margen lateral del listado: 16 px, o más si la pantalla supera el ancho máximo
+/// del contenido, para centrarlo. El scroll ocupa todo el ancho.
+double _sideGutter(double width) =>
+    math.max(16, (width - Breakpoints.maxContentWidth) / 2 + 16);
 
 /// Vista pura del listado (D24): pinta [state] y avisa por los callbacks. No lee el Cubit.
 class PokemonListView extends StatefulWidget {
@@ -89,36 +96,42 @@ class _PokemonListViewState extends State<PokemonListView> {
   @override
   Widget build(BuildContext context) {
     final PokemonListState state = widget.state;
-    final Widget content = switch (state) {
-      ListLoading() => const ListSkeleton(),
-      ListEmpty() => const ListEmptyView(),
-      ListError(:final failure) => ListErrorView(
-        failure: failure,
-        onRetry: widget.onRetry,
+    return switch (state) {
+      ListLoading() => _centered(const ListSkeleton()),
+      ListEmpty() => _centered(const ListEmptyView()),
+      ListError(:final failure) => _centered(
+        ListErrorView(failure: failure, onRetry: widget.onRetry),
       ),
+      // El scroll ocupa todo el ancho (rueda en los márgenes); el contenido se
+      // limita con el padding lateral de [_sideGutter].
       ListLoaded() => _buildLoaded(state),
     };
+  }
+
+  /// Estados sin scroll: se limitan al ancho máximo y se centran (D6).
+  Widget _centered(Widget child) {
     return Align(
       alignment: Alignment.topCenter,
       child: ConstrainedBox(
         constraints: const BoxConstraints(
           maxWidth: Breakpoints.maxContentWidth,
         ),
-        child: content,
+        child: child,
       ),
     );
   }
 
   Widget _buildLoaded(ListLoaded state) {
     final bool hasFooter = !state.hasMore || state.loadMoreFailure != null;
+    final TextScaler textScaler = MediaQuery.textScalerOf(context);
 
     return RefreshIndicator(
       onRefresh: widget.onRefresh ?? () async {},
       child: Stack(
         children: <Widget>[
-          // El ancho lo da el padre (ya limitado a 1200 px): de ahí sale el corte.
           LayoutBuilder(
             builder: (BuildContext context, BoxConstraints constraints) {
+              final double side = _sideGutter(constraints.maxWidth);
               return CustomScrollView(
                 controller: _controller,
                 // Siempre scrollable: el gesto de refresco tiene que funcionar
@@ -126,12 +139,12 @@ class _PokemonListViewState extends State<PokemonListView> {
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: <Widget>[
                   SliverPadding(
-                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                    padding: EdgeInsets.fromLTRB(side, 8, side, 16),
                     sliver: SliverMainAxisGroup(
                       slivers: <Widget>[
                         constraints.maxWidth < Breakpoints.compact
                             ? _listSliver(state)
-                            : _gridSliver(state),
+                            : _gridSliver(state, textScaler),
                         if (hasFooter)
                           SliverToBoxAdapter(child: _footer(state)),
                       ],
@@ -169,11 +182,12 @@ class _PokemonListViewState extends State<PokemonListView> {
 
   /// Grilla desde 600 px: tarjetas de hasta [_cardMaxWidth] px, con más columnas
   /// a medida que hay ancho (D6).
-  Widget _gridSliver(ListLoaded state) {
+  Widget _gridSliver(ListLoaded state, TextScaler textScaler) {
     return SliverGrid.builder(
-      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
         maxCrossAxisExtent: _cardMaxWidth,
-        mainAxisExtent: _cardHeight,
+        // Con texto grande la tarjeta crece con él, para que no desborde.
+        mainAxisExtent: textScaler.scale(_cardHeight),
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
       ),
